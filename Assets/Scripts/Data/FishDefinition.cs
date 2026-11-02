@@ -1,0 +1,57 @@
+
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Fishing/Fish")]
+public class FishDefinition : ScriptableObject
+{
+    [Header("Identity")]
+
+    [Tooltip("Unique identifier used in code and save data. Example: FISH_001.")]
+    public string ID;
+
+    [Tooltip("The fish's display name.")]
+    public string FishName;
+
+
+    [Header("Art Style")]
+
+    [Tooltip("The primary artistic medium or visual style used to illustrate this fish.")]
+    public FishStyleFamily Family;
+
+    [Tooltip("The specific variation of the selected art style. Example: Sticker, Doodle or CelShaded.")]
+    public FishStyleVariant Variant;
+
+
+    [Header("Appearance")]
+    [Tooltip("The fish's icon, used in inventory, menus and collections.")]
+    public Sprite Icon;
+
+
+    [Header("Stats")]
+
+    [Tooltip("Minimum possible weight in kilograms.")]
+    public float MinWeight;
+
+    [Tooltip("Maximum possible weight in kilograms.")]
+    public float MaxWeight;
+
+    [Tooltip("Base selling price before modifiers.")]
+    public int BaseValue;
+
+    [Tooltip("Encounter probability. Lower values represent rarer fish.")]
+    [Range(0f, 1f)]
+    public float Rarity;
+
+
+    [Header("Fishing")]
+
+    [Tooltip("Difficulty of catching this fish. Higher values mean more challenging fish.")]
+    [Range(0f, 1f)]
+    public float CatchDifficulty;
+
+    [Tooltip("Minimum catch depth in meters.")]
+    public float MinDepth;
+
+    [Tooltip("Maximum catch depth in meters.")]
+    public float MaxDepth;
+}
