@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 264c260d9bad3e347b1772398f5c007d, type: 3}
-  m_Name: StarterLakeDatabase
+  m_Name: LakeOfBeginnings
   m_EditorClassIdentifier: Assembly-CSharp::FishDatabase
   Fish:
-  - {fileID: 11400000, guid: 90c6d3006947c5c4a9ac28e723d0e2b9, type: 2}
+  - {fileID: 11400000, guid: ea3c7ca1163ad4648892dddcc1cd2fbd, type: 2}

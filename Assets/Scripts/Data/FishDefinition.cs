@@ -19,7 +19,7 @@ public class FishDefinition : ScriptableObject
     public FishStyleFamily Family;
 
     [Tooltip("The specific variation of the selected art style. Example: Sticker, Doodle or CelShaded.")]
-    public FishStyleVariant Variant;
+    public FishStyleVariant[] Variants;
 
 
     [Header("Appearance")]

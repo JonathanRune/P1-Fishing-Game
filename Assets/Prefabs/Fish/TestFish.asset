@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: test_fish
   FishName: TestFish
-  Family: 0
-  Variant: 6
-  Icon: {fileID: 0}
+  Family: 4
+  Variants: 00000000i
+  Icon: {fileID: 6980827021835048853, guid: 2dc7c0b501d46a847bcff9be5bbf07b7, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500
-  Rarity: 1
+  Rarity: 0
   CatchDifficulty: 0
   MinDepth: 0
   MaxDepth: 1000
