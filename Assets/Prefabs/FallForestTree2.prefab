@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: 9cf4169d8e132074f92744922e045a98, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156,7 +156,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: ce078824a0e144d40b73e7166284d27b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190,7 +190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2141316171922008709}
   m_Layer: 0
-  m_Name: MagicalTree2
+  m_Name: FallForestTree2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -285,7 +285,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: ce078824a0e144d40b73e7166284d27b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -375,7 +375,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: 9cf4169d8e132074f92744922e045a98, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -465,7 +465,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cd3e24f002313cc46add8064ad880c01, type: 2}
+  - {fileID: 2100000, guid: 12a009fee46ea9248b51b9447a456c85, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -555,7 +555,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: ce078824a0e144d40b73e7166284d27b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -645,7 +645,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e56cc3e22689274690af3a67441297e, type: 2}
+  - {fileID: 2100000, guid: 9cf4169d8e132074f92744922e045a98, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -735,7 +735,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cd3e24f002313cc46add8064ad880c01, type: 2}
+  - {fileID: 2100000, guid: 12a009fee46ea9248b51b9447a456c85, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
