@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/shopMenuuss.uss?fileID=7433441132597879392&amp;guid=cba14b414d0de584db15996fb3261e39&amp;type=3#shopMenuuss"/>
+    <ui:VisualElement name="Panel" class="panel hide" style="flex-grow: 1;">
+        <ui:VisualElement name="Container" class="menu" style="flex-grow: 1; background-color: rgb(0, 0, 0);"/>
+    </ui:VisualElement>
+</ui:UXML>
