@@ -11,7 +11,8 @@ public class PlayerMovement : MonoBehaviour
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
 
-    private float _currentLean;
+    private float _currentLeanX;
+    private float _currentLeanZ;
     private float _previousLean;
 
     private InputAction _moveAction;
@@ -62,41 +63,55 @@ public class PlayerMovement : MonoBehaviour
              cameraRight * _moveValue.x).normalized;
 
         // Rotate player toward movement
-        float targetLean = 0f;
+        float targetLeanX = 0f;
+        float targetLeanZ = 0f;
 
         if (_movementVector.magnitude > 0.01f)
         {
+            Quaternion targetRotation = Quaternion.LookRotation(_movementVector);
+
             float turnAngle = Vector3.SignedAngle(
                 transform.forward,
                 _movementVector,
                 Vector3.up
             );
 
-            targetLean = Mathf.Clamp(
+            targetLeanZ = Mathf.Clamp(
                 -turnAngle / 90f * (LeanAngle * _currentSpeed),
                 -LeanAngle * _currentSpeed,
                 LeanAngle * _currentSpeed
             );
 
-            _targetRotation = Quaternion.LookRotation(_movementVector);
+            // Optional forward lean while moving
+            targetLeanX = _sprintValue > 0 ? LeanAngle  * _currentSpeed : 0f;
+
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                targetRotation,
+                RotationSpeed * Time.deltaTime
+            );
         }
 
-        _currentLean = Mathf.Lerp(
-            _currentLean,
-            targetLean,
+        // Smoothly return BOTH axes to neutral
+        _currentLeanX = Mathf.Lerp(
+            _currentLeanX,
+            targetLeanX,
             LeanSpeed * Time.deltaTime
         );
 
-        Quaternion leanRotation = Quaternion.Euler(
-            0f,
-            0f,
-            _currentLean
+        _currentLeanZ = Mathf.Lerp(
+            _currentLeanZ,
+            targetLeanZ,
+            LeanSpeed * Time.deltaTime
         );
 
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            _targetRotation * leanRotation,
-            RotationSpeed * Time.deltaTime
+        // Apply lean while preserving Y rotation
+        Vector3 currentEuler = transform.eulerAngles;
+
+        transform.rotation = Quaternion.Euler(
+            _currentLeanX,
+            currentEuler.y,
+            _currentLeanZ
         );
     }
 
