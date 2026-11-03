@@ -1,0 +1,18 @@
+:root {
+}
+
+.panel {
+    background-color: rgba(154, 83, 83, 0.675);
+    background-size: 100% 100%;
+    opacity: 0.69;
+}
+
+.hide {
+    background-color: rgba(0, 0, 0, 0.596);
+    display: none;
+}
+
+.menu {
+    justify-content: center;
+    background-color: rgba(119, 101, 101, 0.51);
+}
