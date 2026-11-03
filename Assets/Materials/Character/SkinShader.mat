@@ -524,15 +524,15 @@ Material:
     - _simpleUI: 0
     - _utsTechnique: 0
     m_Colors:
-    - _1st_ShadeColor: {r: 0.6301887, g: 0.48975736, b: 0.4078391, a: 1}
+    - _1st_ShadeColor: {r: 0.78867924, g: 0.59413314, b: 0.4806479, a: 1}
     - _2nd_ShadeColor: {r: 0, g: 0, b: 0, a: 1}
     - _AngelRingMaskColor: {r: 0, g: 1, b: 0, a: 1}
     - _AngelRing_Color: {r: 1, g: 1, b: 1, a: 1}
     - _Ap_RimLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BaseColor: {r: 1, g: 0.93922544, b: 0.9037736, a: 1}
+    - _BaseColor: {r: 0.9169811, g: 0.78514344, b: 0.6972516, a: 1}
     - _BaseColorMap_MipInfo: {r: 0, g: 0, b: 0, a: 0}
     - _BaseColorMaskColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 0.93922544, b: 0.90377355, a: 1}
+    - _Color: {r: 0.9169811, g: 0.78514344, b: 0.6972516, a: 1}
     - _ColorShift: {r: 0, g: 0, b: 0, a: 1}
     - _DirectionalLight_Color: {r: 1, g: 1, b: 1, a: 1}
     - _DirectionalLight_Direction: {r: 0, g: -1, b: 0, a: 0}
@@ -542,7 +542,7 @@ Material:
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emissive_Color: {r: 0, g: 0, b: 0, a: 1}
     - _FirstShadeMaskColor: {r: 0, g: 1, b: 1, a: 1}
-    - _HighColor: {r: 0.6830188, g: 0.42337668, b: 0.27191874, a: 1}
+    - _HighColor: {r: 0.4113207, g: 0.4113207, b: 0.4113207, a: 1}
     - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
     - _HighlightMaskColor: {r: 1, g: 1, b: 0, a: 1}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
