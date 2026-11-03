@@ -105,4 +105,28 @@ public class PlaneGen : MonoBehaviour
             verticies[i] = vertex;
         }
     }
+    
+    public bool TryGetWaterHeight(Vector3 worldPosition, out float height)
+    {
+        Vector3 local = transform.InverseTransformPoint(worldPosition);
+
+        // tjekker om punktet er inden for vandet
+        if (Mathf.Abs(local.x) > planeSize.x / 2f ||
+            Mathf.Abs(local.z) > planeSize.y / 2f)
+        {
+            height = 0f;
+            return false;
+        }
+
+        float distance = Mathf.Sqrt(local.x * local.x + local.z * local.z);
+
+        // samme bølgeformel som vandets mesh
+        float wave = Mathf.Sin(Time.timeSinceLevelLoad * waveSpeed + distance) * waveAmplitude;
+
+        Vector3 surface = new Vector3(local.x, wave, local.z);
+
+        height = transform.TransformPoint(surface).y;
+
+        return true;
+    }
 }
