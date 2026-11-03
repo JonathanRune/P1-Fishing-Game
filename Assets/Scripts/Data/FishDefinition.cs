@@ -44,6 +44,8 @@ public class FishDefinition : ScriptableObject
 
 
     [Header("Fishing")]
+    [Tooltip("How the fish behaves when catching.")]
+    public FishStyleTraits Trait;
 
     [Tooltip("Difficulty of catching this fish. Higher values mean more challenging fish.")]
     [Range(0f, 1f)]

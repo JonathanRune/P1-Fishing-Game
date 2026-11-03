@@ -16,11 +16,12 @@ MonoBehaviour:
   FishName: Kawai Fish
   Family: 0
   Variants: 0200000006000000i
-  Icon: {fileID: 6980827021835048853, guid: 2dc7c0b501d46a847bcff9be5bbf07b7, type: 3}
+  Icon: {fileID: -8163950675306197708, guid: 58123a79e4bf0434082ba3c786622950, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500
   Rarity: 1
+  Trait: 2
   CatchDifficulty: 0
   MinDepth: 0
   MaxDepth: 1000

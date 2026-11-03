@@ -15,3 +15,5 @@ MonoBehaviour:
   Fish:
   - {fileID: 11400000, guid: 90c6d3006947c5c4a9ac28e723d0e2b9, type: 2}
   - {fileID: 11400000, guid: ea3c7ca1163ad4648892dddcc1cd2fbd, type: 2}
+  - {fileID: 11400000, guid: 5eeebe3545535bb4481a0e6f9a6d3ec8, type: 2}
+  - {fileID: 11400000, guid: 555155f908b19014eb218ae108d7bc54, type: 2}
