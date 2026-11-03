@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDatabase
   Fish:
   - {fileID: 11400000, guid: ea3c7ca1163ad4648892dddcc1cd2fbd, type: 2}
+  - {fileID: 11400000, guid: 5eeebe3545535bb4481a0e6f9a6d3ec8, type: 2}
+  - {fileID: 11400000, guid: 555155f908b19014eb218ae108d7bc54, type: 2}
