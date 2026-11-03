@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _movementVector;
     private float _currentSpeed;
     private Quaternion _targetRotation;
+    private Animator _animator;
 
     void Start()
     {
@@ -34,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
         _moveAction = InputSystem.actions.FindAction("Move");
         _rigidBody = GetComponent<Rigidbody>();
+        _animator = GetComponent<Animator>();
         _sprintAction = InputSystem.actions.FindAction("Sprint");
     }
 
@@ -66,7 +68,9 @@ public class PlayerMovement : MonoBehaviour
         float targetLeanX = 0f;
         float targetLeanZ = 0f;
 
-        if (_movementVector.magnitude > 0.01f)
+        bool isWalking = _movementVector.sqrMagnitude > 0.01f;
+
+        if (isWalking)
         {
             Quaternion targetRotation = Quaternion.LookRotation(_movementVector);
 
@@ -83,7 +87,7 @@ public class PlayerMovement : MonoBehaviour
             );
 
             // Optional forward lean while moving
-            targetLeanX = _sprintValue > 0 ? LeanAngle * _currentSpeed : 0f;
+            targetLeanX = 0;
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
@@ -113,6 +117,8 @@ public class PlayerMovement : MonoBehaviour
             currentEuler.y,
             _currentLeanZ
         );
+
+        _animator.SetBool("Walking", isWalking);
     }
 
     void FixedUpdate()
