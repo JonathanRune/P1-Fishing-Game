@@ -435,7 +435,7 @@ Material:
     - _OutlineWidth: 5
     - _Outline_BaseColorBlend: 0.5
     - _Outline_LightColorBlend: 0.5
-    - _Outline_Width: 0.2
+    - _Outline_Width: 0.1
     - _PPDLodThreshold: 5
     - _PPDMaxSamples: 15
     - _PPDMinSamples: 5
