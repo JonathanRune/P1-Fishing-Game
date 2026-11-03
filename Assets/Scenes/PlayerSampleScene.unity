@@ -1024,6 +1024,8 @@ MonoBehaviour:
   RunSpeed: 8
   RotationSpeed: 10
   CameraTransform: {fileID: 929247555}
+  LeanAngle: 3
+  LeanSpeed: 8
 --- !u!114 &1613955242
 MonoBehaviour:
   m_ObjectHideFlags: 0
