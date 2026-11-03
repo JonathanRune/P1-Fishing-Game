@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 044b778b6b406d242b05a5f59f8d72e7
+guid: f20ed7801431ae64dba4737091d306f0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -32,7 +32,7 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Armature|Walk.001
+      name: Walk
       takeName: Armature|Walk.001
       internalID: -6544428077046268240
       firstFrame: 0
