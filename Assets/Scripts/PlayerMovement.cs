@@ -83,7 +83,7 @@ public class PlayerMovement : MonoBehaviour
             );
 
             // Optional forward lean while moving
-            targetLeanX = _sprintValue > 0 ? LeanAngle  * _currentSpeed : 0f;
+            targetLeanX = _sprintValue > 0 ? LeanAngle * _currentSpeed : 0f;
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
