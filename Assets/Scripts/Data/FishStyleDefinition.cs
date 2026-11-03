@@ -59,3 +59,12 @@ public enum FishStyleVariant
     Animated,
     Shining,
 }
+
+public enum FishStyleTraits
+{
+    Calm,
+    Aggressive,
+    Cautious,
+    Heavy,
+    Chaotic,
+}

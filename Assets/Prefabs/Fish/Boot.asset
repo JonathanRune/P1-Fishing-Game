@@ -21,6 +21,7 @@ MonoBehaviour:
   MaxWeight: 5
   BaseValue: 2
   Rarity: 1
+  Trait: 3
   CatchDifficulty: 0
   MinDepth: 0
   MaxDepth: 1000
