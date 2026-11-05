@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
-  m_Name: ChillFih
+  m_Name: Flounder
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
-  ID: chill_fih
-  FishName: ChillFih
+  ID: flounder
+  FishName: Flounder
   Family: 0
-  Variants: 01000000i
-  Icon: {fileID: -437315191440782733, guid: 48c4f6acc372891418e5d40b6ab33b3c, type: 3}
+  Variants: 06000000i
+  Icon: {fileID: 21300000, guid: d7b46a469e5b74bf7b0939e715e4a539, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500
-  Rarity: 0
-  Trait: 0
+  Rarity: 1
+  Trait: 2
   CatchDifficulty: 0
   MinDepth: 0
   MaxDepth: 1000

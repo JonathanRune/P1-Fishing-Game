@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
-  m_Name: Boot
+  m_Name: Chubby Shark
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
-  ID: boot
-  FishName: Boot
-  Family: 2
-  Variants: 05000000i
-  Icon: {fileID: -5130294652377279623, guid: f98e76bac21021545a256edc2c11327b, type: 3}
+  ID: chubby_shark
+  FishName: Chubby Shark
+  Family: 0
+  Variants: 06000000i
+  Icon: {fileID: 21300000, guid: 9a4c456ee81d24157921948b4ce481ea, type: 3}
   MinWeight: 1
-  MaxWeight: 5
-  BaseValue: 2
+  MaxWeight: 1000
+  BaseValue: 500
   Rarity: 1
-  Trait: 3
+  Trait: 2
   CatchDifficulty: 0
   MinDepth: 0
   MaxDepth: 1000

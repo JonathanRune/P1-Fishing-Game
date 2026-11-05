@@ -1,5 +1,6 @@
-
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 using UnityEngine.InputSystem;
 using System.Collections;
 
@@ -16,9 +17,19 @@ public class FishingCastManager : MonoBehaviour
     [Header("Fishing")]
     public float biteDelay = 1.5f;
     public float reelDuration = 0.8f;
-
+    
+    [Header("Fish Database")]
+    public FishDatabase AllFih;
+    
     [Header("Input")]
     public InputActionReference interactAction;
+
+    [Header("Canvas Output")] 
+    public Canvas caughtFishCanvas;
+    public TMP_Text fishName;
+    public TMP_Text fishCategory;
+    public TMP_Text fishRarity;
+    public Image fishImage;
 
     private Rigidbody rb;
     private Vector3 restingPosition;
@@ -27,11 +38,14 @@ public class FishingCastManager : MonoBehaviour
     private bool isCast = false;
     private bool minigameActive = false;
     private bool isReeling = false;
+    private bool onFishCaughtScreen = false;
 
     private Coroutine biteRoutine;
 
     private void Start()
     {
+        caughtFishCanvas.GetComponent<CanvasGroup>().alpha = 0;
+        
         if (fishingDestination == null)
         {
             Debug.LogError("FishingCastManager: Missing destination!");
@@ -66,7 +80,12 @@ public class FishingCastManager : MonoBehaviour
 
         if (interactAction.action.WasPressedThisFrame())
         {
-            if (isCast)
+            if (onFishCaughtScreen)
+            {
+                caughtFishCanvas.GetComponent<CanvasGroup>().alpha = 0f;
+                onFishCaughtScreen = false;
+            }
+            else if (isCast)
                 StartReeling(false);
             else
                 CastLine();
@@ -145,6 +164,14 @@ public class FishingCastManager : MonoBehaviour
     private IEnumerator ReelInRoutine(bool caughtFish)
     {
         isReeling = true;
+        
+        if (caughtFish)
+        {
+            FishDefinition fih = AllFih.GetRandomFishFromRarity();
+            Debug.Log($"Caught {fih}!");
+            
+            CatchFishUI(fih);
+        }
 
         // stopper fysikken før linen trækkes ind
         if (!rb.isKinematic)
@@ -175,11 +202,8 @@ public class FishingCastManager : MonoBehaviour
 
             rb.MoveRotation(Quaternion.Slerp(startRotation, restingRotation, t));
         }
-
+        
         SetRestingState();
-
-        if (caughtFish)
-            Debug.Log("Caught a fish!");
     }
 
     private void SetRestingState()
@@ -199,5 +223,31 @@ public class FishingCastManager : MonoBehaviour
 
         rb.position = restingPosition;
         rb.rotation = restingRotation;
+    }
+
+    private void CatchFishUI(FishDefinition fih)
+    {
+        fishName.SetText(fih.name);
+        fishCategory.SetText(fih.Family.ToString());
+        fishRarity.SetText(fih.Rarity.ToString());
+        
+        fishImage.sprite = fih.Icon;
+        fishImage.preserveAspect = true;
+        
+        // sørger for at bredere fisk ikke bliver squished
+        if (fih.Icon != null)
+        {
+            RectTransform rect = fishImage.rectTransform;
+
+            float height = 330f;
+            float aspectRatio = fih.Icon.rect.width / fih.Icon.rect.height;
+
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, height * aspectRatio);
+        }
+        
+        caughtFishCanvas.GetComponent<CanvasGroup>().alpha = 1f;
+        
+        onFishCaughtScreen = true;
     }
 }
