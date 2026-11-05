@@ -39,8 +39,7 @@ public class FishDefinition : ScriptableObject
     public int BaseValue;
 
     [Tooltip("Encounter probability. Lower values represent rarer fish.")]
-    [Range(0f, 1f)]
-    public float Rarity;
+    public FishRarity Rarity;
 
 
     [Header("Fishing")]
