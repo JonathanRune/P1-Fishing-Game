@@ -708,6 +708,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 386482924383676157, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
+      propertyPath: UpdateMethod
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 386482924383676157, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
+      propertyPath: BlendUpdateMethod
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1445081056646158545, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
+      propertyPath: Damping.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1445081056646158545, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
+      propertyPath: Damping.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3327733000575757907, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
+      propertyPath: m_Interpolate
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5998386272995413990, guid: 9443fe89abb8b0c4d9bcaebd751e1bda, type: 3}
       propertyPath: m_Name
       value: LilFishBoy
