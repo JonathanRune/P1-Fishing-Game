@@ -171,11 +171,9 @@ public class FishingCastManager : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / duration);
             t = Mathf.SmoothStep(0f, 1f, t);
 
-            rb.MovePosition(Vector3.Lerp(
-                startPosition, restingPosition, t));
+            rb.MovePosition(Vector3.Lerp(startPosition, restingPosition, t));
 
-            rb.MoveRotation(Quaternion.Slerp(
-                startRotation, restingRotation, t));
+            rb.MoveRotation(Quaternion.Slerp(startRotation, restingRotation, t));
         }
 
         SetRestingState();

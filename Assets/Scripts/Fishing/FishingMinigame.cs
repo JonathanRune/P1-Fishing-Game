@@ -52,14 +52,12 @@ public class FishingMinigame : MonoBehaviour
 
     private void Awake()
     {
-        if (fishZone != null)
-            fishZoneImage = fishZone.GetComponent<Image>();
+        fishZoneImage = fishZone.GetComponent<Image>();
     }
 
     private void Start()
     {
-        if (minigameCanvas != null)
-            minigameCanvas.SetActive(false);
+        minigameCanvas.SetActive(false);
 
         SetProgress(0f);
     }
@@ -82,12 +80,6 @@ public class FishingMinigame : MonoBehaviour
 
     public bool BeginMinigame()
     {
-        if (minigameCanvas == null || fish == null || fishZone == null || totalProgress == null || castManager == null)
-        {
-            Debug.LogError("FishingMinigame: Missing references!");
-            return false;
-        }
-
         minigameCanvas.SetActive(true);
 
         zoneVelocity = 0f;
@@ -192,9 +184,6 @@ public class FishingMinigame : MonoBehaviour
 
     private void UpdateFishZoneColor(float dt, float overlap)
     {
-        if (fishZoneImage == null)
-            return;
-
         // 0 er helt rød, 1 er helt grøn
         Color targetColor = Color.Lerp(fishOutsideColor, fishInsideColor, overlap);
         float fade = 1f - Mathf.Exp(-colorFadeSpeed * dt);
