@@ -17,6 +17,7 @@ public class FishDatabase : ScriptableObject
     public FishDefinition GetRandomFishFromRarity()
     {
         float roll = Random.value;
+
         Debug.Log($"Roll: {roll}");
         FishRarity rarity = roll switch
         {
@@ -24,7 +25,7 @@ public class FishDatabase : ScriptableObject
             <= 0.79f => FishRarity.Uncommon,
             <= 0.94f => FishRarity.Rare,
             <= 0.99f => FishRarity.Epic,
-            _ => FishRarity.Legedary,
+            _ => FishRarity.Legendary,
         };
 
         List<FishDefinition> availableFish = Fish.FindAll(fish => fish.Rarity == rarity);
@@ -44,5 +45,5 @@ public enum FishRarity
     Uncommon,
     Rare,
     Epic,
-    Legedary
+    Legendary
 }
