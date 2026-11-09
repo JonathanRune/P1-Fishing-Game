@@ -29,7 +29,7 @@ public class PlaneGen : MonoBehaviour
     void Update()
     {
         // capper resolution for performance og errors
-        planeResolution = Mathf.Clamp(planeResolution, 1, 50);
+        planeResolution = Mathf.Clamp(planeResolution, 1, 100);
         
         GeneratePlane(planeSize, planeResolution);
         RippleSine(Time.timeSinceLevelLoad * waveSpeed);
