@@ -3,7 +3,17 @@ guid: 0616401028c372e4b9910edaf5b0aa43
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: palmBase
+    second: {fileID: 2100000, guid: 12a009fee46ea9248b51b9447a456c85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: palmLeaves
+    second: {fileID: 2100000, guid: cb277d40fc072a045baaf6378a8cea6e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

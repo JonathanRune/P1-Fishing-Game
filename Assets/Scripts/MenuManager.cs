@@ -1,0 +1,73 @@
+
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+public enum MenuStates
+{
+    Closed,
+    LeftPages,
+    Filled,
+    RightPages,
+}
+
+[Serializable]
+public class MenuStateData
+{
+    public MenuStates State;
+    public Sprite Image;
+}
+
+public class MenuManager : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private Image BookImage;
+
+    [Header("Configuration")]
+    [SerializeField] private MenuStates InitialState;
+    [SerializeField] private MenuStateData[] States;
+
+    private MenuStates currentState;
+
+    void Start()
+    {
+        SetState(InitialState);
+    }
+
+    public void SetState(MenuStates state)
+    {
+        currentState = state;
+
+        foreach (var data in States)
+        {
+            if (data.State == state)
+            {
+                BookImage.sprite = data.Image;
+                return;
+            }
+        }
+
+        Debug.LogWarning($"No image assigned for {state}");
+    }
+
+    public void Cycle()
+    {
+        int nextState = ((int)currentState + 1) % Enum.GetValues(typeof(MenuStates)).Length;
+
+        SetState((MenuStates)nextState);
+    }
+
+    private float Timer = 0;
+
+    void Update()
+    {
+        Timer += Time.deltaTime;
+
+        if (Timer >= 1f)
+        {
+            Timer = 0;
+            Cycle();
+            Debug.Log($"Switching state to {currentState}");
+        }
+    }
+}
