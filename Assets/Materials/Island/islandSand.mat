@@ -550,7 +550,7 @@ Material:
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0.09999997, g: 0.09999997, b: 0.09999997, a: 1}
     - _OutlineMaskColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Outline_Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Outline_Color: {r: 0.64705884, g: 0.5764706, b: 0.25882354, a: 1}
     - _RimLightColor: {r: 0.17254902, g: 0.39215687, b: 0.36862746, a: 1}
     - _RimLightMaskColor: {r: 1, g: 0, b: 1, a: 1}
     - _SecondShadeMaskColor: {r: 0, g: 0, b: 1, a: 1}
