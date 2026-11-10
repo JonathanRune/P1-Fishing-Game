@@ -1,132 +1,240 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 [RequireComponent(typeof(MeshRenderer))]
 [RequireComponent(typeof(MeshFilter))]
 public class PlaneGen : MonoBehaviour
 {
-    // refs
+    [Header("Plane Settings")]
+    [SerializeField] private Vector2 planeSize = new Vector2(100f, 100f);
+    [SerializeField] private int planeResolution = 200;
+
+    [Header("Wave Settings")]
+    [Range(0f, 5f)] public float waveAmplitude = 0.25f;
+    [Range(0f, 5f)] public float waveSpeed = 1f;
+
+    [Header("Inward Wave Movement")]
+    [Range(0f, 1f)] public float inwardMovement = 0.85f;
+    [Range(0f, 5f)] public float radialIrregularity = 0.8f;
+    public Vector2 waveCenterOffset = Vector2.zero;
+
+    [Header("Primary Waves")]
+    public Vector2 primaryDirection = new Vector2(1f, 0.3f);
+    [Min(0.1f)] public float primaryWavelength = 9f;
+    [Range(0f, 1f)] public float primaryStrength = 0.55f;
+
+    [Header("Secondary Waves")]
+    public Vector2 secondaryDirection = new Vector2(-0.4f, 1f);
+    [Min(0.1f)] public float secondaryWavelength = 5f;
+    [Range(0f, 1f)] public float secondaryStrength = 0.3f;
+
+    [Header("Small Surface Waves")]
+    public Vector2 detailDirection = new Vector2(0.8f, -0.3f);
+    [Min(0.1f)] public float detailWavelength = 2.5f;
+    [Range(0f, 1f)] public float detailStrength = 0.15f;
+
     private Mesh myMesh;
     private MeshFilter meshFilter;
-    
-    // plane settings
-    [SerializeField] private Vector2 planeSize = new Vector2(1, 1);
-    [SerializeField] private int planeResolution = 1;
-    [Range(0f, 5f)] public float waveAmplitude = 1f;
-    [Range(0f, 5f)] public float waveSpeed = 1f;
-    
-    // mesh values
-    private List<Vector3> verticies;
-    private List<int> triangles;
-    
-    void Start()
+
+    private Vector3[] baseVertices;
+    private Vector3[] animatedVertices;
+    private int[] triangles;
+
+    private Vector2 cachedPlaneSize;
+    private int cachedResolution;
+
+    private Vector2 primaryDir;
+    private Vector2 secondaryDir;
+    private Vector2 detailDir;
+    private Vector2 waveCenter;
+
+    private void Awake()
     {
-        myMesh = new Mesh();
         meshFilter = GetComponent<MeshFilter>();
+
+        myMesh = new Mesh();
+        myMesh.name = "Generated Ocean";
+        myMesh.MarkDynamic();
+
         meshFilter.mesh = myMesh;
+
+        UpdateWaveDirections();
+        UpdateWaveCenter();
+        GeneratePlane();
     }
 
-    void Update()
+    private void Update()
     {
-        // capper resolution for performance og errors
-        planeResolution = Mathf.Clamp(planeResolution, 1, 100);
-        
-        GeneratePlane(planeSize, planeResolution);
-        RippleSine(Time.timeSinceLevelLoad * waveSpeed);
-        AssignMesh();
+        planeResolution = Mathf.Clamp(planeResolution, 1, 200);
+
+        UpdateWaveDirections();
+        UpdateWaveCenter();
+
+        if (cachedPlaneSize != planeSize || cachedResolution != planeResolution)
+            GeneratePlane();
+
+        AnimateWaves();
     }
 
-    private void GeneratePlane(Vector2 size, int resolution)
+    private void UpdateWaveDirections()
     {
-        // create verticies
-        verticies = new List<Vector3>();
-        float xPerStep = size.x / resolution;
-        float yPerStep = size.y / resolution;
+        primaryDir = primaryDirection.sqrMagnitude > 0.0001f ? primaryDirection.normalized : Vector2.right;
+        secondaryDir = secondaryDirection.sqrMagnitude > 0.0001f ? secondaryDirection.normalized : Vector2.up;
+        detailDir = detailDirection.sqrMagnitude > 0.0001f ? detailDirection.normalized : Vector2.right;
+    }
 
-        for (int y = 0; y < resolution + 1; y++)
+    private void UpdateWaveCenter()
+    {
+        Vector3 center = transform.TransformPoint(new Vector3(waveCenterOffset.x, 0f, waveCenterOffset.y));
+        waveCenter = new Vector2(center.x, center.z);
+    }
+
+    private void GeneratePlane()
+    {
+        int resolution = Mathf.Clamp(planeResolution, 1, 200);
+        int vertexCount = (resolution + 1) * (resolution + 1);
+
+        baseVertices = new Vector3[vertexCount];
+        animatedVertices = new Vector3[vertexCount];
+        triangles = new int[resolution * resolution * 6];
+
+        float xStep = planeSize.x / resolution;
+        float zStep = planeSize.y / resolution;
+
+        // opretter vandets mesh
+        for (int z = 0; z <= resolution; z++)
         {
-            for (int x = 0; x < resolution + 1; x++)
+            for (int x = 0; x <= resolution; x++)
             {
-                verticies.Add(new Vector3(x * xPerStep - size.x / 2f, 0, y * yPerStep - size.y / 2f));
+                int index = z * (resolution + 1) + x;
+
+                float xPos = x * xStep - planeSize.x / 2f;
+                float zPos = z * zStep - planeSize.y / 2f;
+
+                Vector3 vertex = new Vector3(xPos, 0f, zPos);
+
+                baseVertices[index] = vertex;
+                animatedVertices[index] = vertex;
             }
         }
-        
-        // create triangles
-        triangles = new List<int>();
 
-        for (int row = 0; row < resolution; row++)
+        int triangleIndex = 0;
+
+        for (int z = 0; z < resolution; z++)
         {
-            for (int column = 0; column < resolution; column++)
+            for (int x = 0; x < resolution; x++)
             {
-                int i = (row * resolution) + row + column;
-                
-                // første trekant
-                triangles.Add(i);
-                triangles.Add(i + (resolution) + 1);
-                triangles.Add(i + (resolution) + 2);
-                
-                // anden trekant
-                triangles.Add(i);
-                triangles.Add(i + resolution + 2);
-                triangles.Add(i + 1);
+                int i = z * (resolution + 1) + x;
+
+                triangles[triangleIndex++] = i;
+                triangles[triangleIndex++] = i + resolution + 1;
+                triangles[triangleIndex++] = i + resolution + 2;
+
+                triangles[triangleIndex++] = i;
+                triangles[triangleIndex++] = i + resolution + 2;
+                triangles[triangleIndex++] = i + 1;
             }
         }
-    }
 
-    private void AssignMesh()
-    {
         myMesh.Clear();
-        myMesh.vertices = verticies.ToArray();
-        myMesh.triangles = triangles.ToArray();
-        
+        myMesh.vertices = animatedVertices;
+        myMesh.triangles = triangles;
+        myMesh.RecalculateNormals();
+        myMesh.RecalculateBounds();
+
+        cachedPlaneSize = planeSize;
+        cachedResolution = resolution;
+    }
+
+    private void AnimateWaves()
+    {
+        if (myMesh == null || baseVertices == null)
+            return;
+
+        float time = Time.timeSinceLevelLoad * waveSpeed;
+
+        Matrix4x4 localToWorld = transform.localToWorldMatrix;
+        Matrix4x4 worldToLocal = transform.worldToLocalMatrix;
+
+        for (int i = 0; i < baseVertices.Length; i++)
+        {
+            Vector3 worldPosition = localToWorld.MultiplyPoint3x4(baseVertices[i]);
+
+            float wave = GetWaveHeight(worldPosition.x, worldPosition.z, time);
+
+            worldPosition.y += wave;
+
+            animatedVertices[i] = worldToLocal.MultiplyPoint3x4(worldPosition);
+        }
+
+        myMesh.vertices = animatedVertices;
         myMesh.RecalculateNormals();
         myMesh.RecalculateBounds();
     }
 
-    private void LeftToRightSine(float time)
+    private float GetWaveHeight(float x, float z, float time)
     {
-        for (int i = 0; i < verticies.Count; i++)
-        {
-            Vector3 vertex = verticies[i];
-            vertex.y = Mathf.Sin(time + vertex.x) * waveAmplitude;
-            verticies[i] = vertex;
-        }
+        Vector2 position = new Vector2(x, z);
+        Vector2 relative = position - waveCenter;
+
+        // bøjer de cirkulære bølger, så de ikke er helt ens
+        float distortion = Mathf.Sin(relative.x * 0.17f + relative.y * 0.11f) * radialIrregularity;
+        distortion += Mathf.Sin(relative.x * 0.09f - relative.y * 0.23f) * radialIrregularity * 0.5f;
+
+        float radialDistance = relative.magnitude + distortion;
+
+        float primaryFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, primaryWavelength);
+        float secondaryFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, secondaryWavelength);
+        float detailFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, detailWavelength);
+
+        // blander retningsbestemte bølger med bølger der bevæger sig indad
+        float primaryPosition = Mathf.Lerp(Vector2.Dot(position, primaryDir), -radialDistance, inwardMovement);
+        float secondaryPosition = Mathf.Lerp(Vector2.Dot(position, secondaryDir), -radialDistance, inwardMovement);
+        float detailPosition = Mathf.Lerp(Vector2.Dot(position, detailDir), -radialDistance, inwardMovement);
+
+        float primary = Mathf.Sin(primaryPosition * primaryFrequency - time);
+
+        float secondary = Mathf.Sin(secondaryPosition * secondaryFrequency - time * 1.3f + 1.7f);
+
+        float detail = Mathf.Sin(detailPosition * detailFrequency - time * 1.8f + 2.3f);
+
+        float totalStrength = primaryStrength + secondaryStrength + detailStrength;
+
+        if (totalStrength <= 0f)
+            return 0f;
+
+        float combined = primary * primaryStrength + secondary * secondaryStrength + detail * detailStrength;
+
+        return combined / totalStrength * waveAmplitude;
     }
 
-    private void RippleSine(float time)
-    {
-        Vector3 origin = Vector3.zero;
-
-        for (int i = 0; i < verticies.Count; i++)
-        {
-            Vector3 vertex = verticies[i];
-            float distanceFromCenter = (vertex - origin).magnitude;
-            vertex.y = Mathf.Sin(time + distanceFromCenter) * waveAmplitude;
-            verticies[i] = vertex;
-        }
-    }
-    
     public bool TryGetWaterHeight(Vector3 worldPosition, out float height)
     {
         Vector3 local = transform.InverseTransformPoint(worldPosition);
 
-        // tjekker om punktet er inden for vandet
-        if (Mathf.Abs(local.x) > planeSize.x / 2f ||
-            Mathf.Abs(local.z) > planeSize.y / 2f)
+        if (Mathf.Abs(local.x) > planeSize.x / 2f || Mathf.Abs(local.z) > planeSize.y / 2f)
         {
             height = 0f;
             return false;
         }
 
-        float distance = Mathf.Sqrt(local.x * local.x + local.z * local.z);
+        UpdateWaveDirections();
+        UpdateWaveCenter();
 
-        // samme bølgeformel som vandets mesh
-        float wave = Mathf.Sin(Time.timeSinceLevelLoad * waveSpeed + distance) * waveAmplitude;
+        Vector3 surfacePosition = transform.TransformPoint(new Vector3(local.x, 0f, local.z));
 
-        Vector3 surface = new Vector3(local.x, wave, local.z);
+        float time = Time.timeSinceLevelLoad * waveSpeed;
 
-        height = transform.TransformPoint(surface).y;
+        // bruger samme bølger som meshet, så floating stadig virker
+        float wave = GetWaveHeight(surfacePosition.x, surfacePosition.z, time);
+
+        height = surfacePosition.y + wave;
 
         return true;
+    }
+
+    private void OnDestroy()
+    {
+        if (myMesh != null)
+            Destroy(myMesh);
     }
 }

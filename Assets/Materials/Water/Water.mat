@@ -207,6 +207,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _RefractionNormal:
+        m_Texture: {fileID: 2800000, guid: 8e331e8610f7543c186cefb5fae5703a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Set_1st_ShadePosition:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -375,15 +379,20 @@ Material:
     - _EnableGeometricSpecularAA: 0
     - _EnergyConservingSpecularColor: 1
     - _EnvironmentReflections: 1
+    - _FarColorEnd: 100
+    - _FarColorStart: 20
+    - _FarColorStrength: 0.5
     - _Farthest_Distance: 100
     - _FirstShadeOverridden: 0
     - _FirstShadeVisible: 1
     - _FoamNoiseScale: 7
     - _FoamNoiseStrength: 0.4
     - _FoamOpacity: 0.95
+    - _FoamOuterStrength: 0.55
+    - _FoamOuterWidth: 0.3
     - _FoamSoftness: 0.65
     - _FoamSpeed: 0.5
-    - _FoamWidth: 0.25
+    - _FoamWidth: 0.5
     - _GI_Intensity: 0
     - _GlossMapScale: 1
     - _Glossiness: 0
@@ -392,8 +401,8 @@ Material:
     - _HeightCenter: 0.5
     - _HeightMapParametrization: 0
     - _HeightOffset: 0
-    - _HighBlendEnd: 0.25
-    - _HighBlendStart: 0.08
+    - _HighBlendEnd: 0.59
+    - _HighBlendStart: -0.05
     - _HighColor_Power: 0.5
     - _HighOutlineHeight: 0.055
     - _HighOutlineStrength: 1
@@ -440,12 +449,15 @@ Material:
     - _Is_UseTweakMatCapOnShadow: 0
     - _Is_ViewCoord_Scroll: 0
     - _Is_ViewShift: 0
+    - _IslandFade: 8
+    - _IslandRadius: 5
+    - _IslandShallowStrength: 0
     - _LightDirection_MaskOn: 0
     - _LinkDetailsWithBase: 1
     - _LowBlendEnd: 0.09
     - _LowBlendStart: -0.7
     - _LowOutlineHeight: -0.055
-    - _LowOutlineStrength: 0.4
+    - _LowOutlineStrength: 0.25
     - _MatCap: 0
     - _MaterialID: 1
     - _Metallic: 0
@@ -474,6 +486,11 @@ Material:
     - _Parallax: 0.02
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _RefractionBlend: 0.25
+    - _RefractionNormalStrength: 0.8
+    - _RefractionScale: 0.2
+    - _RefractionSpeed: 0.03
+    - _RefractionStrength: 0.1
     - _RimLight: 1
     - _RimLightOverridden: 0
     - _RimLightVisible: 1
@@ -496,6 +513,9 @@ Material:
     - _Set_SystemShadowsToBase: 1
     - _ShadeColor_Step: 0
     - _ShadowInfluence: 1
+    - _ShallowDepthEnd: 3
+    - _ShallowDepthStart: 0.15
+    - _ShallowStrength: 0.65
     - _Smoothness: 0
     - _SmoothnessRemapMax: 1
     - _SmoothnessRemapMin: 0
@@ -522,13 +542,18 @@ Material:
     - _StencilWriteMaskMV: 128
     - _StepOffset: 0
     - _SubsurfaceMask: 1
+    - _SunGlintSharpness: 90
+    - _SunGlintStrength: 0.8
     - _Surface: 0
+    - _SurfaceLineStrength: 0.02
+    - _SurfacePatternScale: 0.65
+    - _SurfacePatternSpeed: 0.6
     - _SystemShadowsToLightColor: 0
     - _TexWorldScale: 1
     - _TexWorldScaleEmissive: 1
     - _TextureTiling: 1
     - _Thickness: 1
-    - _ToonStrength: 0.85
+    - _ToonStrength: 0.55
     - _TransmissionMask: 1
     - _TransparentCullMode: 2
     - _TransparentEnabled: 0
@@ -549,9 +574,11 @@ Material:
     - _UseShadowThreshold: 0
     - _Use_1stAs2nd: 0
     - _Use_BaseAs1st: 0
-    - _WaveNormalStrength: 6
-    - _WaveOutlineOpacity: 0.75
-    - _WaveOutlineWidth: 0.009
+    - _VisibilityEnd: 5
+    - _VisibilityStart: 2
+    - _WaveNormalStrength: 2
+    - _WaveOutlineOpacity: 0.399
+    - _WaveOutlineWidth: 0.005
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZOverDrawMode: 0
@@ -583,16 +610,18 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emissive_Color: {r: 0, g: 0, b: 0, a: 1}
+    - _FarColor: {r: 0.12999997, g: 0.53999996, b: 0.72, a: 1}
     - _FirstShadeMaskColor: {r: 0, g: 1, b: 1, a: 1}
     - _FoamColor: {r: 0.9386792, g: 1, b: 0.9727463, a: 1}
-    - _HighColor: {r: 0.6455589, g: 1, b: 0.7721222, a: 1}
+    - _HighColor: {r: 0.5137255, g: 0.87058824, b: 0.8627451, a: 1}
     - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
     - _HighlightMaskColor: {r: 1, g: 1, b: 0, a: 1}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _LowColor: {r: 0.17254902, g: 0.39215687, b: 0.36862746, a: 1}
+    - _IslandCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _LowColor: {r: 0.07450981, g: 0.4862745, b: 0.5686275, a: 1}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
-    - _MidColor: {r: 0.25882348, g: 1, b: 1, a: 1}
+    - _MidColor: {r: 0.16470589, g: 0.7176471, b: 0.78039217, a: 1}
     - _MidShade: {r: 0.75, g: 0.88, b: 0.92, a: 1}
     - _OutlineColor: {r: 0.09999997, g: 0.09999997, b: 0.09999997, a: 1}
     - _OutlineMaskColor: {r: 0, g: 0, b: 0, a: 1}
@@ -601,8 +630,11 @@ Material:
     - _RimLightColor: {r: 0.17254902, g: 0.26143748, b: 0.39215687, a: 1}
     - _RimLightMaskColor: {r: 1, g: 0, b: 1, a: 1}
     - _SecondShadeMaskColor: {r: 0, g: 0, b: 1, a: 1}
+    - _ShallowColor: {r: 0.34999996, g: 0.85, b: 0.78, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SunGlintColor: {r: 1, g: 0.97999996, b: 0.85, a: 1}
+    - _SurfaceLineColor: {r: 0.83, g: 1, b: 0.96, a: 1}
     - _ThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
     - _TransmittanceColor: {r: 1, g: 1, b: 1, a: 1}
     - _UVDetailsMappingMask: {r: 1, g: 0, b: 0, a: 0}

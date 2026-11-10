@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 0eede20aa204648dfbe0eef1d25d2a26, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -119,6 +119,71 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &85942154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 85942156}
+  - component: {fileID: 85942155}
+  m_Layer: 0
+  m_Name: Reflection Probe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!215 &85942155
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85942154}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 0
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 0
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 10, y: 10, z: 10}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.1
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &85942156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85942154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &97501978
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,7 +562,6 @@ MonoBehaviour:
   fishingMinigame: {fileID: 907727535}
   castForceX: 8
   castForceY: 6
-  biteDelay: 1.5
   reelDuration: 0.8
   AllFih: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
   interactAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -824,8 +888,8 @@ Transform:
   m_GameObject: {fileID: 398114259}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
-  m_LocalScale: {x: 5, y: 1, z: 5}
+  m_LocalPosition: {x: 0, y: -2.3321, z: 0}
+  m_LocalScale: {x: 5, y: 5.6642, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1448,6 +1512,7 @@ GameObject:
   m_Component:
   - component: {fileID: 907727534}
   - component: {fileID: 907727535}
+  - component: {fileID: 907727536}
   m_Layer: 0
   m_Name: FishingManager
   m_TagString: Untagged
@@ -1504,6 +1569,33 @@ MonoBehaviour:
   maxProgressHeight: 600
   progressGainPerSecond: 0.3
   progressLossPerSecond: 0.2
+--- !u!114 &907727536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907727533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901a05323ceb04ed8b83a3ac27528b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingParticles
+  castManager: {fileID: 291053473}
+  fishingDestination: {fileID: 732132866}
+  fishParticlesPrefab: {fileID: 5900017053833895509, guid: 23f5b648055e649deb257600d699054c, type: 3}
+  waterArea: {fileID: 1919459239}
+  waterSurface: {fileID: 0}
+  particleYOffset: -0.1
+  surfaceTolerance: 0.2
+  maxHookDepth: 1.5
+  particleCount: 3
+  minDistance: 2
+  maxDistance: 8
+  swimSpeed: 1.5
+  minBiteTime: 10
+  maxBiteTime: 20
+  approachDuration: 3
 --- !u!1 &1148894493 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ea7e70f78f905f48835bfa78e0ccf36, type: 3}
@@ -2203,7 +2295,7 @@ Transform:
   m_GameObject: {fileID: 1919459233}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.46, y: -0, z: 0.24}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2222,9 +2314,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneGen
   planeSize: {x: 50, y: 50}
-  planeResolution: 50
-  waveAmplitude: 0.025
+  planeResolution: 200
+  waveAmplitude: 0.2
   waveSpeed: 0.25
+  inwardMovement: 1
+  radialIrregularity: 5
+  waveCenterOffset: {x: 0, y: 0}
+  primaryDirection: {x: 1, y: 0.3}
+  primaryWavelength: 10
+  primaryStrength: 0.55
+  secondaryDirection: {x: -0.4, y: 1}
+  secondaryWavelength: 8
+  secondaryStrength: 0.3
+  detailDirection: {x: 0.8, y: -0.3}
+  detailWavelength: 6
+  detailStrength: 0.15
 --- !u!65 &1919459239
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2240,9 +2344,9 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 50, y: 0.36315212, z: 50}
   m_Center: {x: 0, y: -0.18157606, z: 0}
@@ -2657,3 +2761,4 @@ SceneRoots:
   - {fileID: 907727534}
   - {fileID: 2104232996}
   - {fileID: 1263932999}
+  - {fileID: 85942156}
