@@ -771,6 +771,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: island1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fe284378227bd49458f05450344344ae, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
