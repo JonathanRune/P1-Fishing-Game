@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -6,9 +7,18 @@ public class FishingParticles : MonoBehaviour
     [Header("References")]
     public FishingCastManager castManager;
     public Transform fishingDestination;
+
+    [Tooltip("Any GameObject: prefab, FBX model, mesh, or scene object.")]
     public GameObject fishParticlesPrefab;
+
     public Collider waterArea;
     public PlaneGen waterSurface;
+
+    [Header("Object Settings")]
+    public Vector3 modelRotationOffset = new Vector3(-90f, 0f, 0f);
+    [Min(0.01f)] public float modelScaleMultiplier = 1f;
+    public bool faceMovementDirection = false;
+    public bool disablePhysicsOnClones = true;
 
     [Header("Water Settings")]
     public float particleYOffset = -0.2f;
@@ -31,6 +41,7 @@ public class FishingParticles : MonoBehaviour
         public Transform transform;
         public Vector3 targetPosition;
         public float speed;
+        public Quaternion baseRotation;
     }
 
     private readonly List<FishParticle> particles = new List<FishParticle>();
@@ -53,7 +64,6 @@ public class FishingParticles : MonoBehaviour
         if (fishingDestination == null && castManager != null && castManager.fishingDestination != null)
             fishingDestination = castManager.fishingDestination.transform;
 
-        // finder vandets PlaneGen automatisk hvis muligt
         if (waterSurface == null && waterArea != null)
         {
             waterSurface = waterArea.GetComponentInChildren<PlaneGen>();
@@ -116,7 +126,6 @@ public class FishingParticles : MonoBehaviour
         if (!waterSurface.TryGetWaterHeight(position, out float surfaceHeight))
             return false;
 
-        // bruger den aktuelle bølgehøjde i stedet for en fast vandhøjde
         if (position.y > surfaceHeight + surfaceTolerance)
             return false;
 
@@ -146,13 +155,30 @@ public class FishingParticles : MonoBehaviour
             if (!TryGetRandomPosition(out Vector3 spawnPosition))
                 continue;
 
-            GameObject instance = Instantiate(fishParticlesPrefab, spawnPosition, Quaternion.Euler(-90f, 0f, 0f), transform);
+            Quaternion spawnRotation = fishParticlesPrefab.transform.rotation * Quaternion.Euler(modelRotationOffset);
+
+            GameObject instance = Instantiate(fishParticlesPrefab, spawnPosition, spawnRotation, transform);
+
+            instance.SetActive(true);
+            instance.transform.localScale *= modelScaleMultiplier;
+
+            if (disablePhysicsOnClones)
+            {
+                Rigidbody[] bodies = instance.GetComponentsInChildren<Rigidbody>(true);
+
+                foreach (Rigidbody body in bodies)
+                {
+                    body.isKinematic = true;
+                    body.useGravity = false;
+                }
+            }
 
             FishParticle fish = new FishParticle
             {
                 transform = instance.transform,
                 targetPosition = spawnPosition,
-                speed = swimSpeed * Random.Range(0.7f, 1.3f)
+                speed = swimSpeed * Random.Range(0.7f, 1.3f),
+                baseRotation = spawnRotation
             };
 
             if (TryGetRandomPosition(out Vector3 target))
@@ -194,7 +220,6 @@ public class FishingParticles : MonoBehaviour
 
             Vector3 current = fish.transform.position;
 
-            // bevægelsen foregår vandret, bølgehøjden håndteres separat
             Vector3 target = fish.targetPosition;
             target.y = current.y;
 
@@ -203,6 +228,8 @@ public class FishingParticles : MonoBehaviour
             UpdateWaterHeight(ref nextPosition);
 
             fish.transform.position = nextPosition;
+
+            UpdateFishRotation(fish, nextPosition - current);
 
             Vector2 currentXZ = new Vector2(nextPosition.x, nextPosition.z);
             Vector2 targetXZ = new Vector2(target.x, target.z);
@@ -223,13 +250,31 @@ public class FishingParticles : MonoBehaviour
         t = Mathf.SmoothStep(0f, 1f, t);
 
         Vector3 hookPosition = fishingDestination.position;
-
-        // bevæger sig mod krogen mens fisken følger bølgerne
         Vector3 nextPosition = Vector3.Lerp(approachOrigin, hookPosition, t);
 
         UpdateWaterHeight(ref nextPosition);
 
+        Vector3 movement = nextPosition - fish.transform.position;
+
         fish.transform.position = nextPosition;
+
+        UpdateFishRotation(fish, movement);
+    }
+
+    private void UpdateFishRotation(FishParticle fish, Vector3 movement)
+    {
+        if (!faceMovementDirection || fish.transform == null)
+            return;
+
+        movement.y = 0f;
+
+        if (movement.sqrMagnitude < 0.000001f)
+            return;
+
+        Quaternion directionRotation = Quaternion.LookRotation(movement.normalized, Vector3.up);
+        Quaternion targetRotation = directionRotation * fish.baseRotation;
+
+        fish.transform.rotation = Quaternion.Slerp(fish.transform.rotation, targetRotation, Time.deltaTime * 5f);
     }
 
     private bool TryGetRandomPosition(out Vector3 position)
@@ -239,7 +284,6 @@ public class FishingParticles : MonoBehaviour
         float minRadius = Mathf.Max(0f, minDistance);
         float maxRadius = Mathf.Max(minRadius, maxDistance);
 
-        // prøver forskellige positioner indtil en ligger inden for vandet
         for (int i = 0; i < 30; i++)
         {
             Vector2 direction = Random.insideUnitCircle;
@@ -262,7 +306,6 @@ public class FishingParticles : MonoBehaviour
             return true;
         }
 
-        // hvis krogen er tæt på kanten, forsøger vi tættere på
         for (int i = 0; i < 20; i++)
         {
             Vector2 offset = Random.insideUnitCircle * maxRadius;
@@ -316,7 +359,6 @@ public class FishingParticles : MonoBehaviour
         if (waterSurface == null)
             return;
 
-        // henter den præcise bølgehøjde ved partiklens x/z position
         if (waterSurface.TryGetWaterHeight(position, out float height))
             position.y = height + particleYOffset;
     }
@@ -332,7 +374,6 @@ public class FishingParticles : MonoBehaviour
             return;
         }
 
-        // fjerner alle partikler når minispillet starter
         ClearParticles();
 
         hasBitten = true;
@@ -342,9 +383,6 @@ public class FishingParticles : MonoBehaviour
 
     private void ClearParticles()
     {
-        if (particles.Count == 0)
-            return;
-
         foreach (FishParticle fish in particles)
         {
             if (fish.transform != null)
@@ -354,6 +392,9 @@ public class FishingParticles : MonoBehaviour
         particles.Clear();
 
         elapsedTime = 0f;
+        approachStartTime = 0f;
+        biteTime = 0f;
+        bitingFishIndex = 0;
         approaching = false;
         hasBitten = false;
     }

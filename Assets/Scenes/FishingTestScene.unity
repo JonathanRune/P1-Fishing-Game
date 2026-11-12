@@ -1583,10 +1583,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishingParticles
   castManager: {fileID: 291053473}
   fishingDestination: {fileID: 732132866}
-  fishParticlesPrefab: {fileID: 5900017053833895509, guid: 23f5b648055e649deb257600d699054c, type: 3}
+  fishParticlesPrefab: {fileID: 7783777046036291368, guid: 08f0b0bd74482e949a9cb975d9b742e4, type: 3}
   waterArea: {fileID: 1919459239}
-  waterSurface: {fileID: 0}
-  particleYOffset: -0.1
+  waterSurface: {fileID: 1919459238}
+  modelRotationOffset: {x: 180, y: 0, z: 0}
+  modelScaleMultiplier: 0.1
+  faceMovementDirection: 1
+  disablePhysicsOnClones: 1
+  particleYOffset: -1
   surfaceTolerance: 0.2
   maxHookDepth: 1.5
   particleCount: 3
