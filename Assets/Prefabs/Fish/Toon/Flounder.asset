@@ -16,7 +16,7 @@ MonoBehaviour:
   FishName: Flounder
   Family: 0
   Variants: 06000000i
-  Icon: {fileID: 21300000, guid: d7b46a469e5b74bf7b0939e715e4a539, type: 3}
+  Icon: {fileID: 3142052452305003664, guid: 429df92936bf6e841a372b36b6aed498, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: Mosasaurus
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: mosasaurus
+  FishName: Mosasaurus
+  Family: 4
+  Variants: 06000000i
+  Icon: {fileID: -9088452163336193832, guid: 42a64615477af8e4ea09fb58f116119a, type: 3}
+  MinWeight: 1
+  MaxWeight: 1000
+  BaseValue: 500
+  Rarity: 4
+  Trait: 1
+  CatchDifficulty: 0
+  MinDepth: 0
+  MaxDepth: 1000

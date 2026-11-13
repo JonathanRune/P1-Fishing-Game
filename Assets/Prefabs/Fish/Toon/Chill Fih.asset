@@ -16,7 +16,7 @@ MonoBehaviour:
   FishName: Chill Fih
   Family: 0
   Variants: 01000000i
-  Icon: {fileID: -437315191440782733, guid: 48c4f6acc372891418e5d40b6ab33b3c, type: 3}
+  Icon: {fileID: -437315191440782733, guid: 1b902c23a379def48a50066bdc90402b, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500

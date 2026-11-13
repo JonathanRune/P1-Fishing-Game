@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 48c4f6acc372891418e5d40b6ab33b3c
+guid: 4d7b6cd7ab50adf42877aa7aaca7b277
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -437315191440782733
-    second: chillfih_0
+      213: -5818815700981879914
+    second: mrbombastic_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: chillfih_0
+      name: mrbombastic_0
       rect:
         serializedVersion: 2
-        x: 172
-        y: 296
-        width: 1009
-        height: 735
+        x: 0
+        y: 0
+        width: 2420
+        height: 1668
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 37a4a4f76285ee9f0800000000000000
-      internalID: -437315191440782733
+      spriteID: 69b628903f96f3fa0800000000000000
+      internalID: -5818815700981879914
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      chillfih_0: -437315191440782733
+      mrbombastic_0: -5818815700981879914
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

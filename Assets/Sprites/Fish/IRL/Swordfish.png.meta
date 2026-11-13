@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9b6f53e30794242fa994ff604e256f47
+guid: eb1ca0cd0e6818f4fada04cc05f48d2a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1495532221452470286
-    second: Crayfish_0
+      213: -8567620471142164991
+    second: Swordfish_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Crayfish_0
+      name: Swordfish_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 352
-        height: 297
+        width: 480
+        height: 225
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f7bc264e5dce3be0800000000000000
-      internalID: -1495532221452470286
+      spriteID: 106d43f1392b91980800000000000000
+      internalID: -8567620471142164991
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -136,7 +136,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Swordfish_0: -8567620471142164991
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

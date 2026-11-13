@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: Taisho Sanke
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: taisho_sanke
+  FishName: Taisho Sanke
+  Family: 3
+  Variants: 00000000i
+  Icon: {fileID: -8091215362287094314, guid: d2db1cb3e7d9ea54690cd40b4b21a507, type: 3}
+  MinWeight: 1
+  MaxWeight: 5
+  BaseValue: 2
+  Rarity: 0
+  Trait: 0
+  CatchDifficulty: 0
+  MinDepth: 0
+  MaxDepth: 1000

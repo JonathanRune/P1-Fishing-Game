@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 58123a79e4bf0434082ba3c786622950
+guid: 6c904e605dad50a499e6c8f4957417ca
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8163950675306197708
-    second: KawaiiFish_0
+      213: -8579201445609132215
+    second: mudcarp_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KawaiiFish_0
+      name: mudcarp_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 232
-        height: 206
+        width: 3508
+        height: 3508
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 43d40928d12d3be80800000000000000
-      internalID: -8163950675306197708
+      spriteID: 94f23f16dbd80f880800000000000000
+      internalID: -8579201445609132215
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KawaiiFish_0: -8163950675306197708
+      mudcarp_0: -8579201445609132215
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
