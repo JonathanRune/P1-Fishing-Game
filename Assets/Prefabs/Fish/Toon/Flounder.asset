@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: flounder
   FishName: Flounder
+  FishEntry: It lies motionless on the ocean floor, perfectly blending into the sand beneath it. As it matures, both eyes migrate to one side of its body, giving it its unusual flattened appearance. It can change its coloring to match its surroundings.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: 3142052452305003664, guid: 429df92936bf6e841a372b36b6aed498, type: 3}

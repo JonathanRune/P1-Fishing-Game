@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: plesiosaur
   FishName: Plesiosaur
+  FishEntry: Its extraordinarily long neck allows it to snatch fish from a distance without disturbing the surrounding water. It glides gracefully through ancient seas, using its powerful flippers to propel its massive body with surprising agility.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -1051714200496427149, guid: 10f31f903549a954cba829622b0aaed1, type: 3}

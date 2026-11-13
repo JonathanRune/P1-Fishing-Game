@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: boot
   FishName: Boot
+  FishEntry: It drifts aimlessly along the ocean floor, occasionally becoming a shelter for small sea creatures. Though completely lifeless, it has somehow managed to become part of the underwater ecosystem.
   Family: 2
   Variants: 05000000i
   Icon: {fileID: -5130294652377279623, guid: f98e76bac21021545a256edc2c11327b, type: 3}

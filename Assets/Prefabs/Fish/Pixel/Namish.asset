@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: namish
   FishName: Namish
+  FishEntry: It is known for its gentle nature and unusually expressive eyes. It often follows other fish around, mimicking their movements in an attempt to make friends. Despite its shy personality, it becomes fiercely protective of those it trusts.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: 4027528773411850776, guid: 3f50671378f143f4e88dd83a2a51957e, type: 3}

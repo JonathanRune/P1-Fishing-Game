@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: raining_sunfish
   FishName: Raining Sunfish
+  FishEntry: It is often spotted floating near the ocean's surface during heavy rain. Its unusual behavior of leaping out of the water has led sailors to believe that it makes the sunfish rain from the sky. Nobody knows why it does this.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -5165543825620221406, guid: f68cab71788b53d4898c3b35d8d54183, type: 3}

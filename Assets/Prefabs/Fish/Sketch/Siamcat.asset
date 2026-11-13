@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: siamcat_fih
   FishName: Siamcat
+  FishEntry: It is an elegant and curious creature, known for its striking blue eyes and dark-colored markings. It communicates through a variety of loud calls and becomes extremely affectionate toward those it considers part of its family.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 21300000, guid: 9fc1111819f3148879465f5b2c1d80f1, type: 3}

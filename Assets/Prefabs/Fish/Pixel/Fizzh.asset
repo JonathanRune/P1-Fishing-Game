@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: fizzh
   FishName: Fizzh
+  FishEntry: It swims in rapid, unpredictable bursts, creating streams of bubbles as it moves. Its playful nature often causes it to chase its own reflections, mistaking them for rival Fizzh.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -572894725372987651, guid: d696219501e9d5e409bc0804cea07449, type: 3}

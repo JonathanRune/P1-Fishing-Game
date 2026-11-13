@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: kavee_fih
   FishName: Kavee Fih
+  FishEntry: It is rarely seen swimming alone, often gathering around familiar faces. Known for its unpredictable behavior and peculiar sense of humor, it has a remarkable ability to turn even the most ordinary situations into memorable events.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: 9195839913780751611, guid: 0f210e1522355524aa2d159350b2fd66, type: 3}

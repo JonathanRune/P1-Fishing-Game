@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: mudcarp
   FishName: Mudcarp
+  FishEntry: It spends most of its life buried in muddy riverbeds, leaving only its eyes exposed. Its powerful fins allow it to propel itself through thick mud with surprising speed when disturbed.
   Family: 2
   Variants: 05000000i
   Icon: {fileID: -8579201445609132215, guid: 6c904e605dad50a499e6c8f4957417ca, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: oil
   FishName: Oil
+  FishEntry: Its golden scales shimmer brightly beneath the water's surface. Despite its innocent appearance, it produces a strange oily substance that spreads across the water, leaving a rainbow-colored film wherever it swims.
   Family: 2
   Variants: 05000000i
   Icon: {fileID: -5328104982336953044, guid: 43ee63b57d2bf0e4585383877f9866fb, type: 3}

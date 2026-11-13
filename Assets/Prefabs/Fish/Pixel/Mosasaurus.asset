@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: mosasaurus
   FishName: Mosasaurus
+  FishEntry: It ruled the ancient seas with its enormous jaws and powerful tail. Its muscular body allowed it to pursue prey through the water at terrifying speeds. Even the largest marine creatures were not safe from its appetite.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -9088452163336193832, guid: 42a64615477af8e4ea09fb58f116119a, type: 3}

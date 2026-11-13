@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: chubby_shark
   FishName: Chubby Shark
+  FishEntry: Its round belly and stubby fins make it a surprisingly clumsy swimmer. Despite its intimidating teeth, it prefers lounging on the ocean floor and eating far more than it needs. It is known to mistake its own tail for food when particularly hungry.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: 3099887476691771142, guid: e6a3fb108b09b9748a972b331f11f55a, type: 3}

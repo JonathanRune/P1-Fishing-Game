@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: tuna_fih_fih
   FishName: Tuna Fih
+  FishEntry: It travels across vast oceans in enormous schools, rarely stopping to rest. Its streamlined body allows it to swim at incredible speeds, making it one of the most relentless hunters of the open sea.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 21300000, guid: 6189e034d26804be3975b322400c7f85, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: long_nose
   FishName: Long Nose
+  FishEntry: Its unusually elongated snout allows it to reach into narrow crevices where other fish cannot. It uses its excellent sense of smell to locate hidden prey buried deep beneath the seabed.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: 8188101673047454638, guid: 90591caf68928834e80fd140df780d12, type: 3}

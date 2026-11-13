@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: crayfish
   FishName: Crayfish
+  FishEntry: It uses its powerful claws to defend itself and crush the shells of small aquatic creatures. When threatened, it walks backward into narrow crevices, raising its claws to appear much larger than it really is.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: -8781757214100938709, guid: 1c742a1738b80ed4c9feeda10dbbd0ec, type: 3}

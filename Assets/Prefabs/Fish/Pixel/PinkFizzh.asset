@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: pink_fizzh
   FishName: Pink Fizzh
+  FishEntry: Its bright pink scales shimmer as it swims, leaving a trail of tiny bubbles in its wake. It is especially active in warm waters, where it gathers with others of its kind to create enormous underwater bubble formations.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -9084868850024915969, guid: 1662ac2d188c6fb4eb02fb1b78f8b509, type: 3}

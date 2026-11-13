@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: ink
   FishName: Ink
+  FishEntry: It releases a thick cloud of ink when threatened, obscuring its surroundings to make a quick escape. Despite its timid nature, it is surprisingly intelligent and has been known to recognize familiar faces.
   Family: 2
   Variants: 05000000i
   Icon: {fileID: 5308161740594130888, guid: eff7a7d83be519c42afea03c6b6c741d, type: 3}

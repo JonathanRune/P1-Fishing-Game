@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: nautilus_nemo_fih
   FishName: Nautilus Nemo
+  FishEntry: Its spiral-shaped shell provides protection from even the most dangerous predators. It navigates the deep ocean using tiny chambers inside its shell to control its buoyancy. Despite its slow movements, it is an exceptionally skilled explorer of the underwater world.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 160114767289012160, guid: 230bbb027f6fc4a739bddde9cf86fccb, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: chill_fih
   FishName: Chill Fih
+  FishEntry: It never seems bothered by anything happening around it. Even when surrounded by predators, it simply floats along with a relaxed expression. Other fish often seek its company, believing its calm presence makes everything less stressful.
   Family: 0
   Variants: 01000000i
   Icon: {fileID: -437315191440782733, guid: 1b902c23a379def48a50066bdc90402b, type: 3}

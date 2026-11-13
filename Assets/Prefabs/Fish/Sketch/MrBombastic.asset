@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: mr_bombastic
   FishName: Mr. Bombastic
+  FishEntry: Its enormous eyes give it an intimidating stare despite its tiny, armored body. It swims with unwavering confidence, seemingly unaware of its ridiculous appearance. Ancient fossils suggest it survived by being too bombastic for predators to approach.
   Family: 1
   Variants: 04000000i
   Icon: {fileID: -5818815700981879914, guid: 4d7b6cd7ab50adf42877aa7aaca7b277, type: 3}
