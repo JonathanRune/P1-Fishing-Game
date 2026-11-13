@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: RainingSunfish
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: raining_sunfish
+  FishName: Raining Sunfish
+  Family: 4
+  Variants: 06000000i
+  Icon: {fileID: -5165543825620221406, guid: f68cab71788b53d4898c3b35d8d54183, type: 3}
+  MinWeight: 1
+  MaxWeight: 1000
+  BaseValue: 500
+  Rarity: 0
+  Trait: 3
+  CatchDifficulty: 0
+  MinDepth: 0
+  MaxDepth: 1000

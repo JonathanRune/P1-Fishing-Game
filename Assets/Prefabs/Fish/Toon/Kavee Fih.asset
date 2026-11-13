@@ -16,7 +16,7 @@ MonoBehaviour:
   FishName: Kavee Fih
   Family: 0
   Variants: 06000000i
-  Icon: {fileID: 9195839913780751611, guid: 2a4167883b7554d0daa7c446a257e109, type: 3}
+  Icon: {fileID: 9195839913780751611, guid: 0f210e1522355524aa2d159350b2fd66, type: 3}
   MinWeight: 1
   MaxWeight: 1000
   BaseValue: 500
