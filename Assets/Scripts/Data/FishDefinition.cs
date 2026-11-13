@@ -12,6 +12,9 @@ public class FishDefinition : ScriptableObject
     [Tooltip("The fish's display name.")]
     public string FishName;
 
+    [Tooltip("The fish's fishdex entry.")]
+    public string FishEntry;
+
 
     [Header("Art Style")]
 
