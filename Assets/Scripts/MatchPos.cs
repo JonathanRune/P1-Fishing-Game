@@ -7,7 +7,7 @@ public class MatchPos : MonoBehaviour
 
     public Vector3 posOffset = new Vector3(0, 0, 0);
     
-    void Update()
+    void LateUpdate()
     {
         objectToMatch.position = objectMatchPoint.position + posOffset;
     }
