@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: star_whale_fih
   FishName: Star Whale
+  FishEntry: Its enormous body glows with tiny, star-like patterns that shimmer in the darkness. It is said to migrate according to the stars, traveling across entire oceans while singing melodies that can be heard for miles.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 21300000, guid: c06437b4367434707b95cd74e2d0712a, type: 3}

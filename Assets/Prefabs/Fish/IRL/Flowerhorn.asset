@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: flowerhorn
   FishName: Flowerhorn
+  FishEntry: Its large, bulbous forehead is believed to bring good fortune to those who keep it. Highly territorial and unusually intelligent, it can recognize its owner and will aggressively defend its territory from anything that approaches.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -4039555160293205294, guid: 5fb920844f4b5154eb24bc86f6ca7cde, type: 3}

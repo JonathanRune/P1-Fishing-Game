@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: fisherman_fizzh
   FishName: Fisherman Fizzh
+  FishEntry: It wears a battered fishing hat and carries a tiny fishing rod wherever it goes. Despite spending its entire life underwater, it is obsessed with catching other fish. Strangely, it has never managed to catch anything.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -501402362828823528, guid: d77c8dcd2315f344e8a210988bed1bb1, type: 3}

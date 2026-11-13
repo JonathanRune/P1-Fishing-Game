@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: koy_glag_fih
   FishName: Koy Glag Fih
+  FishEntry: Its unusual appearance and shimmering scales make it a rare sight in freshwater ponds. It swims in unpredictable patterns, often confusing other fish with its strange movements. Despite its clumsy behavior, it is surprisingly graceful when startled.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: -5412910156287300836, guid: df7caeab4e87744e08d29c4666815e57, type: 3}

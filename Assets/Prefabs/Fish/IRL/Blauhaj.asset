@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: blauhaj
   FishName: "Bl\xE5 Haj"
+  FishEntry: Its bright blue body makes it easily recognizable among other sharks. Despite its intimidating appearance, it is surprisingly friendly and often approaches divers out of curiosity. It is especially fond of swimming alongside boats, following them for miles.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -4672026174867788052, guid: 5844b4aa466221443a2b4a79d9cd32c7, type: 3}

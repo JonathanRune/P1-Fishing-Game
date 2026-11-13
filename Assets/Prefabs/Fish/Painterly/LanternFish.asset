@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: lanternfish
   FishName: LanternFish
+  FishEntry: It produces a faint glow from organs beneath its eyes, illuminating the darkness of the deep sea. It uses this light to lure unsuspecting prey closer, swallowing them before they can escape.
   Family: 2
   Variants: 05000000i
   Icon: {fileID: -5807483148311725757, guid: 8b6656086dd8add4b85e754a49e8af44, type: 3}

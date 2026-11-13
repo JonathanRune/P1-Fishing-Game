@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: chefcarp
   FishName: Chefcarp
+  FishEntry: It is often found near underwater restaurants, where it has developed an unusual fascination with cooking. Using its fins with surprising precision, it gathers ingredients and prepares elaborate meals for other fish. Its signature dish is said to be impossible to resist.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: -311269025467284881, guid: e309581c0c9f6214d8be0a49acc08904, type: 3}

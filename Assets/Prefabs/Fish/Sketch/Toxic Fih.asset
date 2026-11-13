@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: toxic_fih_fih
   FishName: Toxic Fih
+  FishEntry: Its body secretes a highly toxic substance that contaminates the surrounding water. Predators quickly learn to avoid its brightly colored scales, which serve as a warning of its deadly nature.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 1248784056254802929, guid: 6268f92cff8ec4e4c9990123e5bfc0c5, type: 3}

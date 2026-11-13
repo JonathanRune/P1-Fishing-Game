@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: dragonfish
   FishName: Dragonfish
+  FishEntry: Its venomous spines deliver a painful sting to anything foolish enough to approach. It hides among coral reefs and rocky crevices, using its elaborate fins to blend into its surroundings before striking unsuspecting prey.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -5037311908761702574, guid: ad8f3755a43eed04e8a28189aa3c46d5, type: 3}

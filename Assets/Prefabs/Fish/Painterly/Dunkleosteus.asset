@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: dunkleosteus
   FishName: Dunkleosteus
+  FishEntry: Its massive, armored skull is virtually impervious to attack. Rather than conventional teeth, its razor-sharp jaw plates snap shut with devastating force, capable of pulverizing even the toughest materials. Few creatures survive a direct bite from this prehistoric terror.
   Family: 2
   Variants: 06000000i
   Icon: {fileID: -6336068602759512166, guid: a47cfa9aa379d564e8f4904c1e698fde, type: 3}

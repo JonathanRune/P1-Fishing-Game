@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: kawaii_fish_32
   FishName: Kawai Fishx32
+  FishEntry: Its oversized eyes and pastel-colored scales make it irresistibly adorable. It spends most of its time posing for attention, and is known to become dramatically upset if nobody admires its appearance.
   Family: 4
   Variants: 06000000i
   Icon: {fileID: 8615133043788671615, guid: 35df03e661522b64b86006f8387061b5, type: 3}

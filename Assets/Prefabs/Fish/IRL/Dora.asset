@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: dora
   FishName: Dora
+  FishEntry: It is known for its curious nature and excellent sense of direction. It frequently explores unfamiliar waters, collecting interesting objects along the seabed. Despite its small size, it has an extraordinary talent for finding its way home.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -8787548541100646338, guid: 4bcaa340576cdf244804806088f580c6, type: 3}

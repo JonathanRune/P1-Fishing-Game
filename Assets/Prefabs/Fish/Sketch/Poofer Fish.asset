@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: poofer_fish_fih
   FishName: Poofer Fish
+  FishEntry: When threatened, it rapidly swallows water to inflate its body to several times its normal size. Its spines make it difficult for predators to swallow, though it often inflates itself simply to intimidate other fish.
   Family: 1
   Variants: 01000000i
   Icon: {fileID: 21300000, guid: 483d2af6fef6f42978be5844f9868f17, type: 3}

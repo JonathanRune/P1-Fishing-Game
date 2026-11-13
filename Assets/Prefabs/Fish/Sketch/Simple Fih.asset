@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: simple_fih
   FishName: Simple Fih
+  FishEntry: It has no remarkable abilities or unusual features. It swims peacefully through the water, feeding on tiny organisms and avoiding larger predators. Despite its ordinary appearance, it plays an important role in the aquatic ecosystem.
   Family: 1
   Variants: 04000000i
   Icon: {fileID: -1985854403181165474, guid: 9c147902cbbe93747965dad3b14466c1, type: 3}

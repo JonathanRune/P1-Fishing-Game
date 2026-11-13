@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: taisho_sanke
   FishName: Taisho Sanke
+  FishEntry: Its pristine white scales are decorated with vivid red and black markings. Each individual has a unique pattern, making it highly prized among collectors. It is said that the most beautifully patterned specimens bring prosperity to their owners.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -8091215362287094314, guid: d2db1cb3e7d9ea54690cd40b4b21a507, type: 3}

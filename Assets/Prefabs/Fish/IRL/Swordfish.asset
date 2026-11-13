@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: swordfish
   FishName: Swordfish
+  FishEntry: Its long, sword-like bill allows it to slash through schools of fish with incredible speed. It is one of the fastest swimmers in the ocean, capable of reaching astonishing speeds when chasing prey.
   Family: 3
   Variants: 00000000i
   Icon: {fileID: -8567620471142164991, guid: eb1ca0cd0e6818f4fada04cc05f48d2a, type: 3}

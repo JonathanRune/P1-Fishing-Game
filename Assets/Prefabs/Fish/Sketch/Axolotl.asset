@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: axolotl
   FishName: Axolotl
+  FishEntry: It retains its juvenile features throughout its entire life, giving it an eternally young appearance. Its remarkable ability to regenerate lost limbs allows it to recover from injuries that would be fatal to most other creatures.
   Family: 1
   Variants: 04000000i
   Icon: {fileID: 2629135747056496516, guid: f76a2b5a696dd4044826a5c7936a0114, type: 3}

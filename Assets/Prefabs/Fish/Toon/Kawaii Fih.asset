@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: kawaii_fish
   FishName: Kawaii Fih
+  FishEntry: Its tiny body and oversized eyes make it almost unbearably adorable. It wiggles its fins excitedly whenever someone approaches, often gathering in groups to perform synchronized dances for attention.
   Family: 0
   Variants: 0200000006000000i
   Icon: {fileID: -8163950675306197708, guid: c7a3053e0d9d43342a3cc9f59a06e9cf, type: 3}

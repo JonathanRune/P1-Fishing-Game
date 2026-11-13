@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
   ID: clown_fih
   FishName: Clown Fih
+  FishEntry: Its bright colors and unusual markings make it impossible to miss among coral reefs. It performs elaborate dances to entertain nearby fish, though its sense of humor is questionable. Some say its laughter can be heard echoing through the reef.
   Family: 0
   Variants: 06000000i
   Icon: {fileID: 302103791444089842, guid: 36c8a151db139024a82f79f066052b40, type: 3}
