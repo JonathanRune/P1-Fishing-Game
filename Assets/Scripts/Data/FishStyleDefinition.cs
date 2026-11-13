@@ -40,7 +40,7 @@ public enum FishStyleFamily
     Painterly,
 
     /// <summary>Clean, precise artwork using geometric shapes and smooth edges.</summary>
-    Vector,
+    Irl,
 
     /// <summary>Artwork constructed from individual pixels with a limited resolution.</summary>
     PixelArt
