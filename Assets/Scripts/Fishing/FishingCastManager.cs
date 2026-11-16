@@ -269,14 +269,14 @@ public class FishingCastManager : MonoBehaviour
         fishCanvasGroup.alpha = 0f;
         caughtFishPanel.anchoredPosition = panelOriginalPosition + Vector2.down * slideDistance;
         caughtFishPanel.localScale = Vector3.one * 0.85f;
-        fishImage.rectTransform.localScale = Vector3.zero;
+        fishImage.rectTransform.localScale = Vector3.one;
 
         uiAnimation = DOTween.Sequence();
 
         uiAnimation.Append(fishCanvasGroup.DOFade(1f, appearDuration));
         uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(caughtFishPanel.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
-        uiAnimation.Insert(0.2f, fishImage.rectTransform.DOScale(1f, 0.35f).SetEase(Ease.OutBack));
+        uiAnimation.Insert(appearDuration, fishImage.rectTransform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.2f, 3, 0.5f));
 
         onFishCaughtScreen = true;
     }
