@@ -64,7 +64,7 @@ public class PlaneGen : MonoBehaviour
 
     private void Update()
     {
-        planeResolution = Mathf.Clamp(planeResolution, 1, 200);
+        planeResolution = Mathf.Clamp(planeResolution, 1, 400);
 
         UpdateWaveDirections();
         UpdateWaveCenter();

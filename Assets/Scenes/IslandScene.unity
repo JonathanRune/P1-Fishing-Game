@@ -173,7 +173,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1446227460}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
       insertIndex: -1
@@ -184,6 +187,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
   m_PrefabInstance: {fileID: 15144868}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &36611030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 36611032}
+  - component: {fileID: 36611031}
+  m_Layer: 0
+  m_Name: FogManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &36611031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36611030}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e38530d471e1400d81fbf1bb74dc48b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalFogVolumes
+  fogLocations:
+  - {fileID: 1788535937}
+  - {fileID: 1446227460}
+  - {fileID: 376766088}
+  - {fileID: 2090601031}
+  edgeSoftness: 0.6
+--- !u!4 &36611032
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36611030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.93474, y: 1.48164, z: 0.47549}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &79419877 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
@@ -552,7 +605,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1788535937}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
       insertIndex: -1
@@ -692,7 +748,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090601031}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
       insertIndex: -1
@@ -1095,6 +1154,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 345119251}
   m_CullTransparentMesh: 1
+--- !u!1 &376766087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 376766088}
+  - component: {fileID: 376766089}
+  m_Layer: 0
+  m_Name: FogZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &376766088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376766087}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.53064024, y: 0.21961686, z: -0.14462784, w: -0.80577433}
+  m_LocalPosition: {x: -0.51984024, y: -0.059999943, z: 0.30102992}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1332268067}
+  m_LocalEulerAnglesHint: {x: 66.734, y: -30.492, z: 0}
+--- !u!65 &376766089
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376766087}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.760665, y: 4.6592636, z: 7.5889373}
+  m_Center: {x: -0.50304836, y: 0.9211149, z: 0.6658986}
 --- !u!1001 &444127259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1407,6 +1519,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4162460925666488601, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+      propertyPath: m_Dithering
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4162460925666488601, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7756686048898374118, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.046035517
@@ -1426,8 +1546,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6533334674746983822, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 444127260}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100199306415254259, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1174956580}
   m_SourcePrefab: {fileID: 100100000, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+--- !u!1 &539575641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 539575642}
+  m_Layer: 0
+  m_Name: FogZones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &539575642
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539575641}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1136228564}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &605680499
 GameObject:
   m_ObjectHideFlags: 0
@@ -2233,6 +2387,7 @@ Transform:
   - {fileID: 670482615}
   - {fileID: 2028191493}
   - {fileID: 674763286}
+  - {fileID: 539575642}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1148894493 stripped
@@ -2269,6 +2424,30 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f7a9250b8a0fc844bb7080a3bbbbd66c, type: 3}
   m_PrefabInstance: {fileID: 2136269304}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1174956573 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100199306415254259, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+  m_PrefabInstance: {fileID: 468654549}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1174956580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174956573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b580324e049ad47a9a83253c5e397977, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaterFloater
+  floatHeight: 0.05
+  floatStrength: 35
+  floatDamping: 10
+  waterDrag: 2
+  exitDistance: 1
+  waterRefreshInterval: 2
+  followSpeed: 8
 --- !u!1001 &1222171721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2794,7 +2973,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 376766088}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0616401028c372e4b9910edaf5b0aa43, type: 3}
       insertIndex: -1
@@ -3075,6 +3257,59 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1 &1446227459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1446227460}
+  - component: {fileID: 1446227461}
+  m_Layer: 0
+  m_Name: FogZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1446227460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446227459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.49945903, y: 0.34970543, z: -0.2302976, w: 0.75842595}
+  m_LocalPosition: {x: 0.037982836, y: -0.059999943, z: -0.95812064}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 15144869}
+  m_LocalEulerAnglesHint: {x: 66.734, y: -30.492, z: 0}
+--- !u!65 &1446227461
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446227459}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.760665, y: 4.6592636, z: 7.5889373}
+  m_Center: {x: -0.50304836, y: 0.9211149, z: 0.6658986}
 --- !u!1 &1512633417
 GameObject:
   m_ObjectHideFlags: 0
@@ -3270,6 +3505,59 @@ Transform:
   - {fileID: 282836876}
   m_Father: {fileID: 1136228564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1788535936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1788535937}
+  - component: {fileID: 1788535938}
+  m_Layer: 0
+  m_Name: FogZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1788535937
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788535936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.49746424, y: -0.35620162, z: 0.23457527, w: 0.75539666}
+  m_LocalPosition: {x: 0.27, y: -0.059999943, z: -0.17}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 248752486}
+  m_LocalEulerAnglesHint: {x: 66.734, y: -30.492, z: 0}
+--- !u!65 &1788535938
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788535936}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.760665, y: 4.6592636, z: 7.5889373}
+  m_Center: {x: -0.50304836, y: 0.9211149, z: 0.6658986}
 --- !u!1 &1919459233
 GameObject:
   m_ObjectHideFlags: 0
@@ -3356,7 +3644,7 @@ Transform:
   m_GameObject: {fileID: 1919459233}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.46, y: -0, z: 0.24}
+  m_LocalPosition: {x: -5.7, y: -0, z: 4.6}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3673,6 +3961,59 @@ Transform:
   - {fileID: 302172209}
   m_Father: {fileID: 1136228564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2090601030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2090601031}
+  - component: {fileID: 2090601032}
+  m_Layer: 0
+  m_Name: FogZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2090601031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090601030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.35904583, y: -0.6326539, z: 0.41663212, w: 0.545209}
+  m_LocalPosition: {x: -0.67, y: -0.059999943, z: -0.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 282836876}
+  m_LocalEulerAnglesHint: {x: 66.734, y: -30.492, z: 0}
+--- !u!65 &2090601032
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090601030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.760665, y: 4.6592636, z: 7.5889373}
+  m_Center: {x: -0.50304836, y: 0.9211149, z: 0.6658986}
 --- !u!1 &2104232993
 GameObject:
   m_ObjectHideFlags: 0
@@ -4007,6 +4348,7 @@ SceneRoots:
   - {fileID: 1512633422}
   - {fileID: 291053472}
   - {fileID: 907727534}
+  - {fileID: 36611032}
   - {fileID: 2104232996}
   - {fileID: 1263932999}
   - {fileID: 85942156}

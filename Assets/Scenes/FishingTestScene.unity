@@ -460,15 +460,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.959
+      value: 0.481
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.7408968
+      value: 2.831
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.0889444
+      value: 0.337
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -505,6 +505,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
       propertyPath: m_Name
       value: hook
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666261585234168772, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.427
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666261585234168772, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2521,7 +2529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MatchPos
   objectToMatch: {fileID: 2089159208}
   objectMatchPoint: {fileID: 732132866}
-  posOffset: {x: 0.46, y: -1.34, z: -0.24}
+  posOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &2104232993
 GameObject:
   m_ObjectHideFlags: 0
