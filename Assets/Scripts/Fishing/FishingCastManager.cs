@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.InputSystem;
 using System.Collections;
+using DG.Tweening;
 
 public class FishingCastManager : MonoBehaviour
 {
@@ -29,6 +30,17 @@ public class FishingCastManager : MonoBehaviour
     public TMP_Text fishCategory;
     public TMP_Text fishRarity;
     public Image fishImage;
+    
+    [Header("UI Animation")]
+    public RectTransform caughtFishPanel;
+    public float appearDuration = 0.45f;
+    public float disappearDuration = 0.25f;
+    public float slideDistance = 70f;
+
+    private CanvasGroup fishCanvasGroup;
+    private Vector2 panelOriginalPosition;
+    private Sequence uiAnimation;
+    private bool isClosingUI = false;
 
     private Rigidbody rb;
     private Vector3 restingPosition;
@@ -44,13 +56,10 @@ public class FishingCastManager : MonoBehaviour
 
     private void Start()
     {
-        if (caughtFishCanvas != null)
-        {
-            CanvasGroup group = caughtFishCanvas.GetComponent<CanvasGroup>();
+        fishCanvasGroup = caughtFishCanvas.GetComponent<CanvasGroup>();
+        fishCanvasGroup.alpha = 0f;
 
-            if (group != null)
-                group.alpha = 0f;
-        }
+        panelOriginalPosition = caughtFishPanel.anchoredPosition;
 
         if (fishingDestination == null)
         {
@@ -80,19 +89,14 @@ public class FishingCastManager : MonoBehaviour
             return;
 
         // museklik under minispillet må ikke trække linen ind
-        if (minigameActive || isReeling)
+        if (minigameActive || isReeling || isClosingUI)
             return;
 
         if (interactAction.action.WasPressedThisFrame())
         {
             if (onFishCaughtScreen)
             {
-                CanvasGroup group = caughtFishCanvas.GetComponent<CanvasGroup>();
-
-                if (group != null)
-                    group.alpha = 0f;
-
-                onFishCaughtScreen = false;
+                HideCaughtFishUI();
             }
             else if (isCast)
             {
@@ -255,11 +259,45 @@ public class FishingCastManager : MonoBehaviour
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, height * aspectRatio);
         }
 
-        CanvasGroup group = caughtFishCanvas.GetComponent<CanvasGroup>();
+        ShowCaughtFishUI();
+    }
 
-        if (group != null)
-            group.alpha = 1f;
+    private void ShowCaughtFishUI()
+    {
+        uiAnimation?.Kill();
+
+        fishCanvasGroup.alpha = 0f;
+        caughtFishPanel.anchoredPosition = panelOriginalPosition + Vector2.down * slideDistance;
+        caughtFishPanel.localScale = Vector3.one * 0.85f;
+        fishImage.rectTransform.localScale = Vector3.one;
+
+        uiAnimation = DOTween.Sequence();
+
+        uiAnimation.Append(fishCanvasGroup.DOFade(1f, appearDuration));
+        uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition, appearDuration).SetEase(Ease.OutCubic));
+        uiAnimation.Join(caughtFishPanel.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
+        uiAnimation.Insert(appearDuration, fishImage.rectTransform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.2f, 3, 0.5f));
 
         onFishCaughtScreen = true;
+    }
+    
+    private void HideCaughtFishUI()
+    {
+        uiAnimation?.Kill();
+        isClosingUI = true;
+
+        uiAnimation = DOTween.Sequence();
+
+        uiAnimation.Append(fishCanvasGroup.DOFade(0f, disappearDuration));
+        uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition + Vector2.up * slideDistance, disappearDuration).SetEase(Ease.InCubic));
+        uiAnimation.Join(caughtFishPanel.DOScale(0.9f, disappearDuration).SetEase(Ease.InCubic));
+
+        uiAnimation.OnComplete(() =>
+        {
+            onFishCaughtScreen = false;
+            isClosingUI = false;
+            caughtFishPanel.anchoredPosition = panelOriginalPosition;
+            caughtFishPanel.localScale = Vector3.one;
+        });
     }
 }
