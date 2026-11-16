@@ -4,17 +4,6 @@ using UnityEngine;
 using UnityEngine;
 
 
-public enum Rarity
-{
-    Common,
-    Uncommon,
-    Rare,
-    Epic,
-    Legendary,
-
-}
-
-
 public class RarityManager : MonoBehaviour
 {
 
@@ -25,17 +14,17 @@ public class RarityManager : MonoBehaviour
     [Serializable]
     public struct RarityEffect
     {
-        public Rarity rarity;
+        public FishRarity rarity;
         public GameObject prefab;
     }
 
-    private Dictionary<Rarity, GameObject> lookup;
+    private Dictionary<FishRarity, GameObject> lookup;
 
     [SerializeField] private RarityEffect[] effects;
 
     [SerializeField] private float destroyBuffer = 0.1f;
 
-    public GameObject Play(Rarity rarity, Transform anchor)
+    public GameObject Play(FishRarity rarity)
     {
         if (!lookup.TryGetValue(rarity, out GameObject prefab))
         {
@@ -43,7 +32,8 @@ public class RarityManager : MonoBehaviour
             return null;
         }
 
-        GameObject instance = Instantiate(prefab, anchor.position, Quaternion.identity, anchor);
+        GameObject instance = Instantiate(prefab, this.gameObject.transform.position, Quaternion.identity);
+        instance.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         Destroy(instance, GetLifetime(instance) + destroyBuffer);
         return instance;
     }
@@ -72,7 +62,7 @@ public class RarityManager : MonoBehaviour
         }
         Instance = this;
 
-        lookup = new Dictionary<Rarity, GameObject>();
+        lookup = new Dictionary<FishRarity, GameObject>();
         foreach (var e in effects)
         {
             if (e.prefab == null)

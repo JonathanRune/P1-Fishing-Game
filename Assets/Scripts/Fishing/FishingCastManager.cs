@@ -172,13 +172,14 @@ public class FishingCastManager : MonoBehaviour
         StartCoroutine(ReelInRoutine(caughtFish));
     }
 
-    private IEnumerator ReelInRoutine(bool caughtFish)
+    public IEnumerator ReelInRoutine(bool caughtFish)
     {
         isReeling = true;
 
         if (caughtFish && AllFih != null)
         {
             FishDefinition fih = AllFih.GetRandomFishFromRarity();
+            Debug.Log(fih.Rarity);
 
             if (fih != null)
             {
@@ -259,10 +260,10 @@ public class FishingCastManager : MonoBehaviour
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, height * aspectRatio);
         }
 
-        ShowCaughtFishUI();
+        ShowCaughtFishUI(fih);
     }
 
-    private void ShowCaughtFishUI()
+    private void ShowCaughtFishUI(FishDefinition fih)
     {
         uiAnimation?.Kill();
 
@@ -277,6 +278,9 @@ public class FishingCastManager : MonoBehaviour
         uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(caughtFishPanel.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
         uiAnimation.Insert(appearDuration, fishImage.rectTransform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.2f, 3, 0.5f));
+
+        Debug.Log(fih.Rarity);
+        RarityManager.Instance.Play(fih.Rarity);
 
         onFishCaughtScreen = true;
     }
