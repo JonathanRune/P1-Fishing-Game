@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: Kavychan
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: kavy_chan
+  FishName: Kavy-Chan
+  FishEntry: It is known for its charming personality and dramatic reactions to even the smallest surprises. It frequently wiggles its fins to attract attention and becomes unusually energetic whenever its name is called. Other fish find its behavior both confusing and strangely endearing.
+  Family: 1
+  Variants: 01000000i
+  Icon: {fileID: -2022943565326581068, guid: 59c1891834aa4a4489f86b3d0251ac0f, type: 3}
+  MinWeight: 1
+  MaxWeight: 1000
+  BaseValue: 500
+  Rarity: 4
+  Trait: 0
+  CatchDifficulty: 0
+  MinDepth: 0
+  MaxDepth: 1000
