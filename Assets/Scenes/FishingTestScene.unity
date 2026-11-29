@@ -4364,7 +4364,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 635700556}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.65625006
+  m_Size: 0.65625
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5706,7 +5706,7 @@ GameObject:
   - component: {fileID: 1319243049}
   - component: {fileID: 1319243052}
   - component: {fileID: 1319243051}
-  - component: {fileID: 1319243050}
+  - component: {fileID: 1319243053}
   m_Layer: 5
   m_Name: Viewport
   m_TagString: Untagged
@@ -5734,19 +5734,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
---- !u!114 &1319243050
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1319243048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
-  m_ShowMaskGraphic: 0
 --- !u!114 &1319243051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5785,6 +5772,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1319243048}
   m_CullTransparentMesh: 1
+--- !u!114 &1319243053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319243048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 20}
 --- !u!1 &1327894964
 GameObject:
   m_ObjectHideFlags: 0
@@ -7595,7 +7596,6 @@ MonoBehaviour:
   discoveredColor: {r: 0.4745098, g: 0.6, b: 0.33333334, a: 1}
   undiscoveredColor: {r: 0.6509804, g: 0.37254903, b: 0.33333334, a: 1}
   unknownColor: {r: 0.5686275, g: 0.49019608, b: 0.34901962, a: 1}
-  unknownRarityColor: {r: 0.6627451, g: 0.6156863, b: 0.5294118, a: 1}
   previewPanel: {fileID: 377436548}
   previewCanvasGroup: {fileID: 377436551}
   dimBackground: {fileID: 1340020817}
