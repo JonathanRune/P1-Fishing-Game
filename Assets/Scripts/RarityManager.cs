@@ -1,15 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine;
-
 
 public class RarityManager : MonoBehaviour
 {
 
     public static RarityManager Instance { get; private set; }
-
-
 
     [Serializable]
     public struct RarityEffect
