@@ -19,7 +19,7 @@ public class FishPreview : MonoBehaviour
     [Header("Properties")]
     [SerializeField] private TMP_Text familyText;
     [SerializeField] private TMP_Text weightText;
-    [SerializeField] private TMP_Text depthText;
+    [SerializeField] private TMP_Text entryText;
     [SerializeField] private TMP_Text valueText;
 
     [Header("Colors")]
@@ -86,14 +86,14 @@ public class FishPreview : MonoBehaviour
         // Properties
         familyText.text = fish.Family.ToString();
         weightText.text = discovered ? $"{fish.MinWeight:0.##} - {fish.MaxWeight:0.##} kg" : "???";
-        //depthText.text = discovered ? $"{fish.MinDepth:0.##} - {fish.MaxDepth:0.##} m" : "???";
+        entryText.text = discovered ? $"{fish.FishEntry}" : "???";
         valueText.text = discovered ? $"Average price:\n{ math.ceil((fish.MinWeight + fish.MaxWeight)/2 * (1 + fish.BaseValue))} coins" : "???";
 
         Color propertyColor = discovered ? Color.black : unknownColor;
 
         familyText.color = Color.black;
         weightText.color = propertyColor;
-        //depthText.color = propertyColor;
+        entryText.color = propertyColor;
         valueText.color = propertyColor;
 
         OpenAnimation();
