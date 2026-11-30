@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
+using Unity.Mathematics;
 
 public class FishPreview : MonoBehaviour
 {
@@ -85,14 +86,14 @@ public class FishPreview : MonoBehaviour
         // Properties
         familyText.text = fish.Family.ToString();
         weightText.text = discovered ? $"{fish.MinWeight:0.##} - {fish.MaxWeight:0.##} kg" : "???";
-        depthText.text = discovered ? $"{fish.MinDepth:0.##} - {fish.MaxDepth:0.##} m" : "???";
-        valueText.text = discovered ? $"{fish.BaseValue} coins" : "???";
+        //depthText.text = discovered ? $"{fish.MinDepth:0.##} - {fish.MaxDepth:0.##} m" : "???";
+        valueText.text = discovered ? $"Average price:\n{ math.ceil((fish.MinWeight + fish.MaxWeight)/2 * (1 + fish.BaseValue))} coins" : "???";
 
         Color propertyColor = discovered ? Color.black : unknownColor;
 
         familyText.color = Color.black;
         weightText.color = propertyColor;
-        depthText.color = propertyColor;
+        //depthText.color = propertyColor;
         valueText.color = propertyColor;
 
         OpenAnimation();

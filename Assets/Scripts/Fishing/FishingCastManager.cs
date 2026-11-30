@@ -180,6 +180,7 @@ public class FishingCastManager : MonoBehaviour
 
         if (caughtFish && AllFih != null)
         {
+            // AllFih.GetFishFromName("Mosasaurus"); 
             FishDefinition fih = AllFih.GetRandomFishFromRarity();
 
             if (fih != null)
