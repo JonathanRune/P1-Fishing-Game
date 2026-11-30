@@ -30,7 +30,7 @@ public class FishingCastManager : MonoBehaviour
     public TMP_Text fishCategory;
     public TMP_Text fishRarity;
     public Image fishImage;
-    
+
     [Header("UI Animation")]
     public RectTransform caughtFishPanel;
     public float appearDuration = 0.45f;
@@ -58,6 +58,8 @@ public class FishingCastManager : MonoBehaviour
     {
         fishCanvasGroup = caughtFishCanvas.GetComponent<CanvasGroup>();
         fishCanvasGroup.alpha = 0f;
+        fishCanvasGroup.interactable = false;
+        fishCanvasGroup.blocksRaycasts = false;
 
         panelOriginalPosition = caughtFishPanel.anchoredPosition;
 
@@ -88,7 +90,7 @@ public class FishingCastManager : MonoBehaviour
         if (interactAction == null || interactAction.action == null)
             return;
 
-        // museklik under minispillet må ikke trække linen ind
+        // Museklik under minispillet må ikke trække linen ind
         if (minigameActive || isReeling || isClosingUI)
             return;
 
@@ -116,7 +118,7 @@ public class FishingCastManager : MonoBehaviour
 
         isCast = true;
 
-        // aktiverer fysik og tyngdekraft
+        // Aktiverer fysik og tyngdekraft
         rb.isKinematic = false;
         rb.useGravity = true;
 
@@ -130,7 +132,7 @@ public class FishingCastManager : MonoBehaviour
         Debug.Log("Line was cast");
     }
 
-    // kaldes når en partikel har nået krogen
+    // Kaldes når en partikel har nået krogen
     public bool StartMinigameFromBite()
     {
         if (!WaitingForFish)
@@ -179,16 +181,16 @@ public class FishingCastManager : MonoBehaviour
         if (caughtFish && AllFih != null)
         {
             FishDefinition fih = AllFih.GetRandomFishFromRarity();
-            Debug.Log(fih.Rarity);
 
             if (fih != null)
             {
                 Debug.Log($"Caught {fih}!");
+                FishIndex.RegisterCatch(fih);
                 CatchFishUI(fih);
             }
         }
 
-        // stopper fysikken før linen trækkes ind
+        // Stopper fysikken før linen trækkes ind
         if (!rb.isKinematic)
         {
             rb.linearVelocity = Vector3.zero;
@@ -244,11 +246,12 @@ public class FishingCastManager : MonoBehaviour
         fishName.SetText(fih.name);
         fishCategory.SetText(fih.Family.ToString());
         fishRarity.SetText(fih.Rarity.ToString());
+        fishRarity.color = FishDatabase.GetRarityColor(fih.Rarity);
 
         fishImage.sprite = fih.Icon;
         fishImage.preserveAspect = true;
 
-        // holder fiskens originale proportioner
+        // Holder fiskens originale proportioner
         if (fih.Icon != null)
         {
             RectTransform rect = fishImage.rectTransform;
@@ -267,6 +270,10 @@ public class FishingCastManager : MonoBehaviour
     {
         uiAnimation?.Kill();
 
+        // Enable UI interaction
+        fishCanvasGroup.interactable = true;
+        fishCanvasGroup.blocksRaycasts = true;
+
         fishCanvasGroup.alpha = 0f;
         caughtFishPanel.anchoredPosition = panelOriginalPosition + Vector2.down * slideDistance;
         caughtFishPanel.localScale = Vector3.one * 0.85f;
@@ -284,11 +291,15 @@ public class FishingCastManager : MonoBehaviour
 
         onFishCaughtScreen = true;
     }
-    
+
     private void HideCaughtFishUI()
     {
         uiAnimation?.Kill();
         isClosingUI = true;
+
+        // Prevent the hidden UI from blocking other UI
+        fishCanvasGroup.interactable = false;
+        fishCanvasGroup.blocksRaycasts = false;
 
         uiAnimation = DOTween.Sequence();
 
