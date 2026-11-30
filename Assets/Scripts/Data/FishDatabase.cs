@@ -4,7 +4,7 @@ using System.Collections.Generic;
 [CreateAssetMenu(menuName = "Fishing/Fish Database")]
 public class FishDatabase : ScriptableObject
 {
-    public List<FishDefinition> Fish;
+        public List<FishDefinition> Fish;
 
     public Dictionary<string, List<float>> Rarities = new Dictionary<string, List<float>>();
 
@@ -35,6 +35,19 @@ public class FishDatabase : ScriptableObject
         }
 
         return availableFish[Random.Range(0, availableFish.Count)];
+    }
+    
+    public static Color GetRarityColor(FishRarity rarity)
+    {
+        return rarity switch
+        {
+            FishRarity.Common    => new Color32(153, 153, 153, 255),
+            FishRarity.Uncommon  => new Color32(121, 153, 85, 255),
+            FishRarity.Rare      => new Color32(93, 140, 194, 255),
+            FishRarity.Epic      => new Color32(146, 92, 177, 255),
+            FishRarity.Legendary => new Color32(193, 123, 44, 255),
+            _ => Color.white
+        };
     }
 }
 

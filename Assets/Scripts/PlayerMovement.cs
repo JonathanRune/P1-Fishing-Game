@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
     public float RotationSpeed = 15f;
     public Transform CameraTransform;
 
+    public bool canMove = true;
+
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
 
@@ -42,6 +44,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (!canMove) return;
+        
         Vector3 input = _moveAction.ReadValue<Vector3>();
         _moveValue = new Vector2(input.x, input.z);
         _sprintValue = _sprintAction.ReadValue<float>();
