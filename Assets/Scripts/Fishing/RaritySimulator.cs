@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,9 +14,10 @@ public class RaritySimulator : MonoBehaviour
     [SerializeField] private TMP_Text FishRarityLabel;
     [SerializeField] private Image FishImage;
 
-     [Header("Controller")]
-    [SerializeField] private bool Paused = true;
+    [Header("Controller")]
+    [SerializeField] private bool Paused = false;
     [SerializeField] private int StopAt = 1000;
+    [SerializeField] private bool Reset = false;
 
     Dictionary<FishRarity, int> RolledRarities;
 
@@ -45,8 +47,8 @@ public class RaritySimulator : MonoBehaviour
         RarityLogged = "Simulated rolls:\n";
         foreach (var rarity in RolledRarities)
         {
-            RarityLogged += $"{rarity.Key}: {rarity.Value}\n";
-            rolls += rarity.Value;
+            float percentage = (float)rarity.Value / rolls * 100f;
+            RarityLogged += $"{rarity.Key}: {rarity.Value} ({percentage:F2}%)\n";
         }
         RarityLogged += $"{rolls}";
 
@@ -82,13 +84,28 @@ public class RaritySimulator : MonoBehaviour
         UpdateFishRarityLabel(fish);
     }
 
+    void ResetSimulation()
+    {
+        Reset = false;
+        rolls = 0;
+        RolledRarities = new Dictionary<FishRarity, int>
+        {
+            { FishRarity.Common, 0 },
+            { FishRarity.Uncommon, 0 },
+            { FishRarity.Rare, 0 },
+            { FishRarity.Epic, 0 },
+            { FishRarity.Legendary, 0 },
+        };
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (Reset) ResetSimulation();
         if (Paused) return;
         if (rolls >= StopAt) return;
-        rolls = 0;
 
+        rolls++;
         FishDefinition thisFish = databse.GetRandomFishFromRarity();
 
         UpdateFishDisplay(thisFish);
