@@ -1529,6 +1529,7 @@ GameObject:
   m_Component:
   - component: {fileID: 291053472}
   - component: {fileID: 291053473}
+  - component: {fileID: 291053474}
   m_Layer: 0
   m_Name: FishingCastManager
   m_TagString: Untagged
@@ -1579,6 +1580,19 @@ MonoBehaviour:
   appearDuration: 0.45
   disappearDuration: 0.25
   slideDistance: 70
+--- !u!114 &291053474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291053471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 542f04d4e63952b45b1d9a5170d1b8c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Logging
+  AllFih: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
 --- !u!1001 &292063215
 PrefabInstance:
   m_ObjectHideFlags: 0

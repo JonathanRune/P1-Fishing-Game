@@ -17,7 +17,7 @@ public class FishDatabase : ScriptableObject
     public FishDefinition GetRandomFishFromRarity()
     {
         float roll = Random.value;
-
+        
         Debug.Log($"Roll: {roll}");
         FishRarity rarity = roll switch
         {

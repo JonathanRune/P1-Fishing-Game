@@ -188,6 +188,8 @@ public class FishingCastManager : MonoBehaviour
                 Debug.Log($"Caught {fih}!");
                 FishIndex.RegisterCatch(fih);
                 CatchFishUI(fih);
+                // Logs the fish that was cought 
+                FihType?.Invoke($"Caught {fih}");
             }
         }
 
@@ -316,4 +318,8 @@ public class FishingCastManager : MonoBehaviour
             caughtFishPanel.localScale = Vector3.one;
         });
     }
+    
+    //event for logging the type of fih
+    public event FihTypeHandler FihType;
+    public delegate void FihTypeHandler(string type);
 }
