@@ -211,7 +211,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &252801694
 RectTransform:
   m_ObjectHideFlags: 0
@@ -849,8 +849,9 @@ MonoBehaviour:
   FishNameLabel: {fileID: 1476941662}
   FishRarityLabel: {fileID: 429975887}
   FishImage: {fileID: 597621534}
-  Paused: 1
+  Paused: 0
   StopAt: 1000
+  Reset: 0
 --- !u!1 &660510126
 GameObject:
   m_ObjectHideFlags: 0
