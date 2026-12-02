@@ -20,9 +20,7 @@ MonoBehaviour:
   Icon: {fileID: -5165543825620221406, guid: f68cab71788b53d4898c3b35d8d54183, type: 3}
   MinWeight: 247
   MaxWeight: 1000
-  BaseValue: 0.12
-  Weight: 0
-  Price: 0
+  BaseValue: 5
   Rarity: 0
   Trait: 3
   CatchDifficulty: 0
