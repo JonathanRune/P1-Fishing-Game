@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -27,12 +28,9 @@ public class Logging : MonoBehaviour
     // counter for the amount fished
     private float FihingTimes;
     
-<<<<<<< Updated upstream
-=======
     // makes the code a bit more compact
     private FishingCastManager fishingCastManager;
     
->>>>>>> Stashed changes
     //stopwatch to time how long the game has been running
     private Stopwatch sw = new Stopwatch();
     
@@ -46,11 +44,8 @@ public class Logging : MonoBehaviour
             File.WriteAllText(path, "Log");
         }
         //Content of the file
-<<<<<<< Updated upstream
-        string StartContent = "\n \n \nLogin Time: " + System.DateTime.Now + "\n \n";
-=======
+        
         string StartContent = "\n \n \nLogin Time: " + DateTime.Now + "\n \n";
->>>>>>> Stashed changes
         
         //Starting the Stopwatch
         sw.Start();
@@ -64,13 +59,7 @@ public class Logging : MonoBehaviour
     {
         //Content of the file
         string FishingTimesSTRING = "Fish Caught: " + FihingTimes + "\n";
-        
-        // -//-
-<<<<<<< Updated upstream
-        string EndContent = "Logoff Time: " + System.DateTime.Now + "\n";
-=======
         string EndContent = "Logoff Time: " + DateTime.Now + "\n";
->>>>>>> Stashed changes
         
         //Stopping the Stopwatch, and formatting it so it looks nice [:
         sw.Stop();
@@ -86,22 +75,11 @@ public class Logging : MonoBehaviour
     void Start()
     {
         StartText();
-        
-<<<<<<< Updated upstream
-        //subscribing to the fihType event
-        FishingCastManager fihType = GetComponent<FishingCastManager>();
-        fihType.FihType += FishingCastManager_fihType;
-        
-        // -//- fihRarity
-        FishingCastManager fihRarity = GetComponent<FishingCastManager>();
-        fihRarity.FihRarity += FishingCastManager_fihRarity;
-=======
         //subscribing to the fih events 
         fishingCastManager = GetComponent<FishingCastManager>();
         
         fishingCastManager.FihType += FishingCastManager_fihType;
         fishingCastManager.FihRarity += FishingCastManager_fihRarity;
->>>>>>> Stashed changes
 
     }
     
@@ -110,8 +88,6 @@ public class Logging : MonoBehaviour
         LogUpdated();
         EndText();
     }
-<<<<<<< Updated upstream
-=======
 
     private void LogUpdated()
     {
@@ -122,20 +98,13 @@ public class Logging : MonoBehaviour
         File.AppendAllText(path, stringBuilder.ToString());
         stringBuilder.Clear();
     }
->>>>>>> Stashed changes
     
     //when fihType event is call itll update the log with the caught fish
     private void FishingCastManager_fihType(string type)
     {
         string Type = "Type: " + type + "\n \n";
-<<<<<<< Updated upstream
-        File.AppendAllText(path,Type);
-        Debug.Log("Log Updated(Fish Type)");
-=======
-        
         stringBuilder.AppendLine(Type);
-        
->>>>>>> Stashed changes
+        Debug.Log("Log Updated(Fish Type)");
         // adds one the counter for the amount of fish you caught during the session
         FihingTimes++;
     }
@@ -143,14 +112,7 @@ public class Logging : MonoBehaviour
     // -//- fihRarity
     private void FishingCastManager_fihRarity(string rarity)
     {
-<<<<<<< Updated upstream
-        string Type = "Rarity: " + rarity + "\n";
-        File.AppendAllText(path,Type);
-        Debug.Log("Log Updated(Fish Rarity)");
-    }
-=======
         string Rarity = "Rarity: " + rarity;
-        
         stringBuilder.AppendLine(Rarity);
     }
 
@@ -159,6 +121,4 @@ public class Logging : MonoBehaviour
         fishingCastManager.FihType -= FishingCastManager_fihType;
         fishingCastManager.FihRarity -= FishingCastManager_fihRarity;
     }
-    
->>>>>>> Stashed changes
 }
