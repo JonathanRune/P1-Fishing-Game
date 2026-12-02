@@ -34,45 +34,52 @@ public class PlaneGen : MonoBehaviour
 
     private Mesh myMesh;
     private MeshFilter meshFilter;
-
-    private Vector3[] baseVertices;
-    private Vector3[] animatedVertices;
-    private int[] triangles;
-
+    private MeshRenderer meshRenderer;
+    private MaterialPropertyBlock waveProperties;
     private Vector2 cachedPlaneSize;
     private int cachedResolution;
-
+    private Bounds flatBounds;
     private Vector2 primaryDir;
     private Vector2 secondaryDir;
     private Vector2 detailDir;
     private Vector2 waveCenter;
 
+    private static readonly int WaveEnabledID = Shader.PropertyToID("_GPUWaveEnabled");
+    private static readonly int WaveParamsID = Shader.PropertyToID("_GPUWaveParams");
+    private static readonly int WaveCenterID = Shader.PropertyToID("_GPUWaveCenter");
+    private static readonly int WavePrimaryID = Shader.PropertyToID("_GPUWavePrimary");
+    private static readonly int WaveSecondaryID = Shader.PropertyToID("_GPUWaveSecondary");
+    private static readonly int WaveDetailID = Shader.PropertyToID("_GPUWaveDetail");
+    private static readonly int WaveGridID = Shader.PropertyToID("_GPUWaveGrid");
+
     private void Awake()
     {
         meshFilter = GetComponent<MeshFilter>();
+        meshRenderer = GetComponent<MeshRenderer>();
+        waveProperties = new MaterialPropertyBlock();
 
         myMesh = new Mesh();
         myMesh.name = "Generated Ocean";
-        myMesh.MarkDynamic();
-
         meshFilter.mesh = myMesh;
 
+        GeneratePlane();
         UpdateWaveDirections();
         UpdateWaveCenter();
-        GeneratePlane();
+        UpdateShader();
+
+        if (meshRenderer.sharedMaterial == null || !meshRenderer.sharedMaterial.HasProperty(WaveEnabledID))
+            Debug.LogWarning("PlaneGen: The water material must use the updated GPU water shader.", this);
     }
 
-    private void Update()
+    private void LateUpdate()
     {
-        planeResolution = Mathf.Clamp(planeResolution, 1, 400);
+        // meshet ændres kun hvis størrelsen eller opløsningen ændres
+        if (cachedPlaneSize != planeSize || cachedResolution != Mathf.Clamp(planeResolution, 1, 200))
+            GeneratePlane();
 
         UpdateWaveDirections();
         UpdateWaveCenter();
-
-        if (cachedPlaneSize != planeSize || cachedResolution != planeResolution)
-            GeneratePlane();
-
-        AnimateWaves();
+        UpdateShader();
     }
 
     private void UpdateWaveDirections()
@@ -92,43 +99,36 @@ public class PlaneGen : MonoBehaviour
     {
         int resolution = Mathf.Clamp(planeResolution, 1, 200);
         int vertexCount = (resolution + 1) * (resolution + 1);
-
-        baseVertices = new Vector3[vertexCount];
-        animatedVertices = new Vector3[vertexCount];
-        triangles = new int[resolution * resolution * 6];
-
+        Vector3[] vertices = new Vector3[vertexCount];
+        Vector3[] normals = new Vector3[vertexCount];
+        int[] triangles = new int[resolution * resolution * 6];
         float xStep = planeSize.x / resolution;
         float zStep = planeSize.y / resolution;
 
-        // opretter vandets mesh
+        // opretter det flade mesh som gpu'en senere bøjer
         for (int z = 0; z <= resolution; z++)
         {
             for (int x = 0; x <= resolution; x++)
             {
                 int index = z * (resolution + 1) + x;
-
                 float xPos = x * xStep - planeSize.x / 2f;
                 float zPos = z * zStep - planeSize.y / 2f;
-
-                Vector3 vertex = new Vector3(xPos, 0f, zPos);
-
-                baseVertices[index] = vertex;
-                animatedVertices[index] = vertex;
+                vertices[index] = new Vector3(xPos, 0f, zPos);
+                normals[index] = Vector3.up;
             }
         }
 
         int triangleIndex = 0;
 
+        // forbinder punkterne med de samme trekanter som før
         for (int z = 0; z < resolution; z++)
         {
             for (int x = 0; x < resolution; x++)
             {
                 int i = z * (resolution + 1) + x;
-
                 triangles[triangleIndex++] = i;
                 triangles[triangleIndex++] = i + resolution + 1;
                 triangles[triangleIndex++] = i + resolution + 2;
-
                 triangles[triangleIndex++] = i;
                 triangles[triangleIndex++] = i + resolution + 2;
                 triangles[triangleIndex++] = i + 1;
@@ -136,39 +136,41 @@ public class PlaneGen : MonoBehaviour
         }
 
         myMesh.Clear();
-        myMesh.vertices = animatedVertices;
+        myMesh.vertices = vertices;
         myMesh.triangles = triangles;
-        myMesh.RecalculateNormals();
+        myMesh.normals = normals;
         myMesh.RecalculateBounds();
-
+        flatBounds = myMesh.bounds;
         cachedPlaneSize = planeSize;
         cachedResolution = resolution;
     }
 
-    private void AnimateWaves()
+    private float WaveTime => Time.timeSinceLevelLoad * waveSpeed;
+
+    private float Frequency(float wavelength) => Mathf.PI * 2f / Mathf.Max(0.1f, wavelength);
+
+    private void UpdateShader()
     {
-        if (myMesh == null || baseVertices == null)
-            return;
+        // sender kun bølgernes indstillinger og tid til gpu'en
+        // materialets øvrige indstillinger ændres ikke
+        meshRenderer.GetPropertyBlock(waveProperties);
+        waveProperties.SetFloat(WaveEnabledID, 1f);
+        waveProperties.SetVector(WaveParamsID, new Vector4(waveAmplitude, inwardMovement, radialIrregularity, WaveTime));
+        waveProperties.SetVector(WaveCenterID, new Vector4(waveCenter.x, waveCenter.y, 0f, 0f));
+        waveProperties.SetVector(WavePrimaryID, new Vector4(primaryDir.x, primaryDir.y, Frequency(primaryWavelength), primaryStrength));
+        waveProperties.SetVector(WaveSecondaryID, new Vector4(secondaryDir.x, secondaryDir.y, Frequency(secondaryWavelength), secondaryStrength));
+        waveProperties.SetVector(WaveDetailID, new Vector4(detailDir.x, detailDir.y, Frequency(detailWavelength), detailStrength));
+        waveProperties.SetVector(WaveGridID, new Vector4(planeSize.x / cachedResolution, planeSize.y / cachedResolution, planeSize.x * 0.5f, planeSize.y * 0.5f));
+        meshRenderer.SetPropertyBlock(waveProperties);
 
-        float time = Time.timeSinceLevelLoad * waveSpeed;
-
-        Matrix4x4 localToWorld = transform.localToWorldMatrix;
-        Matrix4x4 worldToLocal = transform.worldToLocalMatrix;
-
-        for (int i = 0; i < baseVertices.Length; i++)
-        {
-            Vector3 worldPosition = localToWorld.MultiplyPoint3x4(baseVertices[i]);
-
-            float wave = GetWaveHeight(worldPosition.x, worldPosition.z, time);
-
-            worldPosition.y += wave;
-
-            animatedVertices[i] = worldToLocal.MultiplyPoint3x4(worldPosition);
-        }
-
-        myMesh.vertices = animatedVertices;
-        myMesh.RecalculateNormals();
-        myMesh.RecalculateBounds();
+        // unity kender ikke gpu'ens bølger, så vi udvider grænserne omkring meshet
+        // så vandet ikke forsvinder når en bølge ligger uden for det flade mesh
+        Vector3 localOffset = transform.worldToLocalMatrix.MultiplyVector(Vector3.up * Mathf.Abs(waveAmplitude));
+        Vector3 padding = new Vector3(Mathf.Abs(localOffset.x), Mathf.Abs(localOffset.y), Mathf.Abs(localOffset.z));
+        Bounds bounds = flatBounds;
+        bounds.extents += padding;
+        if (myMesh.bounds != bounds)
+            myMesh.bounds = bounds;
     }
 
     private float GetWaveHeight(float x, float z, float time)
@@ -176,34 +178,24 @@ public class PlaneGen : MonoBehaviour
         Vector2 position = new Vector2(x, z);
         Vector2 relative = position - waveCenter;
 
-        // bøjer de cirkulære bølger, så de ikke er helt ens
+        // samme bølgefunktion som i shaderen, men kun til højdemålinger på cpu'en
         float distortion = Mathf.Sin(relative.x * 0.17f + relative.y * 0.11f) * radialIrregularity;
         distortion += Mathf.Sin(relative.x * 0.09f - relative.y * 0.23f) * radialIrregularity * 0.5f;
-
         float radialDistance = relative.magnitude + distortion;
 
-        float primaryFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, primaryWavelength);
-        float secondaryFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, secondaryWavelength);
-        float detailFrequency = Mathf.PI * 2f / Mathf.Max(0.1f, detailWavelength);
-
-        // blander retningsbestemte bølger med bølger der bevæger sig indad
         float primaryPosition = Mathf.Lerp(Vector2.Dot(position, primaryDir), -radialDistance, inwardMovement);
         float secondaryPosition = Mathf.Lerp(Vector2.Dot(position, secondaryDir), -radialDistance, inwardMovement);
         float detailPosition = Mathf.Lerp(Vector2.Dot(position, detailDir), -radialDistance, inwardMovement);
 
-        float primary = Mathf.Sin(primaryPosition * primaryFrequency - time);
-
-        float secondary = Mathf.Sin(secondaryPosition * secondaryFrequency - time * 1.3f + 1.7f);
-
-        float detail = Mathf.Sin(detailPosition * detailFrequency - time * 1.8f + 2.3f);
-
+        float primary = Mathf.Sin(primaryPosition * Frequency(primaryWavelength) - time);
+        float secondary = Mathf.Sin(secondaryPosition * Frequency(secondaryWavelength) - time * 1.3f + 1.7f);
+        float detail = Mathf.Sin(detailPosition * Frequency(detailWavelength) - time * 1.8f + 2.3f);
         float totalStrength = primaryStrength + secondaryStrength + detailStrength;
 
         if (totalStrength <= 0f)
             return 0f;
 
         float combined = primary * primaryStrength + secondary * secondaryStrength + detail * detailStrength;
-
         return combined / totalStrength * waveAmplitude;
     }
 
@@ -219,21 +211,22 @@ public class PlaneGen : MonoBehaviour
 
         UpdateWaveDirections();
         UpdateWaveCenter();
-
         Vector3 surfacePosition = transform.TransformPoint(new Vector3(local.x, 0f, local.z));
 
-        float time = Time.timeSinceLevelLoad * waveSpeed;
-
-        // bruger samme bølger som meshet, så floating stadig virker
-        float wave = GetWaveHeight(surfacePosition.x, surfacePosition.z, time);
-
-        height = surfacePosition.y + wave;
-
+        // beregner kun højden dér hvor et objekt har brug for den
+        height = surfacePosition.y + GetWaveHeight(surfacePosition.x, surfacePosition.z, WaveTime);
         return true;
     }
 
     private void OnDestroy()
     {
+        if (meshRenderer != null && waveProperties != null)
+        {
+            meshRenderer.GetPropertyBlock(waveProperties);
+            waveProperties.SetFloat(WaveEnabledID, 0f);
+            meshRenderer.SetPropertyBlock(waveProperties);
+        }
+
         if (myMesh != null)
             Destroy(myMesh);
     }

@@ -1,8 +1,16 @@
-
 Shader "Custom/Water Height Toon Foam"
 {
     Properties
     {
+        // bølgeindstillingerne styres af planegen
+        [HideInInspector] _GPUWaveEnabled ("GPU Wave Enabled", Float) = 0
+        [HideInInspector] _GPUWaveParams ("GPU Wave Params", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWaveCenter ("GPU Wave Center", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWavePrimary ("GPU Wave Primary", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWaveSecondary ("GPU Wave Secondary", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWaveDetail ("GPU Wave Detail", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWaveGrid ("GPU Wave Grid", Vector) = (1, 1, 50, 50)
+
         [Header(Wave Colors)]
         _LowColor ("Low Wave Color", Color) = (0.075, 0.486, 0.569, 1)
         _MidColor ("Middle Wave Color", Color) = (0.165, 0.718, 0.780, 1)
@@ -157,6 +165,13 @@ Shader "Custom/Water Height Toon Foam"
             SAMPLER(sampler_RefractionNormal);
 
             CBUFFER_START(UnityPerMaterial)
+                float _GPUWaveEnabled;
+                float4 _GPUWaveParams;
+                float4 _GPUWaveCenter;
+                float4 _GPUWavePrimary;
+                float4 _GPUWaveSecondary;
+                float4 _GPUWaveDetail;
+                float4 _GPUWaveGrid;
                 half4 _LowColor;
                 half4 _MidColor;
                 half4 _HighColor;
@@ -226,13 +241,88 @@ Shader "Custom/Water Height Toon Foam"
                 float _RimPower;
             CBUFFER_END
 
+            // samme bølgefunktion som planegen bruger til højdemålinger på cpu'en
+            float GetGPUWaveHeight(float2 position)
+            {
+                float2 relative = position - _GPUWaveCenter.xy;
+                float distortion = sin(relative.x * 0.17 + relative.y * 0.11) * _GPUWaveParams.z;
+                distortion += sin(relative.x * 0.09 - relative.y * 0.23) * _GPUWaveParams.z * 0.5;
+                float radialDistance = length(relative) + distortion;
+
+                float primaryPosition = lerp(dot(position, _GPUWavePrimary.xy), -radialDistance, _GPUWaveParams.y);
+                float secondaryPosition = lerp(dot(position, _GPUWaveSecondary.xy), -radialDistance, _GPUWaveParams.y);
+                float detailPosition = lerp(dot(position, _GPUWaveDetail.xy), -radialDistance, _GPUWaveParams.y);
+                float time = _GPUWaveParams.w;
+
+                float primary = sin(primaryPosition * _GPUWavePrimary.z - time);
+                float secondary = sin(secondaryPosition * _GPUWaveSecondary.z - time * 1.3 + 1.7);
+                float detail = sin(detailPosition * _GPUWaveDetail.z - time * 1.8 + 2.3);
+                float totalStrength = _GPUWavePrimary.w + _GPUWaveSecondary.w + _GPUWaveDetail.w;
+
+                if (totalStrength <= 0.0)
+                    return 0.0;
+
+                float combined = primary * _GPUWavePrimary.w + secondary * _GPUWaveSecondary.w + detail * _GPUWaveDetail.w;
+                return combined / totalStrength * _GPUWaveParams.x;
+            }
+
+            // beregner kanten mellem to punkter på det deformerede mesh
+            float3 GPUWaveEdge(float3 baseWS, float centerHeight, float3 offsetOS, float3 localUp)
+            {
+                float3 offsetWS = mul((float3x3)GetObjectToWorldMatrix(), offsetOS);
+                float height = GetGPUWaveHeight((baseWS + offsetWS).xz);
+                return offsetOS + localUp * (height - centerHeight);
+            }
+
+            // genskaber normalerne ud fra trekanterne omkring hvert punkt
+            // bruger samme trekantmønster og afstand mellem punkter som det gamle mesh
+            float3 GetGPUWaveNormal(float3 positionOS, float3 baseWS, float centerHeight)
+            {
+                float dx = _GPUWaveGrid.x;
+                float dz = _GPUWaveGrid.y;
+                float3 localUp = mul((float3x3)GetWorldToObjectMatrix(), float3(0, 1, 0));
+
+                float3 n = GPUWaveEdge(baseWS, centerHeight, float3(0, 0, dz), localUp);
+                float3 ne = GPUWaveEdge(baseWS, centerHeight, float3(dx, 0, dz), localUp);
+                float3 e = GPUWaveEdge(baseWS, centerHeight, float3(dx, 0, 0), localUp);
+                float3 s = GPUWaveEdge(baseWS, centerHeight, float3(0, 0, -dz), localUp);
+                float3 sw = GPUWaveEdge(baseWS, centerHeight, float3(-dx, 0, -dz), localUp);
+                float3 w = GPUWaveEdge(baseWS, centerHeight, float3(-dx, 0, 0), localUp);
+
+                // ved kanten tæller kun de trekanter der faktisk findes
+                bool hasN = positionOS.z < _GPUWaveGrid.w - dz * 0.5;
+                bool hasS = positionOS.z > -_GPUWaveGrid.w + dz * 0.5;
+                bool hasE = positionOS.x < _GPUWaveGrid.z - dx * 0.5;
+                bool hasW = positionOS.x > -_GPUWaveGrid.z + dx * 0.5;
+                float3 normalOS = float3(0, 0, 0);
+
+                if (hasN && hasE) normalOS += cross(n, ne) + cross(ne, e);
+                if (hasE && hasS) normalOS += cross(e, s);
+                if (hasS && hasW) normalOS += cross(s, sw) + cross(sw, w);
+                if (hasW && hasN) normalOS += cross(w, n);
+
+                if (dot(normalOS, normalOS) <= 1e-20)
+                    return TransformObjectToWorldNormal(float3(0, 1, 0));
+
+                return TransformObjectToWorldNormal(normalize(normalOS));
+            }
+
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
 
                 OUT.positionWS = TransformObjectToWorld(IN.positionOS.xyz);
-                OUT.positionCS = TransformWorldToHClip(OUT.positionWS);
                 OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+
+                // flytter vandets punkter på gpu'en i stedet for på cpu'en
+                if (_GPUWaveEnabled > 0.5)
+                {
+                    float height = GetGPUWaveHeight(OUT.positionWS.xz);
+                    OUT.normalWS = GetGPUWaveNormal(IN.positionOS.xyz, OUT.positionWS, height);
+                    OUT.positionWS.y += height;
+                }
+
+                OUT.positionCS = TransformWorldToHClip(OUT.positionWS);
                 OUT.fogFactor = ComputeFogFactor(OUT.positionCS.z);
                 OUT.screenPos = ComputeScreenPos(OUT.positionCS);
 
