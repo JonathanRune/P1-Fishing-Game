@@ -102,7 +102,7 @@ public class Logging : MonoBehaviour
     //when fihType event is call itll update the log with the caught fish
     private void FishingCastManager_fihType(string type)
     {
-        string Type = "Type: " + type + "\n \n";
+        string Type = "Type: " + type + "\n";
         stringBuilder.AppendLine(Type);
         Debug.Log("Log Updated(Fish Type)");
         // adds one the counter for the amount of fish you caught during the session
