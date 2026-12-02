@@ -1,10 +1,29 @@
 
-Login Time: 02/12/2026 10:04:35
-Logoff Time: 02/12/2026 10:04:38
-Total Time: 00:00:02
-Login Time: 02/12/2026 10:06:30
-Logoff Time: 02/12/2026 10:06:31
+ 
+ 
+Login Time: 02-12-2026 12:09:01
+ 
+Rarity: Common
+Type: Caught Dora (FishDefinition)
+ 
+Rarity: Epic
+Type: Caught FishermanFizz (FishDefinition)
+ 
+Rarity: Common
+Type: Caught Dora (FishDefinition)
+ 
+Fish Caught: 3
+Total Time: 00:00:44
+ 
+Logoff Time: 02-12-2026 12:09:45
+
+ 
+ 
+Login Time: 02-12-2026 12:42:48
+ 
+Fish Caught: 0
 Total Time: 00:00:00
+<<<<<<< HEAD
 Login Time: 02/12/2026 10:26:07
 Logoff Time: 02/12/2026 10:26:21
 Total Time: 00:00:13
@@ -78,3 +97,10 @@ Total Time: 00:00:45
 Login Time: 02/12/2026 11:35:09
 Logoff Time: 02/12/2026 11:35:19
 Total Time: 00:00:09
+Login Time: 12/2/2026 12:38:52 PM
+Logoff Time: 12/2/2026 12:39:16 PM
+Total Time: 00:00:23
+=======
+ 
+Logoff Time: 02-12-2026 12:42:49
+>>>>>>> 443ab3dceeb04db4f65ceb5fcae192f142e7d1d6

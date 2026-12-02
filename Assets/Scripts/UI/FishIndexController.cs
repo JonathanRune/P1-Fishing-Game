@@ -8,6 +8,7 @@ public class FishIndexController : MonoBehaviour
     [Header("References")]
     [SerializeField] private FishIndex fishIndex;
     [SerializeField] private RectTransform panel;
+    [SerializeField] private FishingCastManager castManager;
 
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -22,8 +23,7 @@ public class FishIndexController : MonoBehaviour
 
     public bool IsOpen { get; private set; }
 
-    public bool IsBlockingInput =>
-        IsOpen || (uiAnimation != null && uiAnimation.IsPlaying());
+    public bool IsBlockingInput => IsOpen || (uiAnimation != null && uiAnimation.IsPlaying());
 
     private void Awake()
     {
@@ -37,10 +37,10 @@ public class FishIndexController : MonoBehaviour
         canvasGroup.blocksRaycasts = false;
 
         panel.anchoredPosition = originalPosition + Vector2.down * slideDistance;
-
         panel.localScale = originalScale * closedScale;
 
         uiAnimation = DOTween.Sequence();
+
         uiAnimation.Append(canvasGroup.DOFade(1f, appearDuration));
         uiAnimation.Join(panel.DOAnchorPos(originalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(panel.DOScale(originalScale, appearDuration).SetEase(Ease.OutBack));
@@ -52,10 +52,18 @@ public class FishIndexController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        // lukker indekset hvis spilleren ikke længere må have det åbent
+        if (castManager != null && !castManager.CanOpenFishIndex)
         {
-            Toggle();
+            if (IsOpen)
+                Close();
+
+            return;
         }
+
+        // åbner og lukker indekset med tab
+        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+            Toggle();
     }
 
     public void Toggle()
@@ -68,7 +76,8 @@ public class FishIndexController : MonoBehaviour
 
     public void Open()
     {
-        if (IsOpen)
+        // tjekker om spilleren må åbne indekset
+        if (IsOpen || (castManager != null && !castManager.CanOpenFishIndex))
             return;
 
         IsOpen = true;
@@ -88,6 +97,7 @@ public class FishIndexController : MonoBehaviour
 
         IsOpen = false;
 
+        // stopper ui interaktion med det samme selvom animationen stadig kører
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
 

@@ -1108,7 +1108,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 50}
-  m_SizeDelta: {x: 56, y: 56}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &108591100
 MonoBehaviour:
@@ -1346,7 +1346,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 50}
-  m_SizeDelta: {x: 60, y: 100}
+  m_SizeDelta: {x: 49, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &254421693
 MonoBehaviour:
@@ -1368,8 +1368,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 0c26cc2240f5e49fa878815922cac94d, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1377,7 +1377,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 4
 --- !u!222 &254421694
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1654,6 +1654,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishingCastManager
   fishingDestination: {fileID: 732132865}
   fishingMinigame: {fileID: 907727535}
+  fishIndexController: {fileID: 2002225022}
   castForceX: 8
   castForceY: 6
   reelDuration: 0.8
@@ -1680,7 +1681,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 542f04d4e63952b45b1d9a5170d1b8c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Logging
-  AllFih: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
 --- !u!1001 &292063215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2562,7 +2562,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 221}
-  m_SizeDelta: {x: 300, y: 60}
+  m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &396261416
 MonoBehaviour:
@@ -3020,8 +3020,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 873.0002, y: -153.99998}
-  m_SizeDelta: {x: 30, y: 600}
+  m_AnchoredPosition: {x: 873.0002, y: -152}
+  m_SizeDelta: {x: 30, y: 592}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &452432179
 MonoBehaviour:
@@ -3035,8 +3035,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
+  m_Padding: {x: 3, y: 0, z: 3, w: 0}
+  m_Softness: {x: 2, y: 2}
 --- !u!114 &452432180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3057,8 +3057,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 0c26cc2240f5e49fa878815922cac94d, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3066,7 +3066,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 6
 --- !u!222 &452432181
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3411,8 +3411,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 60, y: 10}
+  m_AnchoredPosition: {x: 0, y: 2.7999878}
+  m_SizeDelta: {x: 25.9, y: 73.4}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &605680501
 MonoBehaviour:
@@ -3434,8 +3434,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 0c26cc2240f5e49fa878815922cac94d, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3443,7 +3443,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 6
 --- !u!222 &605680502
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5439,6 +5439,8 @@ MonoBehaviour:
   upwardAcceleration: 1300
   gravity: 1000
   maxZoneSpeed: 400
+  aimAssistStrength: 0.4
+  aimAssistRange: 150
   minFishSpeed: 100
   maxFishSpeed: 260
   fishAcceleration: 900
@@ -5447,7 +5449,7 @@ MonoBehaviour:
   fishOutsideColor: {r: 0.8980392, g: 0.34901962, b: 0.34901962, a: 1}
   fishInsideColor: {r: 0.35686275, g: 0.8980392, b: 0.34901962, a: 1}
   colorFadeSpeed: 5
-  maxProgressHeight: 600
+  maxProgressHeight: 592
   progressGainPerSecond: 0.3
   progressLossPerSecond: 0.2
 --- !u!114 &907727536
@@ -8310,8 +8312,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 0c26cc2240f5e49fa878815922cac94d, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -8319,7 +8321,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 3
 --- !u!222 &1407476219
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8340,8 +8342,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
+  m_Padding: {x: 8, y: 0, z: 8, w: 0}
+  m_Softness: {x: 2, y: 2}
 --- !u!1 &1474477114
 GameObject:
   m_ObjectHideFlags: 0
@@ -11374,6 +11376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishIndexController
   fishIndex: {fileID: 2002225020}
   panel: {fileID: 2038550920}
+  castManager: {fileID: 291053473}
   appearDuration: 0.45
   slideDistance: 70
   closedScale: 0.85
