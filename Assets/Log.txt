@@ -1,1 +1,80 @@
 
+Login Time: 02/12/2026 10:04:35
+Logoff Time: 02/12/2026 10:04:38
+Total Time: 00:00:02
+Login Time: 02/12/2026 10:06:30
+Logoff Time: 02/12/2026 10:06:31
+Total Time: 00:00:00
+Login Time: 02/12/2026 10:26:07
+Logoff Time: 02/12/2026 10:26:21
+Total Time: 00:00:13
+Login Time: 02/12/2026 10:35:33
+Logoff Time: 02/12/2026 10:35:34
+Total Time: 00:00:01
+Login Time: 02/12/2026 10:35:36
+Logoff Time: 02/12/2026 10:35:40
+Total Time: 00:00:04
+Login Time: 02/12/2026 10:39:11
+Logoff Time: 02/12/2026 10:39:15
+Total Time: 00:00:04
+Login Time: 02/12/2026 10:39:15
+Logoff Time: 02/12/2026 10:39:24
+Total Time: 00:00:08
+Login Time: 02/12/2026 10:39:42
+Logoff Time: 02/12/2026 10:39:45
+Total Time: 00:00:02
+Login Time: 02/12/2026 10:44:44
+Logoff Time: 02/12/2026 10:44:53
+Total Time: 00:00:09
+Login Time: 02/12/2026 10:56:17
+Type: Caught Namish (FishDefinition)
+Logoff Time: 02/12/2026 10:57:58
+Total Time: 00:01:40
+Login Time: 02/12/2026 10:58:43
+Logoff Time: 02/12/2026 10:58:47
+Total Time: 00:00:04
+Login Time: 02/12/2026 11:00:17
+Logoff Time: 02/12/2026 11:00:24
+Total Time: 00:00:06
+Login Time: 02/12/2026 11:00:38
+Logoff Time: 02/12/2026 11:01:19
+Total Time: 00:00:40
+Login Time: 02/12/2026 11:01:27
+Logoff Time: 02/12/2026 11:01:34
+Total Time: 00:00:06
+Login Time: 02/12/2026 11:02:50
+Logoff Time: 02/12/2026 11:02:55
+Total Time: 00:00:04
+Login Time: 02/12/2026 11:02:59
+Logoff Time: 02/12/2026 11:03:08
+Total Time: 00:00:08
+Login Time: 02/12/2026 11:03:48
+Logoff Time: 02/12/2026 11:03:52
+Total Time: 00:00:04
+Login Time: 02/12/2026 11:19:49
+Logoff Time: 02/12/2026 11:19:57
+Total Time: 00:00:08
+Login Time: 02/12/2026 11:20:04
+Logoff Time: 02/12/2026 11:20:09
+Total Time: 00:00:05
+Login Time: 02/12/2026 11:21:12
+Logoff Time: 02/12/2026 11:21:19
+Total Time: 00:00:06
+Login Time: 02/12/2026 11:21:34
+Logoff Time: 02/12/2026 11:21:58
+Total Time: 00:00:23
+Login Time: 02/12/2026 11:22:21
+Logoff Time: 02/12/2026 11:22:33
+Total Time: 00:00:12
+Login Time: 02/12/2026 11:25:35
+Logoff Time: 02/12/2026 11:25:51
+Total Time: 00:00:16
+Login Time: 02/12/2026 11:31:35
+Logoff Time: 02/12/2026 11:32:03
+Total Time: 00:00:27
+Login Time: 02/12/2026 11:34:23
+Logoff Time: 02/12/2026 11:35:09
+Total Time: 00:00:45
+Login Time: 02/12/2026 11:35:09
+Logoff Time: 02/12/2026 11:35:19
+Total Time: 00:00:09
