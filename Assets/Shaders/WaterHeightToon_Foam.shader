@@ -9,6 +9,7 @@ Shader "Custom/Water Height Toon Foam"
         [HideInInspector] _GPUWavePrimary ("GPU Wave Primary", Vector) = (0, 0, 0, 0)
         [HideInInspector] _GPUWaveSecondary ("GPU Wave Secondary", Vector) = (0, 0, 0, 0)
         [HideInInspector] _GPUWaveDetail ("GPU Wave Detail", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GPUWaveFastNormals ("GPU Wave Fast Normals", Float) = 0
         [HideInInspector] _GPUWaveGrid ("GPU Wave Grid", Vector) = (1, 1, 50, 50)
 
         [Header(Wave Colors)]
@@ -166,6 +167,7 @@ Shader "Custom/Water Height Toon Foam"
 
             CBUFFER_START(UnityPerMaterial)
                 float _GPUWaveEnabled;
+                float _GPUWaveFastNormals;
                 float4 _GPUWaveParams;
                 float4 _GPUWaveCenter;
                 float4 _GPUWavePrimary;
@@ -307,6 +309,61 @@ Shader "Custom/Water Height Toon Foam"
                 return TransformObjectToWorldNormal(normalize(normalOS));
             }
 
+            // beregner både højden og bølgens hældning uden at måle nabopunkter
+            float3 GetGPUWaveHeightAndGradient(float2 position)
+            {
+                float2 relative = position - _GPUWaveCenter.xy;
+                float2 a = float2(0.17, 0.11);
+                float2 b = float2(0.09, -0.23);
+                float angleA = dot(relative, a);
+                float angleB = dot(relative, b);
+                float sinA, cosA, sinB, cosB;
+                sincos(angleA, sinA, cosA);
+                sincos(angleB, sinB, cosB);
+                float radius = length(relative);
+                float radialDistance = radius + (sinA + sinB * 0.5) * _GPUWaveParams.z;
+
+                // hældningen af afstanden er retningen væk fra midten
+                // ved selve midten bruger vi nul så vi undgår division med nul
+                float2 radialGradient = relative / max(radius, 0.00001);
+                radialGradient += (cosA * a + cosB * b * 0.5) * _GPUWaveParams.z;
+
+                float inward = _GPUWaveParams.y;
+                float time = _GPUWaveParams.w;
+                float phase1 = lerp(dot(position, _GPUWavePrimary.xy), -radialDistance, inward) * _GPUWavePrimary.z - time;
+                float phase2 = lerp(dot(position, _GPUWaveSecondary.xy), -radialDistance, inward) * _GPUWaveSecondary.z - time * 1.3 + 1.7;
+                float phase3 = lerp(dot(position, _GPUWaveDetail.xy), -radialDistance, inward) * _GPUWaveDetail.z - time * 1.8 + 2.3;
+                float s1, c1, s2, c2, s3, c3;
+                sincos(phase1, s1, c1);
+                sincos(phase2, s2, c2);
+                sincos(phase3, s3, c3);
+
+                float totalStrength = _GPUWavePrimary.w + _GPUWaveSecondary.w + _GPUWaveDetail.w;
+                if (totalStrength <= 0.0)
+                    return float3(0, 0, 0);
+
+                float scale = _GPUWaveParams.x / totalStrength;
+                float height = (s1 * _GPUWavePrimary.w + s2 * _GPUWaveSecondary.w + s3 * _GPUWaveDetail.w) * scale;
+
+                // cosinus fortæller hvor hurtigt sinus ændrer sig i hver retning
+                float2 gradient = c1 * _GPUWavePrimary.w * _GPUWavePrimary.z * lerp(_GPUWavePrimary.xy, -radialGradient, inward);
+                gradient += c2 * _GPUWaveSecondary.w * _GPUWaveSecondary.z * lerp(_GPUWaveSecondary.xy, -radialGradient, inward);
+                gradient += c3 * _GPUWaveDetail.w * _GPUWaveDetail.z * lerp(_GPUWaveDetail.xy, -radialGradient, inward);
+                return float3(height, gradient * scale);
+            }
+
+            // omregner hældningen til en normal som bruges af den eksisterende belysning
+            float3 GetAnalyticWaveNormal(float2 gradient)
+            {
+                float3 localUp = mul((float3x3)GetWorldToObjectMatrix(), float3(0, 1, 0));
+                float3 worldX = mul((float3x3)GetObjectToWorldMatrix(), float3(1, 0, 0));
+                float3 worldZ = mul((float3x3)GetObjectToWorldMatrix(), float3(0, 0, 1));
+                float3 tangentX = float3(1, 0, 0) + localUp * dot(gradient, worldX.xz);
+                float3 tangentZ = float3(0, 0, 1) + localUp * dot(gradient, worldZ.xz);
+                float3 normalOS = cross(tangentZ, tangentX);
+                return TransformObjectToWorldNormal(normalize(normalOS));
+            }
+
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
@@ -317,9 +374,18 @@ Shader "Custom/Water Height Toon Foam"
                 // flytter vandets punkter på gpu'en i stedet for på cpu'en
                 if (_GPUWaveEnabled > 0.5)
                 {
-                    float height = GetGPUWaveHeight(OUT.positionWS.xz);
-                    OUT.normalWS = GetGPUWaveNormal(IN.positionOS.xyz, OUT.positionWS, height);
-                    OUT.positionWS.y += height;
+                    if (_GPUWaveFastNormals > 0.5)
+                    {
+                        float3 wave = GetGPUWaveHeightAndGradient(OUT.positionWS.xz);
+                        OUT.normalWS = GetAnalyticWaveNormal(wave.yz);
+                        OUT.positionWS.y += wave.x;
+                    }
+                    else
+                    {
+                        float height = GetGPUWaveHeight(OUT.positionWS.xz);
+                        OUT.normalWS = GetGPUWaveNormal(IN.positionOS.xyz, OUT.positionWS, height);
+                        OUT.positionWS.y += height;
+                    }
                 }
 
                 OUT.positionCS = TransformWorldToHClip(OUT.positionWS);

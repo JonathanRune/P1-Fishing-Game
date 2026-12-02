@@ -8556,6 +8556,14 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 3111401189023337723, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: m_Interpolate
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3111401189023337723, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3575466711983027315, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.9105656
@@ -12228,8 +12236,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1643760214}
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
-  m_Value: 1.0000002
-  m_Size: 0.65625
+  m_Value: 1
+  m_Size: 0.65624994
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
