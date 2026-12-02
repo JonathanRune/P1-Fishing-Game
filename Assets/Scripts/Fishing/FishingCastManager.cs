@@ -205,6 +205,16 @@ public class FishingCastManager : MonoBehaviour
                 CatchFishUI(fih);
                 // Logs the fish that was cought 
                 FihType?.Invoke($"Caught {fih}");
+
+                PlayerData.Data.Inventory.Fish.Add(
+                new FishData
+                {
+                    ID = fih.ID,
+                    WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
+                }
+                );
+
+                PlayerData.SaveGameData();
             }
         }
 
@@ -338,7 +348,7 @@ public class FishingCastManager : MonoBehaviour
             caughtFishPanel.localScale = Vector3.one;
         });
     }
-    
+
     //event for logging the type of fih
     public event FihTypeHandler FihType;
     public delegate void FihTypeHandler(string type);
