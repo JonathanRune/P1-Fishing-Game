@@ -39,7 +39,13 @@ public class FishDefinition : ScriptableObject
     public float MaxWeight;
 
     [Tooltip("Base selling price before modifiers.")]
-    public int BaseValue;
+    public float BaseValue;
+
+    [Tooltip("Weight of this fish.")]
+    public float Weight;
+
+    [Tooltip("Price of this fish.")]
+    public float Price;
 
     [Tooltip("Encounter probability. Lower values represent rarer fish.")]
     public FishRarity Rarity;
@@ -52,10 +58,4 @@ public class FishDefinition : ScriptableObject
     [Tooltip("Difficulty of catching this fish. Higher values mean more challenging fish.")]
     [Range(0f, 1f)]
     public float CatchDifficulty;
-
-    [Tooltip("Minimum catch depth in meters.")]
-    public float MinDepth;
-
-    [Tooltip("Maximum catch depth in meters.")]
-    public float MaxDepth;
 }
