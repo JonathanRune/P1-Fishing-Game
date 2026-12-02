@@ -29,9 +29,11 @@ public class FishIndexController : MonoBehaviour
     {
         canvasGroup = GetComponent<CanvasGroup>();
 
+        // gemmer panelets originale position og størrelse
         originalPosition = panel.anchoredPosition;
         originalScale = panel.localScale;
 
+        // skjuler indekset når spillet starter
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
@@ -39,12 +41,14 @@ public class FishIndexController : MonoBehaviour
         panel.anchoredPosition = originalPosition + Vector2.down * slideDistance;
         panel.localScale = originalScale * closedScale;
 
+        // opretter animationen til åbning og lukning
         uiAnimation = DOTween.Sequence();
 
         uiAnimation.Append(canvasGroup.DOFade(1f, appearDuration));
         uiAnimation.Join(panel.DOAnchorPos(originalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(panel.DOScale(originalScale, appearDuration).SetEase(Ease.OutBack));
 
+        // gør det muligt at genbruge animationen i begge retninger
         uiAnimation.SetAutoKill(false);
         uiAnimation.SetUpdate(true);
         uiAnimation.Pause();
@@ -82,6 +86,10 @@ public class FishIndexController : MonoBehaviour
 
         IsOpen = true;
 
+        // frigør og viser musen så spilleren kan interagere med indekset
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         fishIndex.RefreshIndex();
 
         canvasGroup.interactable = true;
@@ -97,6 +105,10 @@ public class FishIndexController : MonoBehaviour
 
         IsOpen = false;
 
+        // låser og skjuler musen igen når indekset lukkes
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         // stopper ui interaktion med det samme selvom animationen stadig kører
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
@@ -106,6 +118,7 @@ public class FishIndexController : MonoBehaviour
 
     private void OnDestroy()
     {
+        // fjerner animationen når objektet bliver ødelagt
         uiAnimation?.Kill();
     }
 }

@@ -1,5 +1,7 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -7,8 +9,6 @@ public class PlayerMovement : MonoBehaviour
     public float RunSpeed = 12;
     public float RotationSpeed = 15f;
     public Transform CameraTransform;
-
-    public bool canMove = true;
 
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
@@ -28,6 +28,13 @@ public class PlayerMovement : MonoBehaviour
     private Quaternion _targetRotation;
     private Animator _animator;
 
+    public static bool movementLocked = false;
+
+    public static void LockMovement(bool shouldLock)
+    {
+        movementLocked = shouldLock;
+    }
+    
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -39,13 +46,13 @@ public class PlayerMovement : MonoBehaviour
         _rigidBody = GetComponent<Rigidbody>();
         _animator = GetComponent<Animator>();
         _sprintAction = InputSystem.actions.FindAction("Sprint");
+        
+        movementLocked = false;
     }
 
 
     void Update()
     {
-        if (!canMove) return;
-        
         Vector3 input = _moveAction.ReadValue<Vector3>();
         _moveValue = new Vector2(input.x, input.z);
         _sprintValue = _sprintAction.ReadValue<float>();
@@ -62,6 +69,7 @@ public class PlayerMovement : MonoBehaviour
         cameraRight.Normalize();
 
         _currentSpeed = _sprintValue > 0 ? RunSpeed : Speed;
+        _currentSpeed = movementLocked ? 0 : _currentSpeed;
 
         // Camera-relative movement
         _movementVector =
@@ -72,8 +80,8 @@ public class PlayerMovement : MonoBehaviour
         float targetLeanX = 0f;
         float targetLeanZ = 0f;
 
-        bool isWalking = _movementVector.sqrMagnitude > 0.01f;
-        bool isRunning = _movementVector.sqrMagnitude > 0.01f && _sprintValue > 0;
+        bool isWalking = _movementVector.sqrMagnitude > 0.01f && !movementLocked;
+        bool isRunning = _movementVector.sqrMagnitude > 0.01f && _sprintValue > 0 && !movementLocked;
 
         if (isWalking)
         {

@@ -207,10 +207,7 @@ public class FishingLine : MonoBehaviour
 
         currentRopeLength = GetTargetLength();
 
-        float distance = Vector3.Distance(
-            fishingStart.position,
-            fishingDestination.position
-        );
+        float distance = Vector3.Distance(fishingStart.position, fishingDestination.position);
 
         float sag = CalculateSag(currentRopeLength, distance);
 
@@ -218,11 +215,7 @@ public class FishingLine : MonoBehaviour
         {
             float t = (float)i / (count - 1);
 
-            Vector3 position = Vector3.Lerp(
-                fishingStart.position,
-                fishingDestination.position,
-                t
-            );
+            Vector3 position = Vector3.Lerp(fishingStart.position, fishingDestination.position, t);
 
             position += Vector3.down * Mathf.Sin(t * Mathf.PI) * sag;
 
@@ -233,10 +226,7 @@ public class FishingLine : MonoBehaviour
 
     private float CalculateSag(float length, float distance)
     {
-        float difference = Mathf.Max(
-            0f,
-            length * length - distance * distance
-        );
+        float difference = Mathf.Max(0f, length * length - distance * distance);
 
         return Mathf.Sqrt(difference) * 0.35f;
     }

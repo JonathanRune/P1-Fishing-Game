@@ -43,15 +43,18 @@ public class FishingCastManager : MonoBehaviour
     private Sequence uiAnimation;
     private bool isClosingUI = false;
 
+    // gemmer krogens rigidbody og den position den skal vende tilbage til
     private Rigidbody rb;
     private Vector3 restingPosition;
     private Quaternion restingRotation;
 
+    // holder styr på hvilken del af fiskeriet spilleren er i
     private bool isCast = false;
     private bool minigameActive = false;
     private bool isReeling = false;
     private bool onFishCaughtScreen = false;
 
+    // fortæller andre scripts om spilleren venter på at en fisk bider
     public bool WaitingForFish => isCast && !minigameActive && !isReeling;
     public bool FishMinigameActive => minigameActive;
 
@@ -60,17 +63,11 @@ public class FishingCastManager : MonoBehaviour
 
     private void Start()
     {
-        fishCanvasGroup = caughtFishCanvas.GetComponent<CanvasGroup>();
-        fishCanvasGroup.alpha = 0f;
-        fishCanvasGroup.interactable = false;
-        fishCanvasGroup.blocksRaycasts = false;
-
-        panelOriginalPosition = caughtFishPanel.anchoredPosition;
-
+        // undersøger om krogen og dens rigidbody er tilknyttet
         if (fishingDestination == null)
         {
             Debug.LogError("FishingCastManager: Missing destination!");
-            enabled = false;
+            enabled = false;    
             return;
         }
 
@@ -83,10 +80,37 @@ public class FishingCastManager : MonoBehaviour
             return;
         }
 
+        // gemmer krogens startposition så den ikke falder ned når spillet starter
         restingPosition = fishingDestination.transform.position;
         restingRotation = fishingDestination.transform.rotation;
 
         SetRestingState();
+
+        // gør fangstmenuen usynlig og forhindrer den i at blokere input
+        if (caughtFishCanvas != null && caughtFishPanel != null)
+        {
+            fishCanvasGroup = caughtFishCanvas.GetComponent<CanvasGroup>();
+
+            if (fishCanvasGroup != null)
+            {
+                fishCanvasGroup.alpha = 0f;
+                fishCanvasGroup.interactable = false;
+                fishCanvasGroup.blocksRaycasts = false;
+            }
+            else
+            {
+                Debug.LogError("Missing CanvasGroup on caughtFishCanvas!");
+            }
+
+            panelOriginalPosition = caughtFishPanel.anchoredPosition;
+        }
+        else
+        {
+            Debug.LogError("Missing caught fish UI references!");
+        }
+
+        // aktiverer input til fiskeriet
+        interactAction?.action?.Enable();
     }
 
     private void Update()
@@ -102,6 +126,7 @@ public class FishingCastManager : MonoBehaviour
         if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
 
+        // samme input bruges til at kaste, trække linen ind og lukke fangstmenuen
         if (interactAction.action.WasPressedThisFrame())
         {
             if (onFishCaughtScreen)
@@ -115,6 +140,7 @@ public class FishingCastManager : MonoBehaviour
             else
             {
                 CastLine();
+                PlayerMovement.LockMovement(true);
             }
         }
     }
@@ -123,6 +149,10 @@ public class FishingCastManager : MonoBehaviour
     {
         if (isCast || isReeling)
             return;
+
+        // gemmer krogens position og rotation lige inden kastet
+        restingPosition = fishingDestination.transform.position;
+        restingRotation = fishingDestination.transform.rotation;
 
         isCast = true;
 
@@ -133,8 +163,10 @@ public class FishingCastManager : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
+        // beregner kastets retning og kraft ud fra krogens retning og en opadgående kraft
         Vector3 direction = fishingDestination.transform.forward * castForceX + Vector3.up * castForceY;
 
+        // giver krogen et skub med det samme i stedet for en konstant kraft
         rb.AddForce(direction, ForceMode.Impulse);
 
         Debug.Log("Line was cast");
@@ -168,6 +200,7 @@ public class FishingCastManager : MonoBehaviour
         return minigameActive;
     }
 
+    // kaldes når spilleren har gennemført minispillet
     public void OnFishCaught()
     {
         if (!isCast || !minigameActive)
@@ -181,11 +214,13 @@ public class FishingCastManager : MonoBehaviour
         if (!isCast || isReeling)
             return;
 
-        if (fishingMinigame != null)
+        // afslutter kun minispillet hvis det faktisk er startet
+        if (minigameActive && fishingMinigame != null)
             fishingMinigame.EndMinigame();
 
         minigameActive = false;
 
+        // starter indtrækningen som en coroutine så den kan foregå over tid
         StartCoroutine(ReelInRoutine(caughtFish));
     }
 
@@ -193,9 +228,10 @@ public class FishingCastManager : MonoBehaviour
     {
         isReeling = true;
 
+        // vælger og registrerer en fisk hvis spilleren gennemførte minispillet
         if (caughtFish && AllFih != null)
         {
-            // AllFih.GetFishFromName("Mosasaurus"); 
+            // vælger en tilfældig fisk ud fra dens sjældenhed
             FishDefinition fih = AllFih.GetRandomFishFromRarity();
 
             if (fih != null)
@@ -203,9 +239,10 @@ public class FishingCastManager : MonoBehaviour
                 Debug.Log($"Caught {fih}!");
                 FishIndex.RegisterCatch(fih);
                 CatchFishUI(fih);
-                // Logs the fish that was cought 
+                // sender den fangede fisk videre til logsystemet
                 FihType?.Invoke($"Caught {fih}");
 
+                // tilføjer fisken til spillerens inventory med en tilfældig vægt
                 PlayerData.Data.Inventory.Fish.Add(
                 new FishData
                 {
@@ -228,6 +265,7 @@ public class FishingCastManager : MonoBehaviour
         rb.useGravity = false;
         rb.isKinematic = true;
 
+        // gemmer hvor krogen befinder sig når indtrækningen begynder
         Vector3 startPosition = rb.position;
         Quaternion startRotation = rb.rotation;
 
@@ -236,20 +274,35 @@ public class FishingCastManager : MonoBehaviour
 
         while (elapsed < duration)
         {
-            yield return new WaitForFixedUpdate();
+            // venter på næste frame så indtrækningen ikke afhænger af fysikopdateringer
+            yield return null;
 
-            elapsed += Time.fixedDeltaTime;
+            // bruger tid der ikke påvirkes af spillets timescale
+            elapsed += Time.unscaledDeltaTime;
 
+            // omregner tiden til en værdi mellem 0 og 1 som bruges til interpolation
             float t = Mathf.Clamp01(elapsed / duration);
+            // gør bevægelsen blødere i starten og slutningen
             t = Mathf.SmoothStep(0f, 1f, t);
 
-            rb.MovePosition(Vector3.Lerp(startPosition, restingPosition, t));
-            rb.MoveRotation(Quaternion.Slerp(startRotation, restingRotation, t));
+            // lerp og slerp fører krogen tilbage til positionen og rotationen fra før kastet
+            Vector3 position = Vector3.Lerp(startPosition, restingPosition, t);
+            Quaternion rotation = Quaternion.Slerp(startRotation, restingRotation, t);
+
+            // flytter krogen direkte så den også bevæger sig uden en fysikopdatering
+            rb.position = position;
+            rb.rotation = rotation;
+            fishingDestination.transform.SetPositionAndRotation(position, rotation);
         }
 
         SetRestingState();
+
+        // låser bevægelse op hvis der ikke er en fangstmenu der skal lukkes
+        if (!onFishCaughtScreen)
+            PlayerMovement.LockMovement(false);
     }
 
+    // nulstiller fiskeriets tilstand og stopper krogens fysik
     private void SetRestingState()
     {
         isCast = false;
@@ -265,12 +318,15 @@ public class FishingCastManager : MonoBehaviour
         rb.useGravity = false;
         rb.isKinematic = true;
 
+        // sikrer at krogen ender præcis hvor den var lige inden kastet
         rb.position = restingPosition;
         rb.rotation = restingRotation;
+        fishingDestination.transform.SetPositionAndRotation(restingPosition, restingRotation);
     }
 
     private void CatchFishUI(FishDefinition fih)
     {
+        // indsætter oplysninger om den fangede fisk i ui
         fishName.SetText(fih.name);
         fishCategory.SetText(fih.Family.ToString());
         fishRarity.SetText(fih.Rarity.ToString());
@@ -285,6 +341,7 @@ public class FishingCastManager : MonoBehaviour
             RectTransform rect = fishImage.rectTransform;
 
             float height = 330f;
+            // forholdet mellem billedets bredde og højde bruges til at undgå at det bliver strukket
             float aspectRatio = fih.Icon.rect.width / fih.Icon.rect.height;
 
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
@@ -306,6 +363,7 @@ public class FishingCastManager : MonoBehaviour
         fishCanvasGroup.interactable = true;
         fishCanvasGroup.blocksRaycasts = true;
 
+        // placerer panelet lidt under dets normale position inden animationen
         fishCanvasGroup.alpha = 0f;
         caughtFishPanel.anchoredPosition = panelOriginalPosition + Vector2.down * slideDistance;
         caughtFishPanel.localScale = Vector3.one * 0.85f;
@@ -313,11 +371,13 @@ public class FishingCastManager : MonoBehaviour
 
         uiAnimation = DOTween.Sequence();
 
+        // join får animationerne til at køre samtidig i stedet for efter hinanden
         uiAnimation.Append(fishCanvasGroup.DOFade(1f, appearDuration));
         uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(caughtFishPanel.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
         uiAnimation.Insert(appearDuration, fishImage.rectTransform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.2f, 3, 0.5f));
 
+        // afspiller effekten for fiskens sjældenhed og sender den til logsystemet
         Debug.Log(fih.Rarity);
         RarityManager.Instance.Play(fih.Rarity);
         FihRarity?.Invoke($"{fih.Rarity}");
@@ -336,10 +396,12 @@ public class FishingCastManager : MonoBehaviour
 
         uiAnimation = DOTween.Sequence();
 
+        // gør panelet usynligt mens det bevæger sig opad og bliver mindre
         uiAnimation.Append(fishCanvasGroup.DOFade(0f, disappearDuration));
         uiAnimation.Join(caughtFishPanel.DOAnchorPos(panelOriginalPosition + Vector2.up * slideDistance, disappearDuration).SetEase(Ease.InCubic));
         uiAnimation.Join(caughtFishPanel.DOScale(0.9f, disappearDuration).SetEase(Ease.InCubic));
 
+        // nulstiller panelet når animationen er færdig
         uiAnimation.OnComplete(() =>
         {
             onFishCaughtScreen = false;
@@ -347,12 +409,15 @@ public class FishingCastManager : MonoBehaviour
             caughtFishPanel.anchoredPosition = panelOriginalPosition;
             caughtFishPanel.localScale = Vector3.one;
         });
+
+        // giver spilleren mulighed for at bevæge sig igen
+        PlayerMovement.LockMovement(false);
     }
 
-    //event for logging the type of fih
+    // event der sender fiskens type til logsystemet
     public event FihTypeHandler FihType;
     public delegate void FihTypeHandler(string type);
-    // -//- rarity
+    // event der sender fiskens sjældenhed til logsystemet
     public event FihRarityHandler FihRarity;
     public delegate void FihRarityHandler(string rareity);
 }
