@@ -1510,7 +1510,7 @@ GameObject:
   - component: {fileID: 3111401189023337723}
   m_Layer: 0
   m_Name: LilFishBoyUpdatedHair2.0 1
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1523,14 +1523,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4239378923496615625}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -87.92245, y: 0.49999994, z: 48.645824}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7145876840858339498}
   - {fileID: 2094466587978818484}
-  - {fileID: 2006179243925649005}
   - {fileID: 4170608732652651925}
   - {fileID: 5561463219795567853}
   - {fileID: 2161474428584241306}
@@ -1540,6 +1539,7 @@ Transform:
   - {fileID: 3433045493144651115}
   - {fileID: 3114145329461571860}
   - {fileID: 4155563216343904090}
+  - {fileID: 2006179243925649005}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5112029639360873445
@@ -1613,8 +1613,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3608bf3bfdf9b2d4f9bb363f624c569f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  smoke: {fileID: 160132643355513618, guid: 7eff572f8db038843bc9f415edf85fa5, type: 3}
+  smokeParticles: {fileID: 2933390537289148315}
   _sprintValue: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!95 &3091496431548558629
 Animator:
   serializedVersion: 7
@@ -1962,7 +1965,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 0
+  playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
