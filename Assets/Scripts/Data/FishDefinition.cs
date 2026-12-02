@@ -52,4 +52,15 @@ public class FishDefinition : ScriptableObject
     [Tooltip("Difficulty of catching this fish. Higher values mean more challenging fish.")]
     [Range(0f, 1f)]
     public float CatchDifficulty;
+
+    public float CalculatePrice(float weight)
+    {
+        float multiplier = Mathf.Lerp(
+            0.5f,
+            1.5f,
+            Mathf.InverseLerp(MinWeight, MaxWeight, weight)
+        );
+
+        return Mathf.Ceil(BaseValue * multiplier);
+    }
 }

@@ -87,7 +87,12 @@ public class FishPreview : MonoBehaviour
         familyText.text = fish.Family.ToString();
         weightText.text = discovered ? $"{fish.MinWeight:0.##} - {fish.MaxWeight:0.##} kg" : "???";
         entryText.text = discovered ? $"{fish.FishEntry}" : "???";
-        valueText.text = discovered ? $"Average price:\n{ math.ceil((fish.MinWeight + fish.MaxWeight)/2 * (1 + fish.BaseValue))} coins" : "???";
+
+        float averageWeight = (fish.MinWeight + fish.MaxWeight) / 2f;
+
+        valueText.text = discovered
+            ? $"Average price:\n{fish.CalculatePrice(averageWeight)} coins"
+            : "???";
 
         Color propertyColor = discovered ? Color.black : unknownColor;
 
