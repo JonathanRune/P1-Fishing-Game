@@ -41,12 +41,6 @@ public class FishDefinition : ScriptableObject
     [Tooltip("Base selling price before modifiers.")]
     public float BaseValue;
 
-    [Tooltip("Weight of this fish.")]
-    public float Weight;
-
-    [Tooltip("Price of this fish.")]
-    public float Price;
-
     [Tooltip("Encounter probability. Lower values represent rarer fish.")]
     public FishRarity Rarity;
 
