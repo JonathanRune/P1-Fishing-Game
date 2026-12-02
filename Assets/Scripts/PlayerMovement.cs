@@ -73,6 +73,7 @@ public class PlayerMovement : MonoBehaviour
         float targetLeanZ = 0f;
 
         bool isWalking = _movementVector.sqrMagnitude > 0.01f;
+        bool isRunning = _movementVector.sqrMagnitude > 0.01f && _sprintValue > 0;
 
         if (isWalking)
         {
@@ -123,6 +124,7 @@ public class PlayerMovement : MonoBehaviour
         );
 
         _animator.SetBool("Walking", isWalking);
+        _animator.SetBool("Running", isRunning);
     }
 
     void FixedUpdate()

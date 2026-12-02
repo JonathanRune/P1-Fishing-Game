@@ -879,6 +879,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8384097914726563998, guid: 29815707f603efd4f971d826f88d5d26, type: 3}
+      propertyPath: Speed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384097914726563998, guid: 29815707f603efd4f971d826f88d5d26, type: 3}
+      propertyPath: RunSpeed
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 8763448275933220465, guid: 29815707f603efd4f971d826f88d5d26, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.030548096

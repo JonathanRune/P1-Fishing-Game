@@ -5639,7 +5639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryController
   inventoryPanel: {fileID: 1378305466}
-  itemPrefab: {fileID: 1828708477}
+  itemPrefab: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
   slotCount: 18
   itemPrefabs:
   - {fileID: 1080634939}
