@@ -291,6 +291,7 @@ public class FishingCastManager : MonoBehaviour
 
         Debug.Log(fih.Rarity);
         RarityManager.Instance.Play(fih.Rarity);
+        FihRarity?.Invoke($"{fih.Rarity}");
 
         onFishCaughtScreen = true;
     }
@@ -322,4 +323,7 @@ public class FishingCastManager : MonoBehaviour
     //event for logging the type of fih
     public event FihTypeHandler FihType;
     public delegate void FihTypeHandler(string type);
+    // -//- rarity
+    public event FihRarityHandler FihRarity;
+    public delegate void FihRarityHandler(string rareity);
 }

@@ -1680,7 +1680,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 542f04d4e63952b45b1d9a5170d1b8c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Logging
-  AllFih: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
 --- !u!1001 &292063215
 PrefabInstance:
   m_ObjectHideFlags: 0
