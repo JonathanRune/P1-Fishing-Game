@@ -1637,6 +1637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 542f04d4e63952b45b1d9a5170d1b8c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Logging
+  saveInterval: 15
 --- !u!1001 &292063215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5638,10 +5639,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryController
   inventoryPanel: {fileID: 1378305466}
-  slotPrefab: {fileID: 7819846350762347007, guid: 8ce1347a53e31164183421dbf39ec9b5, type: 3}
+  itemPrefab: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
   slotCount: 18
   itemPrefabs:
   - {fileID: 1080634939}
+  AllFish: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
 --- !u!4 &1066877704
 Transform:
   m_ObjectHideFlags: 0
