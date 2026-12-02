@@ -10,6 +10,7 @@ public class FishingCastManager : MonoBehaviour
     [Header("References")]
     public GameObject fishingDestination;
     public FishingMinigame fishingMinigame;
+    public FishIndexController fishIndexController;
 
     [Header("Cast Force")]
     public float castForceX = 10f;
@@ -54,6 +55,9 @@ public class FishingCastManager : MonoBehaviour
     public bool WaitingForFish => isCast && !minigameActive && !isReeling;
     public bool FishMinigameActive => minigameActive;
 
+    // indekset må ikke åbnes under minispillet eller caught fish skærmen
+    public bool CanOpenFishIndex => !minigameActive && !onFishCaughtScreen && !isClosingUI;
+
     private void Start()
     {
         fishCanvasGroup = caughtFishCanvas.GetComponent<CanvasGroup>();
@@ -90,8 +94,12 @@ public class FishingCastManager : MonoBehaviour
         if (interactAction == null || interactAction.action == null)
             return;
 
-        // Museklik under minispillet må ikke trække linen ind
+        // museklik under minispillet må ikke trække linen ind
         if (minigameActive || isReeling || isClosingUI)
+            return;
+
+        // forhindrer at man fisker ved at klikke rundt i indekset
+        if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
 
         if (interactAction.action.WasPressedThisFrame())
@@ -118,7 +126,7 @@ public class FishingCastManager : MonoBehaviour
 
         isCast = true;
 
-        // Aktiverer fysik og tyngdekraft
+        // aktiverer fysik og tyngdekraft
         rb.isKinematic = false;
         rb.useGravity = true;
 
@@ -132,7 +140,7 @@ public class FishingCastManager : MonoBehaviour
         Debug.Log("Line was cast");
     }
 
-    // Kaldes når en partikel har nået krogen
+    // kaldes når en partikel har nået krogen
     public bool StartMinigameFromBite()
     {
         if (!WaitingForFish)
@@ -147,8 +155,15 @@ public class FishingCastManager : MonoBehaviour
 
         minigameActive = fishingMinigame.BeginMinigame();
 
-        if (!minigameActive)
+        // lukker indekset automatisk når minispillet starter
+        if (minigameActive)
+        {
+            fishIndexController?.Close();
+        }
+        else
+        {
             StartReeling(false);
+        }
 
         return minigameActive;
     }
@@ -190,7 +205,7 @@ public class FishingCastManager : MonoBehaviour
             }
         }
 
-        // Stopper fysikken før linen trækkes ind
+        // stopper fysikken før linen trækkes ind
         if (!rb.isKinematic)
         {
             rb.linearVelocity = Vector3.zero;
@@ -251,7 +266,7 @@ public class FishingCastManager : MonoBehaviour
         fishImage.sprite = fih.Icon;
         fishImage.preserveAspect = true;
 
-        // Holder fiskens originale proportioner
+        // holder fiskens originale proportioner
         if (fih.Icon != null)
         {
             RectTransform rect = fishImage.rectTransform;
@@ -270,7 +285,11 @@ public class FishingCastManager : MonoBehaviour
     {
         uiAnimation?.Kill();
 
-        // Enable UI interaction
+        // sørger for at indekset er lukket
+        onFishCaughtScreen = true;
+        fishIndexController?.Close();
+
+        // aktiverer interaktion med ui
         fishCanvasGroup.interactable = true;
         fishCanvasGroup.blocksRaycasts = true;
 
@@ -288,8 +307,6 @@ public class FishingCastManager : MonoBehaviour
 
         Debug.Log(fih.Rarity);
         RarityManager.Instance.Play(fih.Rarity);
-
-        onFishCaughtScreen = true;
     }
 
     private void HideCaughtFishUI()
@@ -297,7 +314,7 @@ public class FishingCastManager : MonoBehaviour
         uiAnimation?.Kill();
         isClosingUI = true;
 
-        // Prevent the hidden UI from blocking other UI
+        // forhindrer usynligt ui i at blokere museklik
         fishCanvasGroup.interactable = false;
         fishCanvasGroup.blocksRaycasts = false;
 
