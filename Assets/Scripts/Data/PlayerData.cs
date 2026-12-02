@@ -1,11 +1,48 @@
+using System.IO;
 using UnityEngine;
+using System;
+
+[Serializable]
+public class SaveData
+{
+    public InventoryData Inventory = new InventoryData();
+}
+
 
 public static class PlayerData
 {
-    public const string FILENAME_SAVEDATA = "/savedata.json";
+    public const string FILENAME_SAVEDATA = "savedata.json";
+
+    private static string SavePath =>
+        Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
+
+    public static SaveData Data = new SaveData();
 
     public static void SaveGameData()
     {
-        
+        string json = JsonUtility.ToJson(Data, true);
+
+        File.WriteAllText(SavePath, json);
+
+        Debug.Log("Game saved.");
+    }
+
+    public static void LoadGameData()
+    {
+        if (!File.Exists(SavePath))
+        {
+            Debug.Log("No save file found. Creating new save.");
+
+            Data = new SaveData();
+            SaveGameData();
+
+            return;
+        }
+
+        string json = File.ReadAllText(SavePath);
+
+        Data = JsonUtility.FromJson<SaveData>(json);
+
+        Debug.Log("Game loaded.");
     }
 }
