@@ -310,12 +310,9 @@ public class FishingCastManager : MonoBehaviour
 
         Debug.Log(fih.Rarity);
         RarityManager.Instance.Play(fih.Rarity);
-<<<<<<< HEAD
-=======
         FihRarity?.Invoke($"{fih.Rarity}");
 
         onFishCaughtScreen = true;
->>>>>>> 443ab3dceeb04db4f65ceb5fcae192f142e7d1d6
     }
 
     private void HideCaughtFishUI()
