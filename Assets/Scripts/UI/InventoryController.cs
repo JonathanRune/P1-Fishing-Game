@@ -33,6 +33,7 @@ public class InventoryController : MonoBehaviour
                 // Retrieve fish definition
                 FishDefinition fishDefinition = AllFish.GetFish(fishData.ID);
 
+                Debug.Log(fishDefinition);
                 if (fishDefinition == null)
                     continue;
 
