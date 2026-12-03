@@ -9,6 +9,7 @@ public class FishIndexController : MonoBehaviour
     [SerializeField] private FishIndex fishIndex;
     [SerializeField] private RectTransform panel;
     [SerializeField] private FishingCastManager castManager;
+    [SerializeField] private TutorialManager TutorialManager;
 
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -67,7 +68,10 @@ public class FishIndexController : MonoBehaviour
 
         // åbner og lukker indekset med tab
         if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            TutorialManager.AdvanceTutorial(TutorialConditions.TAB);
             Toggle();
+        }
     }
 
     public void Toggle()
