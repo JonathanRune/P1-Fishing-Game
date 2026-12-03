@@ -11,11 +11,11 @@ public class PlayerMovement : MonoBehaviour
     public Transform CameraTransform;
     public GameObject FishingRod;
 
-    public GameObject FishingRodParent;
-    public GameObject FishingRodFishingParent;
+    //public GameObject FishingRodParent;
+    //public GameObject FishingRodFishingParent;
 
-    public Vector3 FishingRodOffset1;
-    public Vector3 FishingRodOffset2;
+    //public Vector3 FishingRodOffset1;
+    //public Vector3 FishingRodOffset2;
 
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
@@ -100,7 +100,7 @@ public class PlayerMovement : MonoBehaviour
         bool isRunning = _movementVector.sqrMagnitude > 0.01f && _sprintValue > 0 && !movementLocked;
         isReeling = Mouse.current.leftButton.isPressed;
 
-        FishingRod.transform.parent = isCasting ? FishingRodFishingParent.transform : FishingRodParent.transform;
+        //FishingRod.transform.parent = isCasting ? FishingRodFishingParent.transform : FishingRodParent.transform;
 
         if (isWalking)
         {
@@ -162,7 +162,7 @@ public class PlayerMovement : MonoBehaviour
 
         _animator.SetFloat("ReelSpeed", isReeling ? 1f : 0f);
 
-        FishingRod.transform.localPosition = isCasting ? FishingRodOffset2 : FishingRodOffset1;
+        //FishingRod.transform.localPosition = isCasting ? FishingRodOffset2 : FishingRodOffset1;
     }
 
     void FixedUpdate()
