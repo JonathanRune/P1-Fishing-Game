@@ -38,6 +38,9 @@ public class FishingCastManager : MonoBehaviour
     public float appearDuration = 0.45f;
     public float disappearDuration = 0.25f;
     public float slideDistance = 70f;
+    [Min(0.1f)] public float caughtFishAutoCloseDelay = 5f;
+
+    private float caughtFishTimer;
 
     private CanvasGroup fishCanvasGroup;
     private Vector2 panelOriginalPosition;
@@ -117,25 +120,32 @@ public class FishingCastManager : MonoBehaviour
 
     private void Update()
     {
-        if (interactAction == null || interactAction.action == null)
-            return;
-
         // museklik under minispillet må ikke trække linen ind
         if (minigameActive || isReeling || isClosingUI)
+            return;
+
+        // lukker fangstmenuen automatisk eller hvis spilleren trykker på e
+        if (onFishCaughtScreen)
+        {
+            caughtFishTimer -= Time.deltaTime;
+
+            if (caughtFishTimer <= 0f || interactAction?.action?.WasPressedThisFrame() == true)
+                HideCaughtFishUI();
+
+            return;
+        }
+
+        if (interactAction == null || interactAction.action == null)
             return;
 
         // forhindrer at man fisker ved at klikke rundt i indekset
         if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
 
-        // samme input bruges til at kaste, trække linen ind og lukke fangstmenuen
+        // samme input bruges til at kaste og trække linen ind
         if (interactAction.action.WasPressedThisFrame())
         {
-            if (onFishCaughtScreen)
-            {
-                HideCaughtFishUI();
-            }
-            else if (isCast)
+            if (isCast)
             {
                 StartReeling(false);
             }
@@ -359,6 +369,9 @@ public class FishingCastManager : MonoBehaviour
     private void ShowCaughtFishUI(FishDefinition fih)
     {
         uiAnimation?.Kill();
+
+        // nulstiller nedtællingen hver gang en ny fisk fanges
+        caughtFishTimer = caughtFishAutoCloseDelay;
 
         // sørger for at indekset er lukket
         onFishCaughtScreen = true;
