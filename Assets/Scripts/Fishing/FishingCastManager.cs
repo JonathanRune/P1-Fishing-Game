@@ -12,6 +12,7 @@ public class FishingCastManager : MonoBehaviour
     public FishingMinigame fishingMinigame;
     public FishIndexController fishIndexController;
     public TutorialManager TutorialManager;
+    public PlayerMovement PlayerMovement;
 
     [Header("Cast Force")]
     public float castForceX = 10f;
@@ -152,6 +153,7 @@ public class FishingCastManager : MonoBehaviour
             else
             {
                 CastLine();
+                PlayerMovement.Cast(true);
                 TutorialManager.AdvanceTutorial(TutorialConditions.E);
                 PlayerMovement.LockMovement(true);
             }
@@ -222,6 +224,7 @@ public class FishingCastManager : MonoBehaviour
             return;
 
         StartReeling(true);
+        PlayerMovement.Cast(false);
     }
 
     private void StartReeling(bool caughtFish)
