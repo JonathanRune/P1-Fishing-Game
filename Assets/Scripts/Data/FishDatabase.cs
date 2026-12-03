@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.IO.LowLevel.Unsafe;
 
 [CreateAssetMenu(menuName = "Fishing/Fish Database")]
 public class FishDatabase : ScriptableObject
@@ -17,7 +18,7 @@ public class FishDatabase : ScriptableObject
     public FishDefinition GetRandomFishFromRarity()
     {
         float roll = Random.value;
-        
+
         Debug.Log($"Roll: {roll}");
         FishRarity rarity = roll switch
         {
@@ -41,6 +42,23 @@ public class FishDatabase : ScriptableObject
     public FishDefinition GetFishFromName(string fishName)
     {
         return Fish.Find(fish => fish.FishName == fishName);
+    }
+
+    public void GiveAllFish()
+    {
+        foreach (FishDefinition fih in Fish)
+        {
+            FishIndex.RegisterCatch(fih);
+            PlayerData.Data.Inventory.Fish.Add(
+                   new FishData
+                   {
+                       ID = fih.ID,
+                       WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
+                   }
+            );
+        }
+
+        PlayerData.SaveGameData();
     }
 
     public static Color GetRarityColor(FishRarity rarity)

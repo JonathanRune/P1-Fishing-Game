@@ -63,6 +63,7 @@ public class FishingCastManager : MonoBehaviour
 
     private void Start()
     {
+        //AllFih.GiveAllFish();
         // undersøger om krogen og dens rigidbody er tilknyttet
         if (fishingDestination == null)
         {
@@ -245,10 +246,10 @@ public class FishingCastManager : MonoBehaviour
                 // tilføjer fisken til spillerens inventory med en tilfældig vægt
                 PlayerData.Data.Inventory.Fish.Add(
                 new FishData
-                {
-                    ID = fih.ID,
-                    WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
-                }
+                    {
+                        ID = fih.ID,
+                        WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
+                    }
                 );
 
                 PlayerData.SaveGameData();
