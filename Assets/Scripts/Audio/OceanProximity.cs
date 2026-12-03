@@ -1,50 +1,77 @@
-using System.Net;
-using UnityEditor.ShaderGraph.Drawing.Colors;
 using UnityEngine;
 
 public class OceanProximity : MonoBehaviour
 {
     public Transform player;
-    public GameObject island; 
+    public GameObject island;
     private MeshCollider islandCollider;
     public AudioSource oceanAmbience;
     public float minVolume = 0.2f;
     public float maxVolume = 0.6f;
     public float islandShoreOffset = 3f;
-    
+
+    [Header("Fishing")]
+    public float castingShoreOffset = 3f;
+    [Range(0f, 89f)] public float maxCastAngle = 75f;
+
     void Start()
     {
         if (player == null)
-            player = GameObject.FindGameObjectWithTag("Player").transform;
+            player = GameObject.FindGameObjectWithTag("Player")?.transform;
 
         if (oceanAmbience == null)
-            oceanAmbience = GameObject.Find("Ocean Ambience").GetComponent<AudioSource>();
-        
-        islandCollider = island.GetComponent<MeshCollider>();
+            oceanAmbience = GameObject.Find("Ocean Ambience")?.GetComponent<AudioSource>();
+
+        if (island != null)
+            islandCollider = island.GetComponent<MeshCollider>();
     }
-    
+
+    // bruger samme beregning af øens radius, men med forskellige offsets
+    private bool TryGetIslandDistance(float shoreOffset, out Vector3 outward, out float radius)
+    {
+        outward = Vector3.zero;
+        radius = 0f;
+
+        if (islandCollider == null || player == null)
+            return false;
+
+        Bounds bounds = islandCollider.bounds;
+        Vector2 islandExtents = new Vector2(bounds.extents.x, bounds.extents.z);
+        radius = Mathf.Max(0.01f, islandExtents.magnitude - shoreOffset);
+
+        // retningen fra øens midtpunkt til spilleren uden højdeforskellen
+        outward = player.position - bounds.center;
+        outward.y = 0f;
+        return true;
+    }
+
     void Update()
     {
-        // finder øens midtpunkt
-        Vector3 islandCenter = islandCollider.bounds.center;
+        if (oceanAmbience == null || !TryGetIslandDistance(islandShoreOffset, out Vector3 outward, out float radius))
+            return;
 
-        // finder en nogenlunde radius på øen
-        Vector2 islandExtents = new Vector2(islandCollider.bounds.extents.x, islandCollider.bounds.extents.z);
-        float radius = islandExtents.magnitude;
-        radius -= islandShoreOffset;
-        
-        CalculateRadiusDistance(radius, islandCenter);
+        float proximity = Mathf.Clamp01(outward.magnitude / radius);
+        oceanAmbience.volume = Mathf.Lerp(minVolume, maxVolume, proximity);
     }
 
-    void CalculateRadiusDistance(float radius, Vector3 center)
+    public bool CanCast(Vector3 castDirection)
     {
-        Vector3 playerDis = center - player.position;
-        playerDis.y = 0f;
+        if (!TryGetIslandDistance(castingShoreOffset, out Vector3 outward, out float radius))
+            return false;
 
-        float proximity = playerDis.magnitude / radius;
-        Mathf.Clamp(proximity, 0f, 1f);
+        // spilleren skal mindst være ved fiskeriets egen radius
+        if (outward.magnitude < radius)
+            return false;
 
-        float targetVolume = Mathf.Lerp(minVolume, maxVolume, proximity);
-        oceanAmbience.volume = targetVolume;
+        // ignorerer højden, så spilleren kun vurderes i forhold til øens retning
+        castDirection.y = 0f;
+        if (castDirection.sqrMagnitude < 0.000001f)
+            return false;
+
+        // dot product er 1 når retningerne er ens og -1 når de er modsatte
+        float alignment = Vector3.Dot(outward.normalized, castDirection.normalized);
+        float minimumAlignment = Mathf.Cos(maxCastAngle * Mathf.Deg2Rad);
+
+        return alignment >= minimumAlignment;
     }
 }

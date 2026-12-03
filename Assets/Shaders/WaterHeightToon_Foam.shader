@@ -154,6 +154,7 @@ Shader "Custom/Water Height Toon Foam"
                 float3 normalWS : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
                 float4 screenPos : TEXCOORD3;
+                float baseWaterHeight : TEXCOORD4;
             };
 
             TEXTURE2D(_LowTex);
@@ -370,6 +371,7 @@ Shader "Custom/Water Height Toon Foam"
 
                 OUT.positionWS = TransformObjectToWorld(IN.positionOS.xyz);
                 OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+                OUT.baseWaterHeight = OUT.positionWS.y;
 
                 // flytter vandets punkter på gpu'en i stedet for på cpu'en
                 if (_GPUWaveEnabled > 0.5)
@@ -423,7 +425,11 @@ Shader "Custom/Water Height Toon Foam"
 
             half4 frag(Varyings IN) : SV_Target
             {
+                // beregner den præcise bølgehøjde pr. pixel, uafhængigt af mesh-opløsningen
+                // bruges kun til farveovergange og konturer, ikke til vandets geometri
                 float y = IN.positionWS.y;
+                if (_GPUWaveEnabled > 0.5)
+                    y = IN.baseWaterHeight + GetGPUWaveHeight(IN.positionWS.xz);
                 float2 uv = IN.positionWS.xz * _TextureTiling;
 
                 half3 low = SAMPLE_TEXTURE2D(_LowTex, sampler_LowTex, uv).rgb * _LowColor.rgb;
