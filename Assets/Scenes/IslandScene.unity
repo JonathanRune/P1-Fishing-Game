@@ -2556,23 +2556,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9987459
+      value: 0.70621985
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.70621985
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.050066873
+      value: 0.035404857
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0.035404857
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -2792,7 +2792,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 674763287}
+      addedObject: {fileID: 674763290}
   m_SourcePrefab: {fileID: 100100000, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
 --- !u!1 &482436859
 GameObject:
@@ -3537,7 +3537,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
   m_PrefabInstance: {fileID: 454804241}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &674763287
+--- !u!65 &674763290
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3556,8 +3556,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.930953, y: 6.5464163, z: 12.3259735}
-  m_Center: {x: 0.014817961, y: -3.109355, z: -0.8298273}
+  m_Size: {x: 0.028736563, y: 0.10595445, z: 0.08432046}
+  m_Center: {x: -2.589718e-10, y: 0.017379308, z: -0.04181811}
 --- !u!1 &702681183
 GameObject:
   m_ObjectHideFlags: 0
