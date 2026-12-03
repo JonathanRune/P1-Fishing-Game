@@ -1,10 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 public class TabController : MonoBehaviour
-
-  
 {
     public Image[] tabImages;
+    [SerializeField] public TutorialManager TutorialManager;
 
     public GameObject[] pages;
 
@@ -14,6 +13,7 @@ public class TabController : MonoBehaviour
     }
     public void ActivateTab(int tabNo)
     {
+        TutorialManager.AdvanceTutorial(TutorialConditions.TAB);
         for (int i = 0; i < pages.Length; i++)
         {
             tabImages[i].color = Color.grey;

@@ -40,6 +40,7 @@ public class FishIndexEntry : MonoBehaviour
 
     private void OpenPreview()
     {
+        
         if (preview != null)
             preview.Show(currentFish);
     }
