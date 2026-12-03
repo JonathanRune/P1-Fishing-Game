@@ -10,6 +10,7 @@ public class FishingMinigame : MonoBehaviour
     public RectTransform fishZone;
     public RectTransform totalProgress;
     public FishingCastManager castManager;
+    [SerializeField] public TutorialManager TutorialManager;
 
     [Header("Movement Limits")]
     public float minY = 50f;

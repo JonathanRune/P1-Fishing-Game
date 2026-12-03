@@ -11,6 +11,7 @@ public class FishPreview : MonoBehaviour
     [SerializeField] private TMP_Text rarityText;
     [SerializeField] private Image rarityBackdrop;
     [SerializeField] private Image fishImage;
+    [SerializeField] public TutorialManager TutorialManager;
 
     [Header("Discovery")]
     [SerializeField] private Image discoveredBackdrop;
@@ -63,6 +64,11 @@ public class FishPreview : MonoBehaviour
             return;
 
         bool discovered = FishIndex.IsDiscovered(fish);
+
+        if(discovered)
+        {
+            TutorialManager.AdvanceTutorial(TutorialConditions.ClickFish);
+        }
 
         // Fish name
         fishName.text = discovered ? fish.name : "???";

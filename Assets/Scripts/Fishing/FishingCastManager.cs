@@ -11,6 +11,7 @@ public class FishingCastManager : MonoBehaviour
     public GameObject fishingDestination;
     public FishingMinigame fishingMinigame;
     public FishIndexController fishIndexController;
+    public TutorialManager TutorialManager;
 
     [Header("Cast Force")]
     public float castForceX = 10f;
@@ -141,6 +142,7 @@ public class FishingCastManager : MonoBehaviour
             else
             {
                 CastLine();
+                TutorialManager.AdvanceTutorial(TutorialConditions.E);
                 PlayerMovement.LockMovement(true);
             }
         }
@@ -191,6 +193,7 @@ public class FishingCastManager : MonoBehaviour
         // lukker indekset automatisk når minispillet starter
         if (minigameActive)
         {
+            TutorialManager.AdvanceTutorial(TutorialConditions.Waited);
             fishIndexController?.Close();
         }
         else
@@ -204,6 +207,7 @@ public class FishingCastManager : MonoBehaviour
     // kaldes når spilleren har gennemført minispillet
     public void OnFishCaught()
     {
+        TutorialManager.AdvanceTutorial(TutorialConditions.Waited);
         if (!isCast || !minigameActive)
             return;
 
