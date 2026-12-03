@@ -99,7 +99,7 @@ public class Logging : MonoBehaviour
         stringBuilder.Clear();
     }
     
-    //when fihType event is call itll update the log with the caught fish
+    //when fihType event is call it'll update the log with the caught fish
     private void FishingCastManager_fihType(string type)
     {
         string Type = "Type: " + type + "\n";
@@ -118,6 +118,7 @@ public class Logging : MonoBehaviour
 
     private void OnDestroy()
     {
+        //un subscribing form the events
         fishingCastManager.FihType -= FishingCastManager_fihType;
         fishingCastManager.FihRarity -= FishingCastManager_fihRarity;
     }
