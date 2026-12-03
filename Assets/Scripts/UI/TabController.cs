@@ -13,7 +13,6 @@ public class TabController : MonoBehaviour
     }
     public void ActivateTab(int tabNo)
     {
-        TutorialManager.AdvanceTutorial(TutorialConditions.TAB);
         for (int i = 0; i < pages.Length; i++)
         {
             tabImages[i].color = Color.grey;
