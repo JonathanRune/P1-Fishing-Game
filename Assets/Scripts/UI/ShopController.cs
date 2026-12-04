@@ -2,12 +2,17 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using DG.Tweening;
+using TMPro;
 
 public class ShopController : MonoBehaviour
 {
+    [Header("Shop Settings")]
+    [SerializeField] private float luckBoost = 0.25f;
+    
     [Header("References")]
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private TMP_Text [] multiplierLabels;
     
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -126,5 +131,26 @@ public class ShopController : MonoBehaviour
     {
         // fjerner animationen når objektet bliver ødelagt
         uiAnimation?.Kill();
+    }
+
+    public void BoostLuck()
+    {
+        float currentLuck = PlayerData.GetLuckMultiplier();
+        PlayerData.SetLuckMultiplier(currentLuck + luckBoost);
+    }
+
+    void BoostFishingSpeed()
+    {
+        
+    }
+
+    void BoostCatchSpeed()
+    {
+        
+    }
+    
+    void UpdateMultiplierLabels()
+    {
+        
     }
 }
