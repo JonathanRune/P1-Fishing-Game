@@ -106,7 +106,7 @@ public class RaritySimulator : MonoBehaviour
         if (rolls >= StopAt) return;
 
         rolls++;
-        FishDefinition thisFish = databse.GetRandomFishFromRarity();
+        FishDefinition thisFish = databse.GetRandomFishFromRarity(PlayerData.GetLuckMultiplier());
 
         UpdateFishDisplay(thisFish);
 
