@@ -255,7 +255,7 @@ public class FishingCastManager : MonoBehaviour
         if (caughtFish && AllFih != null)
         {
             // vælger en tilfældig fisk ud fra dens sjældenhed
-            FishDefinition fih = AllFih.GetRandomFishFromRarity();
+            FishDefinition fih = AllFih.GetRandomFishFromRarity(PlayerData.GetLuckMultiplier());
 
             if (fih != null)
             {
@@ -273,7 +273,7 @@ public class FishingCastManager : MonoBehaviour
                     WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
                 }
                 );
-
+                PlayerData.NotifyInventoryChanged();
                 PlayerData.SaveGameData();
             }
         }

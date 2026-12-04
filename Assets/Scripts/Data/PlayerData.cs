@@ -21,6 +21,21 @@ public static class PlayerData
 
     public static SaveData Data = new SaveData();
 
+    public static event Action OnInventoryChanged;
+
+    public static void NotifyInventoryChanged() => OnInventoryChanged?.Invoke();
+    
+    public static void AddFish(FishDefinition fish, float weight)
+    {
+        if (fish == null)
+            return;
+
+        Data.Inventory.Fish.Add(new FishData { ID = fish.ID, WEIGHT = weight });
+        FishIndex.RegisterCatch(fish);
+        SaveGameData();
+        OnInventoryChanged?.Invoke();
+    }
+
     public static void SaveGameData()
     {
         string json = JsonUtility.ToJson(Data, true);
@@ -69,6 +84,11 @@ public static class PlayerData
 
         SaveGameData();
         return true;
+    }
+
+    private static float GetCoins()
+    {
+        return Data.Doubloons;
     }
 
     public static void SetLuckMultiplier(float newValue)
