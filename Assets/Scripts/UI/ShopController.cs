@@ -137,6 +137,7 @@ public class ShopController : MonoBehaviour
     {
         float currentLuck = PlayerData.GetLuckMultiplier();
         PlayerData.SetLuckMultiplier(currentLuck + luckBoost);
+        UpdateMultiplierLabels();
     }
 
     void BoostFishingSpeed()
@@ -151,6 +152,19 @@ public class ShopController : MonoBehaviour
     
     void UpdateMultiplierLabels()
     {
-        
+        foreach (TMP_Text label in multiplierLabels)
+        {
+            string labelName = label.name;
+            if (labelName.Contains("Luck"))
+            {
+                label.SetText($"Multiplier: {PlayerData.GetLuckMultiplier()}x");
+            } else if (labelName.Contains("Speed"))
+            {
+                label.SetText($"Multiplier: 1x");
+            } else if (labelName.Contains("Catch"))
+            {
+                
+            }
+        }
     }
 }
