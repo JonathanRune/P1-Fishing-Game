@@ -1,18 +1,22 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
 
 [System.Serializable]
 public class RadioStation
 {
     public string stationName;
     public List<AudioClip> songs = new List<AudioClip>();
+    public Sprite stationCover;
 }
 
 public class RadioManager : MonoBehaviour
 {
+    [Header("Radio")]
     public AudioSource radioSource;
-
     public RadioStation currentStation;
     public List<RadioStation> stations = new List<RadioStation>();
 
@@ -22,33 +26,72 @@ public class RadioManager : MonoBehaviour
 
     [Header("Radio UI")]
     [SerializeField] private GameObject radioUI;
-    [SerializeField] private TMPro.TMP_Text stationNameText;
-    [SerializeField] private UnityEngine.UI.Slider volumeSlider;
+    [SerializeField] private TMP_Text stationNameText;
+    [SerializeField] private TMP_Text NextNameText;
+    [SerializeField] private TMP_Text PreviousNameText;
+
+    [SerializeField] private Image currentCover;
+    [SerializeField] private Image nextCover;
+    [SerializeField] private Image previousCover;
+
+    [SerializeField] private Slider volumeSlider;
 
     private int currentStationIndex = 0;
     private bool isRadioOpen = false;
 
-    void Start()
+    [Header("Audio")]
+    [SerializeField] private float fadeInDuration = 2f;
+
+    private float targetVolume;
+    private float fadeTimer;
+    private bool isFadingIn;
+
+    private void Start()
     {
+        targetVolume = radioSource.volume;
+
         radioStartTime = Time.timeAsDouble;
-        if (stations.Count > 0)
-        {
-            currentStation = stations[0];
-            PlaySong();
-        }
 
         radioUI.SetActive(false);
 
-        volumeSlider.value = radioSource.volume;
+        volumeSlider.value = targetVolume;
         volumeSlider.onValueChanged.AddListener(SetVolume);
+
+        if (stations.Count == 0)
+            return;
+
+        currentStationIndex = GetChannelIndexByName(
+            PlayerData.Data.radioChannelName
+        );
+
+        if (currentStationIndex < 0)
+            currentStationIndex = 0;
+
+        currentStation = stations[currentStationIndex];
+
+        UpdateStationUI();
+        PlaySong();
     }
 
-    void Update()
+    private void Update()
     {
-        // Automatically play the next song when one finishes.
         if (isRadioPlaying && !radioSource.isPlaying)
         {
-            NextSong();
+            PlaySong();
+        }
+
+        if (isFadingIn)
+        {
+            fadeTimer += Time.deltaTime;
+
+            float t = fadeInDuration <= 0f
+                ? 1f
+                : Mathf.Clamp01(fadeTimer / fadeInDuration);
+
+            radioSource.volume = Mathf.Lerp(0f, targetVolume, t);
+
+            if (t >= 1f)
+                isFadingIn = false;
         }
 
         if (Keyboard.current == null)
@@ -56,7 +99,6 @@ public class RadioManager : MonoBehaviour
 
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            Debug.Log("Toggled");
             ToggleRadio();
         }
 
@@ -64,79 +106,115 @@ public class RadioManager : MonoBehaviour
             return;
 
         if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
-        {
             NextStation();
-        }
 
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
-        {
             PreviousStation();
-        }
     }
 
-    void PlaySong()
+    public RadioStation GetChannelByName(string name)
     {
-        if (currentStation == null || currentStation.songs.Count == 0)
+        return stations.Find(station => station.stationName == name);
+    }
+
+    public int GetChannelIndexByName(string name)
+    {
+        return stations.FindIndex(station => station.stationName == name);
+    }
+
+    private void PlaySong()
+    {
+        if (radioSource == null || currentStation == null)
             return;
 
-        if (radioSource == null)
-            return;
+        List<AudioClip> validSongs =
+            currentStation.songs.FindAll(song => song != null);
 
-        double elapsedTime = Time.timeAsDouble - radioStartTime;
+        if (validSongs.Count == 0)
+        {
+            isRadioPlaying = false;
+            return;
+        }
 
         double totalDuration = 0;
 
-        foreach (AudioClip song in currentStation.songs)
-        {
-            if (song != null)
-                totalDuration += song.length;
-        }
+        foreach (AudioClip song in validSongs)
+            totalDuration += song.length;
 
         if (totalDuration <= 0)
             return;
 
+        double elapsedTime = Time.timeAsDouble - radioStartTime;
         double position = elapsedTime % totalDuration;
 
         currentSongIndex = 0;
 
-        while (position >= currentStation.songs[currentSongIndex].length)
+        while (position >= validSongs[currentSongIndex].length)
         {
-            position -= currentStation.songs[currentSongIndex].length;
+            position -= validSongs[currentSongIndex].length;
             currentSongIndex++;
         }
 
-        AudioClip clip = currentStation.songs[currentSongIndex];
+        AudioClip clip = validSongs[currentSongIndex];
+
+        // Avoid restarting the same song if Update detects it is still playing.
+        if (radioSource.clip == clip && radioSource.isPlaying)
+            return;
 
         radioSource.Stop();
         radioSource.clip = clip;
         radioSource.time = (float)position;
+
+        radioSource.volume = 0f;
         radioSource.Play();
+
+        fadeTimer = 0f;
+        isFadingIn = true;
 
         isRadioPlaying = true;
     }
 
-    void NextSong()
+    private void UpdateStationUI()
     {
-        PlaySong();
+        if (stations.Count == 0)
+            return;
+
+        int nextIndex = (currentStationIndex + 1) % stations.Count;
+        int previousIndex =
+            (currentStationIndex - 1 + stations.Count) % stations.Count;
+
+        currentStation = stations[currentStationIndex];
+
+        stationNameText.text = currentStation.stationName;
+        currentCover.sprite = currentStation.stationCover;
+
+        NextNameText.text = stations[nextIndex].stationName;
+        PreviousNameText.text = stations[previousIndex].stationName;
+
+        nextCover.sprite = stations[nextIndex].stationCover;
+        previousCover.sprite = stations[previousIndex].stationCover;
+
+        if (stations.Count == 1)
+        {
+            NextNameText.text = "";
+            PreviousNameText.text = "";
+            nextCover.sprite = null;
+            previousCover.sprite = null;
+        }
     }
 
-    void ChangeStation(string stationName)
+    private void ChangeStation(int index)
     {
-        foreach (RadioStation station in stations)
-        {
-            if (station.stationName == stationName)
-            {
-                currentStation = station;
-                currentSongIndex = 0;
+        if (index < 0 || index >= stations.Count)
+            return;
 
-                stationNameText.text = station.stationName;
+        currentStationIndex = index;
+        currentStation = stations[currentStationIndex];
 
-                PlaySong();
-                return;
-            }
-        }
+        PlayerData.SetRadioChannelName(currentStation.stationName);
 
-        Debug.LogWarning("Station not found: " + stationName);
+        UpdateStationUI();
+        PlaySong();
     }
 
     private void ToggleRadio()
@@ -150,12 +228,9 @@ public class RadioManager : MonoBehaviour
         if (stations.Count == 0)
             return;
 
-        currentStationIndex++;
+        int nextIndex = (currentStationIndex + 1) % stations.Count;
 
-        if (currentStationIndex >= stations.Count)
-            currentStationIndex = 0;
-
-        ChangeStation(stations[currentStationIndex].stationName);
+        ChangeStation(nextIndex);
     }
 
     private void PreviousStation()
@@ -163,16 +238,23 @@ public class RadioManager : MonoBehaviour
         if (stations.Count == 0)
             return;
 
-        currentStationIndex--;
+        int previousIndex =
+            (currentStationIndex - 1 + stations.Count) % stations.Count;
 
-        if (currentStationIndex < 0)
-            currentStationIndex = stations.Count - 1;
-
-        ChangeStation(stations[currentStationIndex].stationName);
+        ChangeStation(previousIndex);
     }
 
     private void SetVolume(float volume)
     {
-        radioSource.volume = volume;
+        targetVolume = volume;
+
+        if (!isFadingIn)
+            radioSource.volume = targetVolume;
+    }
+
+    private void OnDestroy()
+    {
+        if (volumeSlider != null)
+            volumeSlider.onValueChanged.RemoveListener(SetVolume);
     }
 }
