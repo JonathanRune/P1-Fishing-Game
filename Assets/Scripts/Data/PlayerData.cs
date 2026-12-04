@@ -150,6 +150,20 @@ public static class PlayerData
         return true;
     }
 
+    public static bool ResetSpeedMultiplier()
+    {
+        Data.fishSpeedMultiplier = 1f;
+        SaveGameData();
+        return true;
+    }
+
+    public static bool ResetCatchMultiplier()
+    {
+        Data.catchSpeedMultipler = 0.05f;
+        SaveGameData();
+        return true;
+    }
+
     public static bool ResetDoubloons()
     {
         Data.Doubloons = 0;

@@ -34,6 +34,10 @@ public class PlayerDataController : EditorWindow
             "Luck Multiplier",
             PlayerData.Data.luckMultiplier.ToString("F2") + "x"
         );
+        
+        EditorGUILayout.LabelField("Fishing Speed", PlayerData.GetFishSpeedMultiplier().ToString("F2") + "s");
+        
+        EditorGUILayout.LabelField("Catch Speed Multiplier", PlayerData.GetCatchSpeedMultiplier().ToString("F2") + "x");
 
         EditorGUILayout.LabelField(
             "Tutorial Progress",
@@ -80,6 +84,12 @@ public class PlayerDataController : EditorWindow
 
         if (GUILayout.Button("Reset Luck Multiplier"))
             PlayerData.ResetLuckMultiplier();
+        
+        if (GUILayout.Button("Reset Fishing Speed"))
+            PlayerData.ResetSpeedMultiplier();
+
+        if (GUILayout.Button("Reset Catch Speed"))
+            PlayerData.ResetCatchMultiplier();
 
         if (GUILayout.Button("Reset Doubloons"))
             PlayerData.ResetDoubloons();
