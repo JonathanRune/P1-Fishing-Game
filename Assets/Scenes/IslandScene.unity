@@ -2613,9 +2613,9 @@ RectTransform:
   - {fileID: 1488030346}
   m_Father: {fileID: 1146234385}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &282836875
@@ -2735,9 +2735,9 @@ RectTransform:
   - {fileID: 147134067}
   m_Father: {fileID: 1146234385}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -210.02}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &291053471
@@ -3932,8 +3932,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1573970680}
   m_HandleRect: {fileID: 1573970679}
   m_Direction: 2
-  m_Value: 1.0000007
-  m_Size: 0.8306961
+  m_Value: 1.0000004
+  m_Size: 0.83069617
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -6691,9 +6691,9 @@ RectTransform:
   - {fileID: 809000273}
   m_Father: {fileID: 1146234385}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -130.01001}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &728763141
@@ -16443,7 +16443,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1657949085
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16487,7 +16487,7 @@ MonoBehaviour:
   familyText: {fileID: 1185607449}
   weightText: {fileID: 1301967845}
   entryText: {fileID: 1981902789}
-  valueText: {fileID: 1242353029}
+  valueText: {fileID: 1592576404}
   discoveredColor: {r: 0.4745098, g: 0.6, b: 0.33333334, a: 1}
   undiscoveredColor: {r: 0.6509804, g: 0.37254903, b: 0.33333334, a: 1}
   unknownColor: {r: 0.5686275, g: 0.49019608, b: 0.34901962, a: 1}

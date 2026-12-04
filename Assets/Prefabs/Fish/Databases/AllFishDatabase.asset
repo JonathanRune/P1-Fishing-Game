@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff77b1a72e9a4054f88e3be52a99f092, type: 2}
   - {fileID: 11400000, guid: 2c7fa9e9d12d03a478eed0ac43809bd7, type: 2}
   - {fileID: 11400000, guid: 9ad55b8c6d792724aadcea693f4671d0, type: 2}
+  - {fileID: 11400000, guid: 100e5a6e90762dd44bd88a6569c8ea66, type: 2}
   Rarities: []
   RarityWeights:
   - Rarity: 0
