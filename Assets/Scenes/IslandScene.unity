@@ -6238,7 +6238,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 666474639}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1258549175}
+        m_TargetAssemblyTypeName: ShopController, Assembly-CSharp
+        m_MethodName: BoostCatchSpeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &666474639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7983,8 +7995,8 @@ MonoBehaviour:
   maxSpawnHorizontalDistance: 6
   arrivalDuration: 1.5
   retreatDuration: 1.5
-  minBiteTime: 1
-  maxBiteTime: 1
+  minBiteTime: 3
+  maxBiteTime: 10
   approachDuration: 3
 --- !u!114 &914916791
 MonoBehaviour:
@@ -11196,6 +11208,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopController
   luckBoost: 0.25
   speedBoost: 1
+  catchBoost: 0.05
   panel: {fileID: 701613772}
   canvasGroup: {fileID: 1274934954}
   multiplierLabels:

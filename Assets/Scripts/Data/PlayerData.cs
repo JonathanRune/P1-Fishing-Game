@@ -9,8 +9,9 @@ public class SaveData
     public InventoryData Inventory = new InventoryData();
     public int Doubloons = 0;
     public int TutorialProgress = 0;
-    public float luckMultiplier = 1;
-    public float fishSpeedMultiplier = 1;
+    public float luckMultiplier = 1f;
+    public float fishSpeedMultiplier = 1f;
+    public float catchSpeedMultipler = 0.3f;
 }
 
 public static class PlayerData
@@ -112,6 +113,17 @@ public static class PlayerData
     public static float GetFishSpeedMultiplier()
     {
         return Data.fishSpeedMultiplier;
+    }
+
+    public static void SetCatchSpeedMultiplier(float newValue)
+    {
+        Data.catchSpeedMultipler = newValue;
+        SaveGameData();
+    }
+
+    public static float GetCatchSpeedMultiplier()
+    {
+        return Data.catchSpeedMultipler;
     }
 
     public static bool WipeData()
