@@ -11,7 +11,7 @@ public class SaveData
     public int TutorialProgress = 0;
     public float luckMultiplier = 1f;
     public float fishSpeedMultiplier = 1f;
-    public float catchSpeedMultipler = 0.3f;
+    public float catchSpeedMultipler = 0.05f;
 }
 
 public static class PlayerData

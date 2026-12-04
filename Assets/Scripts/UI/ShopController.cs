@@ -174,7 +174,7 @@ public class ShopController : MonoBehaviour
                 label.SetText($"Seconds Saved: {PlayerData.GetFishSpeedMultiplier()}");
             } else if (labelName.Contains("Catch"))
             {
-                label.SetText($"Multiplier: {PlayerData.GetCatchSpeedMultiplier()}x");
+                label.SetText($"Multiplier: {1f + PlayerData.GetCatchSpeedMultiplier():0.00}x");
             }
         }
     }
