@@ -3748,9 +3748,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
   playerMovement: {fileID: 211206361}
   Origo: {x: 0, y: 0, z: 0}
-  RadiusBounds: 20
-  Margin: 2
+  RadiusBounds: 30
+  Margin: 5
   ReturnSpeed: 5
+  RotationSpeed: 8
 --- !u!4 &363879328
 Transform:
   m_ObjectHideFlags: 0
