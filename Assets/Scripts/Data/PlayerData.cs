@@ -9,6 +9,7 @@ public class SaveData
     public InventoryData Inventory = new InventoryData();
     public int Doubloons = 0;
     public int TutorialProgress = 0;
+    public float luckMultiplier = 1;
 }
 
 public static class PlayerData
@@ -67,5 +68,15 @@ public static class PlayerData
 
         SaveGameData();
         return true;
+    }
+
+    public static void SetLuckMultiplier(float newValue)
+    {
+        Data.luckMultiplier = newValue;
+    }
+
+    public static float GetLuckMultiplier()
+    {
+        return Data.luckMultiplier;
     }
 }
