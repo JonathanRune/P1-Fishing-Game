@@ -45,6 +45,7 @@ public static class PlayerData
         string json = File.ReadAllText(SavePath);
 
         Data = JsonUtility.FromJson<SaveData>(json);
+        SaveGameData();
 
         Debug.Log("Game loaded.");
     }
