@@ -150,15 +150,10 @@ public class PlayerMovement : MonoBehaviour
             _currentLeanZ
         );
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            
-        }
-
         _animator.SetBool("Walking", isWalking);
         _animator.SetBool("Running", isRunning);
-        _animator.SetBool("Casting", isCasting);
-        _animator.SetBool("Reeling", isReeling);
+        _animator.SetBool("Casting", isCasting && !isRunning);
+        _animator.SetBool("Reeling", isReeling && !isRunning);
 
         _animator.SetFloat("ReelSpeed", isReeling ? 1f : 0f);
 
