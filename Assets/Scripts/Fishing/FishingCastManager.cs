@@ -255,7 +255,7 @@ public class FishingCastManager : MonoBehaviour
         if (caughtFish && AllFih != null)
         {
             // vælger en tilfældig fisk ud fra dens sjældenhed
-            FishDefinition fih = AllFih.GetRandomFishFromRarity();
+            FishDefinition fih = AllFih.GetRandomFishFromRarity(PlayerData.GetLuckMultiplier());
 
             if (fih != null)
             {

@@ -101,4 +101,10 @@ public class PlayerDataController : EditorWindow
 
         GUILayout.Space(10);
     }
+
+    private void Update()
+    {
+        if (EditorApplication.isPlaying)
+            Repaint();
+    }
 }

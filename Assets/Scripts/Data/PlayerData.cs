@@ -71,6 +71,11 @@ public static class PlayerData
         return true;
     }
 
+    private static float GetCoins()
+    {
+        return Data.Doubloons;
+    }
+
     public static void SetLuckMultiplier(float newValue)
     {
         Data.luckMultiplier = newValue;
