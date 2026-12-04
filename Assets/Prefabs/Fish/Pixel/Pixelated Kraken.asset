@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: Pixelated Kraken
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: kraken_pixel
+  FishName: Pixelated Kraken
+  FishEntry: A Mythologicall sea monster said to dwell in the deepest parts of the ocean. Its enormous tentacles can drag entire ships beneath the waves. Few have ever seen one, and even fewer have lived to tell the tale.
+  Family: 4
+  Variants: 06000000i
+  Icon: {fileID: -2663931023770825618, guid: b75873ea39696b94da176ecc9f495c86, type: 3}
+  MinWeight: 2000
+  MaxWeight: 13000
+  BaseValue: 600
+  Rarity: 5
+  Trait: 1
+  CatchDifficulty: 0

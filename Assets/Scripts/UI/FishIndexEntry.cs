@@ -33,7 +33,7 @@ public class FishIndexEntry : MonoBehaviour
         }
 
         // navn
-        nameText.text = discovered ? fish.name : "???";
+        nameText.text = discovered ? fish.FishName : "???";
         nameText.color = Color.black;
 
         // rarity

@@ -72,7 +72,7 @@ public class FishPreview : MonoBehaviour
         }
 
         // Fish name
-        fishName.text = discovered ? fish.name : "???";
+        fishName.text = discovered ? fish.FishName : "???";
         fishName.color = Color.black;
 
         // Fish image

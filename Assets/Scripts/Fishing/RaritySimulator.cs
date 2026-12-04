@@ -34,6 +34,7 @@ public class RaritySimulator : MonoBehaviour
             { FishRarity.Rare, 0 },
             { FishRarity.Epic, 0 },
             { FishRarity.Legendary, 0 },
+            { FishRarity.Mythic, 0 },
         };
     }
 
@@ -95,6 +96,7 @@ public class RaritySimulator : MonoBehaviour
             { FishRarity.Rare, 0 },
             { FishRarity.Epic, 0 },
             { FishRarity.Legendary, 0 },
+            { FishRarity.Mythic, 0 },
         };
     }
 

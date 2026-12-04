@@ -22,7 +22,8 @@ public class FishDatabase : ScriptableObject
         new RarityWeight { Rarity = FishRarity.Uncommon, Weight = 29f },
         new RarityWeight { Rarity = FishRarity.Rare, Weight = 15f },
         new RarityWeight { Rarity = FishRarity.Epic, Weight = 5f },
-        new RarityWeight { Rarity = FishRarity.Legendary, Weight = 1f }
+        new RarityWeight { Rarity = FishRarity.Legendary, Weight = 1f },
+        new RarityWeight { Rarity = FishRarity.Mythic, Weight = 0.1f }
     };
 
 
@@ -107,6 +108,7 @@ public class FishDatabase : ScriptableObject
             FishRarity.Rare => new Color32(93, 140, 194, 255),
             FishRarity.Epic => new Color32(146, 92, 177, 255),
             FishRarity.Legendary => new Color32(193, 123, 44, 255),
+            FishRarity.Mythic => new Color32(245, 64, 64, 255),
             _ => Color.white
         };
     }
@@ -126,5 +128,6 @@ public enum FishRarity
     Uncommon,
     Rare,
     Epic,
-    Legendary
+    Legendary,
+    Mythic
 }
