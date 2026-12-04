@@ -8,10 +8,8 @@ public class SaveData
 {
     public InventoryData Inventory = new InventoryData();
     public int Doubloons = 0;
-
     public int TutorialProgress = 0;
 }
-
 
 public static class PlayerData
 {
