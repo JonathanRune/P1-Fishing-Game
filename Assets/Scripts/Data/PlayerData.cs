@@ -47,4 +47,25 @@ public static class PlayerData
 
         Debug.Log("Game loaded.");
     }
+
+    public static void AddCoins(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        Data.Doubloons += amount;
+
+        SaveGameData();
+    }
+
+    public static bool RemoveCoins(int amount)
+    {
+        if (amount <= 0 || Data.Doubloons < amount)
+            return false;
+
+        Data.Doubloons -= amount;
+
+        SaveGameData();
+        return true;
+    }
 }
