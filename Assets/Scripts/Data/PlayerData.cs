@@ -81,4 +81,43 @@ public static class PlayerData
     {
         return Data.luckMultiplier;
     }
+
+    public static bool WipeData()
+    {
+        Data = new SaveData();
+        SaveGameData();
+        return true;
+    }
+
+    public static bool WipeFish()
+    {
+        if (Data.Inventory == null)
+            return false;
+
+        Data.Inventory.Fish.Clear();
+        SaveGameData();
+        return true;
+    }
+
+    public static bool ResetLuckMultiplier()
+    {
+        Data.luckMultiplier = 1f;
+        SaveGameData();
+        return true;
+    }
+
+    public static bool ResetDoubloons()
+    {
+        Data.Doubloons = 0;
+        SaveGameData();
+        return true;
+    }
+
+    public static bool ResetTutorialProgress()
+    {
+        Data.TutorialProgress = 0;
+        SaveGameData();
+        return true;
+    }
+
 }
