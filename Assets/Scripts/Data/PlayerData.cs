@@ -9,7 +9,9 @@ public class SaveData
     public InventoryData Inventory = new InventoryData();
     public int Doubloons = 0;
     public int TutorialProgress = 0;
-    public float luckMultiplier = 1;
+    public float luckMultiplier = 1f;
+    public float fishSpeedMultiplier = 1f;
+    public float catchSpeedMultipler = 0.3f;
 }
 
 public static class PlayerData
@@ -20,6 +22,21 @@ public static class PlayerData
         Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
 
     public static SaveData Data = new SaveData();
+
+    public static event Action OnInventoryChanged;
+
+    public static void NotifyInventoryChanged() => OnInventoryChanged?.Invoke();
+    
+    public static void AddFish(FishDefinition fish, float weight)
+    {
+        if (fish == null)
+            return;
+
+        Data.Inventory.Fish.Add(new FishData { ID = fish.ID, WEIGHT = weight });
+        FishIndex.RegisterCatch(fish);
+        SaveGameData();
+        OnInventoryChanged?.Invoke();
+    }
 
     public static void SaveGameData()
     {
@@ -85,6 +102,28 @@ public static class PlayerData
     public static float GetLuckMultiplier()
     {
         return Data.luckMultiplier;
+    }
+
+    public static void SetFishSpeedMultiplier(float newValue)
+    {
+        Data.fishSpeedMultiplier = newValue;
+        SaveGameData();
+    }
+
+    public static float GetFishSpeedMultiplier()
+    {
+        return Data.fishSpeedMultiplier;
+    }
+
+    public static void SetCatchSpeedMultiplier(float newValue)
+    {
+        Data.catchSpeedMultipler = newValue;
+        SaveGameData();
+    }
+
+    public static float GetCatchSpeedMultiplier()
+    {
+        return Data.catchSpeedMultipler;
     }
 
     public static bool WipeData()

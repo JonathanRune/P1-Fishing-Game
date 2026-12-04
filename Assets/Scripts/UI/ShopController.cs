@@ -8,6 +8,8 @@ public class ShopController : MonoBehaviour
 {
     [Header("Shop Settings")]
     [SerializeField] private float luckBoost = 0.25f;
+    [SerializeField] private float speedBoost = 1f;
+    [SerializeField] private float catchBoost = 0.05f;
     
     [Header("References")]
     [SerializeField] private RectTransform panel;
@@ -54,6 +56,11 @@ public class ShopController : MonoBehaviour
         uiAnimation.SetAutoKill(false);
         uiAnimation.SetUpdate(true);
         uiAnimation.Pause();
+    }
+
+    private void Start()
+    {
+        UpdateMultiplierLabels();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -137,20 +144,38 @@ public class ShopController : MonoBehaviour
     {
         float currentLuck = PlayerData.GetLuckMultiplier();
         PlayerData.SetLuckMultiplier(currentLuck + luckBoost);
+        UpdateMultiplierLabels();
     }
 
-    void BoostFishingSpeed()
+    public void BoostFishingSpeed()
     {
-        
+        float currentSpeed = PlayerData.GetFishSpeedMultiplier();
+        PlayerData.SetFishSpeedMultiplier(currentSpeed + speedBoost);
+        UpdateMultiplierLabels();
     }
 
-    void BoostCatchSpeed()
+    public void BoostCatchSpeed()
     {
-        
+        float currentSpeed = PlayerData.GetCatchSpeedMultiplier();
+        PlayerData.SetCatchSpeedMultiplier(currentSpeed + catchBoost);
+        UpdateMultiplierLabels();
     }
     
     void UpdateMultiplierLabels()
     {
-        
+        foreach (TMP_Text label in multiplierLabels)
+        {
+            string labelName = label.name;
+            if (labelName.Contains("Luck"))
+            {
+                label.SetText($"Multiplier: {PlayerData.GetLuckMultiplier()}x");
+            } else if (labelName.Contains("Speed"))
+            {
+                label.SetText($"Seconds Saved: {PlayerData.GetFishSpeedMultiplier()}");
+            } else if (labelName.Contains("Catch"))
+            {
+                label.SetText($"Multiplier: {PlayerData.GetCatchSpeedMultiplier()}x");
+            }
+        }
     }
 }

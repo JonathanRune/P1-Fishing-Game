@@ -58,14 +58,15 @@ public class FishPreview : MonoBehaviour
         initialized = true;
     }
 
-    public void Show(FishDefinition fish)
+    // caughtFish is optional: the inventory passes it so the preview shows THAT fish's weight
+    public void Show(FishDefinition fish, FishData caughtFish = null)
     {
         if (fish == null)
             return;
 
-        bool discovered = FishIndex.IsDiscovered(fish);
+        bool discovered = caughtFish != null || FishIndex.IsDiscovered(fish);
 
-        if(discovered)
+        if (discovered)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.ClickFish);
         }
@@ -92,6 +93,8 @@ public class FishPreview : MonoBehaviour
         // Properties
         familyText.text = fish.Family.ToString();
         weightText.text = discovered ? $"{fish.MinWeight:0.##} - {fish.MaxWeight:0.##} kg" : "???";
+        if (caughtFish != null)
+            weightText.text = $"{caughtFish.WEIGHT:0.##} kg";
         entryText.text = discovered ? $"{fish.FishEntry}" : "???";
 
         float averageWeight = (fish.MinWeight + fish.MaxWeight) / 2f;
@@ -99,6 +102,8 @@ public class FishPreview : MonoBehaviour
         valueText.text = discovered
             ? $"Average price:\n{fish.CalculatePrice(averageWeight)} coins"
             : "???";
+        if (caughtFish != null)
+            valueText.text = $"Price:\n{fish.CalculatePrice(caughtFish.WEIGHT)} coins";
 
         Color propertyColor = discovered ? Color.black : unknownColor;
 

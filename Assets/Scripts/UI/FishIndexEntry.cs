@@ -10,14 +10,27 @@ public class FishIndexEntry : MonoBehaviour
     [SerializeField] private Image rarityBackdrop;
     [SerializeField] private Image fishImage;
     [SerializeField] private Button fishButton;
+    [SerializeField] private TMP_Text weightText; // optional: only used in the inventory
 
     private FishDefinition currentFish;
+    private FishData currentCaught;
     private FishPreview preview;
 
-    public void Setup(FishDefinition fish, bool discovered, FishPreview fishPreview)
+    // caught is optional: the inventory passes it, the fish index doesn't
+    public void Setup(FishDefinition fish, bool discovered, FishPreview fishPreview, FishData caught = null)
     {
         currentFish = fish;
+        currentCaught = caught;
         preview = fishPreview;
+
+        // vægt (kun i inventory)
+        if (weightText != null)
+        {
+            weightText.gameObject.SetActive(caught != null);
+
+            if (caught != null)
+                weightText.text = $"{caught.WEIGHT:0.##} kg";
+        }
 
         // navn
         nameText.text = discovered ? fish.name : "???";
@@ -40,8 +53,8 @@ public class FishIndexEntry : MonoBehaviour
 
     private void OpenPreview()
     {
-        
+
         if (preview != null)
-            preview.Show(currentFish);
+            preview.Show(currentFish, currentCaught);
     }
 }
