@@ -70,13 +70,13 @@ MonoBehaviour:
     LuckMultiplier: 0.1
   - Rarity: 2
     Weight: 15
-    LuckMultiplier: 0.5
+    LuckMultiplier: 0.2
   - Rarity: 3
     Weight: 5
-    LuckMultiplier: 2
+    LuckMultiplier: 0.3
   - Rarity: 4
     Weight: 1
-    LuckMultiplier: 10
+    LuckMultiplier: 0.4
   - Rarity: 5
-    Weight: 1
-    LuckMultiplier: 5
+    Weight: 0.1
+    LuckMultiplier: 0.5

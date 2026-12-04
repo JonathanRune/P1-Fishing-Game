@@ -17,7 +17,7 @@ public class SaveData
 
 public static class PlayerData
 {
-    public const string FILENAME_SAVEDATA = "savedata.json";
+    public const string FILENAME_SAVEDATA = "admindata.json";
 
     private static string SavePath =>
         Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
