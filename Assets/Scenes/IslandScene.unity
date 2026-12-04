@@ -3933,7 +3933,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1573970680}
   m_HandleRect: {fileID: 1573970679}
   m_Direction: 2
-  m_Value: 1.0000004
+  m_Value: 0.99999964
   m_Size: 0.83069617
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -11384,7 +11384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
       propertyPath: m_Name
-      value: shop
+      value: Shop + Script
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -11470,6 +11470,7 @@ MonoBehaviour:
   - {fileID: 7347575385697982816}
   - {fileID: 273050538}
   - {fileID: 1744713233}
+  fishIndexController: {fileID: 1395421078}
   appearDuration: 0.45
   slideDistance: 70
   closedScale: 0.85
@@ -13259,6 +13260,7 @@ MonoBehaviour:
   castManager: {fileID: 291053473}
   TutorialManager: {fileID: 1916380735}
   inventoryController: {fileID: 0}
+  shopController: {fileID: 0}
   appearDuration: 0.45
   slideDistance: 70
   closedScale: 0.85

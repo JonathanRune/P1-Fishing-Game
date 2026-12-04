@@ -15,6 +15,9 @@ public class ShopController : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TMP_Text [] multiplierLabels;
+
+    [Header("Script References")] 
+    [SerializeField] private FishIndexController fishIndexController;
     
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -103,6 +106,10 @@ public class ShopController : MonoBehaviour
         // tjekker om spilleren må åbne indekset
         if (IsOpen || !canOpenShop)
             return;
+        
+        // lukker fiskeindexet hvis det allerede er åbent
+        if (fishIndexController != null && fishIndexController.IsOpen)
+            fishIndexController.Close();
 
         IsOpen = true;
 
