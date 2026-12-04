@@ -53,6 +53,11 @@ public class FishDefinition : ScriptableObject
     [Range(0f, 1f)]
     public float CatchDifficulty;
 
+    [Header("Animation")]
+    public bool isAnimated;
+    public AnimationClip Animation;
+    public RuntimeAnimatorController AnimationController;
+
     public float CalculatePrice(float weight)
     {
         float multiplier = Mathf.Lerp(

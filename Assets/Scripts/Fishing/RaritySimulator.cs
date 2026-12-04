@@ -15,7 +15,7 @@ public class RaritySimulator : MonoBehaviour
     [SerializeField] private Image FishImage;
 
     [Header("Controller")]
-    [SerializeField] private bool Paused = false;
+    [SerializeField] private bool Paused = true;
     [SerializeField] private int StopAt = 1000;
     [SerializeField] private bool Reset = false;
     [SerializeField] private int ParallelRolls = 1;

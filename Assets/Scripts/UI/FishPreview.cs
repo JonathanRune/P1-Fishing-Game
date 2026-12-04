@@ -38,6 +38,7 @@ public class FishPreview : MonoBehaviour
     [SerializeField] private float disappearDuration = 0.2f;
     [SerializeField] private float slideDistance = 25f;
     [SerializeField] private float closedScale = 0.9f;
+    [SerializeField] private Animator fishAnimator;
 
     private Vector2 originalPosition;
     private Vector3 originalScale;
@@ -77,6 +78,13 @@ public class FishPreview : MonoBehaviour
 
         // Fish image
         fishImage.sprite = fish.Icon;
+
+        if (fish.isAnimated)
+        {
+            fishAnimator.runtimeAnimatorController = fish.AnimationController;
+            fishAnimator.Play("FishPreview");
+        }
+
         fishImage.preserveAspect = true;
         fishImage.color = discovered ? Color.white : Color.black;
 
