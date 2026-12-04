@@ -10,6 +10,7 @@ public class SaveData
     public int Doubloons = 0;
     public int TutorialProgress = 0;
     public float luckMultiplier = 1;
+    public float fishSpeedMultiplier = 1;
 }
 
 public static class PlayerData
@@ -100,6 +101,17 @@ public static class PlayerData
     public static float GetLuckMultiplier()
     {
         return Data.luckMultiplier;
+    }
+
+    public static void SetFishSpeedMultiplier(float newValue)
+    {
+        Data.fishSpeedMultiplier = newValue;
+        SaveGameData();
+    }
+
+    public static float GetFishSpeedMultiplier()
+    {
+        return Data.fishSpeedMultiplier;
     }
 
     public static bool WipeData()

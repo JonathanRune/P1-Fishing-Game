@@ -8,6 +8,7 @@ public class ShopController : MonoBehaviour
 {
     [Header("Shop Settings")]
     [SerializeField] private float luckBoost = 0.25f;
+    [SerializeField] private float speedBoost = 1f;
     
     [Header("References")]
     [SerializeField] private RectTransform panel;
@@ -54,6 +55,11 @@ public class ShopController : MonoBehaviour
         uiAnimation.SetAutoKill(false);
         uiAnimation.SetUpdate(true);
         uiAnimation.Pause();
+    }
+
+    private void Start()
+    {
+        UpdateMultiplierLabels();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -140,12 +146,14 @@ public class ShopController : MonoBehaviour
         UpdateMultiplierLabels();
     }
 
-    void BoostFishingSpeed()
+    public void BoostFishingSpeed()
     {
-        
+        float currentSpeed = PlayerData.GetFishSpeedMultiplier();
+        PlayerData.SetFishSpeedMultiplier(currentSpeed + speedBoost);
+        UpdateMultiplierLabels();
     }
 
-    void BoostCatchSpeed()
+    public void BoostCatchSpeed()
     {
         
     }
@@ -160,10 +168,10 @@ public class ShopController : MonoBehaviour
                 label.SetText($"Multiplier: {PlayerData.GetLuckMultiplier()}x");
             } else if (labelName.Contains("Speed"))
             {
-                label.SetText($"Multiplier: 1x");
+                label.SetText($"Seconds Saved: {PlayerData.GetFishSpeedMultiplier()}");
             } else if (labelName.Contains("Catch"))
             {
-                
+                label.SetText($"Multiplier: 1x");
             }
         }
     }
