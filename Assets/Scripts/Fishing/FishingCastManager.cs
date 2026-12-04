@@ -53,6 +53,8 @@ public class FishingCastManager : MonoBehaviour
     private Vector3 restingPosition;
     private Quaternion restingRotation;
 
+    [SerializeField] private GameObject hookParent;
+
     // holder styr på hvilken del af fiskeriet spilleren er i
     private bool isCast = false;
     private bool minigameActive = false;
@@ -73,7 +75,7 @@ public class FishingCastManager : MonoBehaviour
         if (fishingDestination == null)
         {
             Debug.LogError("FishingCastManager: Missing destination!");
-            enabled = false;    
+            enabled = false;
             return;
         }
 
@@ -87,8 +89,8 @@ public class FishingCastManager : MonoBehaviour
         }
 
         // gemmer krogens startposition så den ikke falder ned når spillet starter
-        restingPosition = fishingDestination.transform.position;
-        restingRotation = fishingDestination.transform.rotation;
+        restingPosition = fishingDestination.transform.localPosition;
+        restingRotation = fishingDestination.transform.localRotation;
 
         SetRestingState();
 
@@ -149,6 +151,7 @@ public class FishingCastManager : MonoBehaviour
             if (isCast)
             {
                 StartReeling(false);
+                PlayerMovement.Cast(false);
             }
             else
             {
@@ -166,10 +169,12 @@ public class FishingCastManager : MonoBehaviour
             return;
 
         // gemmer krogens position og rotation lige inden kastet
-        restingPosition = fishingDestination.transform.position;
-        restingRotation = fishingDestination.transform.rotation;
+        restingPosition = fishingDestination.transform.localPosition;
+        restingRotation = fishingDestination.transform.localRotation;
 
         isCast = true;
+
+        rb.transform.SetParent(null);
 
         // aktiverer fysik og tyngdekraft
         rb.isKinematic = false;
@@ -244,6 +249,7 @@ public class FishingCastManager : MonoBehaviour
     public IEnumerator ReelInRoutine(bool caughtFish)
     {
         isReeling = true;
+        rb.transform.SetParent(hookParent.transform);
 
         // vælger og registrerer en fisk hvis spilleren gennemførte minispillet
         if (caughtFish && AllFih != null)
@@ -262,10 +268,10 @@ public class FishingCastManager : MonoBehaviour
                 // tilføjer fisken til spillerens inventory med en tilfældig vægt
                 PlayerData.Data.Inventory.Fish.Add(
                 new FishData
-                    {
-                        ID = fih.ID,
-                        WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
-                    }
+                {
+                    ID = fih.ID,
+                    WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
+                }
                 );
 
                 PlayerData.SaveGameData();
@@ -283,8 +289,8 @@ public class FishingCastManager : MonoBehaviour
         rb.isKinematic = true;
 
         // gemmer hvor krogen befinder sig når indtrækningen begynder
-        Vector3 startPosition = rb.position;
-        Quaternion startRotation = rb.rotation;
+        Vector3 startPosition = rb.transform.localPosition;
+        Quaternion startRotation = rb.transform.localRotation;
 
         float elapsed = 0f;
         float duration = Mathf.Max(0.01f, reelDuration);
@@ -307,9 +313,8 @@ public class FishingCastManager : MonoBehaviour
             Quaternion rotation = Quaternion.Slerp(startRotation, restingRotation, t);
 
             // flytter krogen direkte så den også bevæger sig uden en fysikopdatering
-            rb.position = position;
-            rb.rotation = rotation;
-            fishingDestination.transform.SetPositionAndRotation(position, rotation);
+            rb.transform.localPosition = restingPosition;
+            rb.transform.localRotation = restingRotation;
         }
 
         SetRestingState();
@@ -326,6 +331,8 @@ public class FishingCastManager : MonoBehaviour
         minigameActive = false;
         isReeling = false;
 
+        rb.transform.SetParent(hookParent.transform);
+
         if (!rb.isKinematic)
         {
             rb.linearVelocity = Vector3.zero;
@@ -336,9 +343,8 @@ public class FishingCastManager : MonoBehaviour
         rb.isKinematic = true;
 
         // sikrer at krogen ender præcis hvor den var lige inden kastet
-        rb.position = restingPosition;
-        rb.rotation = restingRotation;
-        fishingDestination.transform.SetPositionAndRotation(restingPosition, restingRotation);
+        rb.transform.localPosition = restingPosition;
+        rb.transform.localRotation = restingRotation;
     }
 
     private void CatchFishUI(FishDefinition fih)
