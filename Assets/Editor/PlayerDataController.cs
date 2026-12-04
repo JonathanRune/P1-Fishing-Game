@@ -45,6 +45,16 @@ public class PlayerDataController : EditorWindow
             PlayerData.Data.Inventory.Fish.Count.ToString()
         );
 
+        EditorGUILayout.LabelField(
+            "Fishing Speed",
+            PlayerData.Data.fishSpeedMultiplier.ToString("F2")
+        );
+
+        EditorGUILayout.LabelField(
+            "Catching Speed",
+            PlayerData.Data.catchSpeedMultipler.ToString("F2")
+        );
+
         GUILayout.Space(15);
         EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
 
@@ -86,6 +96,12 @@ public class PlayerDataController : EditorWindow
 
         if (GUILayout.Button("Reset Tutorial Progress"))
             PlayerData.ResetTutorialProgress();
+
+        if (GUILayout.Button("Reset Fishing Speed"))
+            PlayerData.ResetFishingSpeed();
+
+        if (GUILayout.Button("Reset Catching Speed"))
+            PlayerData.ResetCatchingSpeed();
 
         GUILayout.Space(15);
         EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);

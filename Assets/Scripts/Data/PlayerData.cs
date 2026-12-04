@@ -164,4 +164,17 @@ public static class PlayerData
         return true;
     }
 
+    public static bool ResetFishingSpeed()
+    {
+        Data.fishSpeedMultiplier = 1f;
+        SaveGameData();
+        return true;
+    }
+
+    public static bool ResetCatchingSpeed()
+    {
+        Data.catchSpeedMultipler = 0.3f;
+        SaveGameData();
+        return true;
+    }
 }
