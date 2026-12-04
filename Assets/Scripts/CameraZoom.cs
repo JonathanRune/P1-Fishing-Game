@@ -7,6 +7,7 @@ public class CameraZoom : MonoBehaviour
     [Header("References")]
     public CinemachineCamera Camera;
     [SerializeField] private FishIndexController fishIndexController;
+    [SerializeField] private ShopController shopController;
 
     [Header("Zoom Settings")]
     public float ZoomSpeed = 0.5f;
@@ -30,7 +31,7 @@ public class CameraZoom : MonoBehaviour
     void Update()
     {
         // tjekker om fiskeindekset blokerer spillerens input
-        bool blockInput = fishIndexController != null && fishIndexController.IsBlockingInput;
+        bool blockInput = fishIndexController != null && fishIndexController.IsBlockingInput || shopController.IsBlockingInput;
 
         // deaktiverer kameraets rotation når indekset er åbent
         if (_inputAxisController != null)
