@@ -7,7 +7,7 @@ public class OutOfBounds : MonoBehaviour
     [SerializeField] private float RadiusBounds;
     [SerializeField] private float Margin;
     [SerializeField] private float ReturnSpeed = 5f;
-    [SerializeField] private float RotationSpeed = 8f;
+    //[SerializeField] private float RotationSpeed = 8f;
 
     private bool movingPlayer = false;
 
