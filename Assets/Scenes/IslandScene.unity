@@ -9966,6 +9966,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1258549172}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1258549175}
   m_SourcePrefab: {fileID: 100100000, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
 --- !u!1 &1258549171 stripped
 GameObject:
@@ -10014,6 +10017,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.1407564, y: 4.2103667, z: 3.209922}
   m_Center: {x: -1.4503968, y: 0.47391105, z: -0.0026487065}
+--- !u!114 &1258549175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258549171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 917017f7cfd1d4ace9f876b99dfe6b26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopController
+  panel: {fileID: 701613772}
+  canvasGroup: {fileID: 1274934954}
+  appearDuration: 0.45
+  slideDistance: 70
+  closedScale: 0.85
 --- !u!1 &1274934953
 GameObject:
   m_ObjectHideFlags: 0
@@ -13158,6 +13178,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LilFishBoyUpdatedHair2.0 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4938652308303772709, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: shopController
+      value: 
+      objectReference: {fileID: 1258549175}
     - target: {fileID: 4938652308303772709, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: fishIndexController
       value: 
