@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,8 +19,8 @@ public class RadioManager : MonoBehaviour
     public RadioStation currentStation;
     public List<RadioStation> stations = new List<RadioStation>();
 
-    private int currentSongIndex = 0;
-    private bool isRadioPlaying = false;
+    private int currentSongIndex;
+    private bool isRadioPlaying;
     private double radioStartTime;
 
     [Header("Radio UI")]
@@ -36,8 +35,12 @@ public class RadioManager : MonoBehaviour
 
     [SerializeField] private Slider volumeSlider;
 
-    private int currentStationIndex = 0;
-    private bool isRadioOpen = false;
+    [SerializeField] private TMP_Text PlayingSong;
+    [SerializeField] private TMP_Text UpNext;
+    [SerializeField] private float upNextTime = 5f;
+
+    private int currentStationIndex;
+    private bool isRadioOpen;
 
     [Header("Audio")]
     [SerializeField] private float fadeInDuration = 2f;
@@ -48,14 +51,21 @@ public class RadioManager : MonoBehaviour
 
     private void Start()
     {
-        targetVolume = radioSource.volume;
+        if (radioSource == null)
+            return;
 
+        targetVolume = PlayerData.GetMusicVolume();
+        radioSource.volume = targetVolume;
         radioStartTime = Time.timeAsDouble;
 
-        radioUI.SetActive(false);
+        if (radioUI != null)
+            radioUI.SetActive(false);
 
-        volumeSlider.value = targetVolume;
-        volumeSlider.onValueChanged.AddListener(SetVolume);
+        if (volumeSlider != null)
+        {
+            volumeSlider.value = targetVolume;
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+        }
 
         if (stations.Count == 0)
             return;
@@ -76,9 +86,10 @@ public class RadioManager : MonoBehaviour
     private void Update()
     {
         if (isRadioPlaying && !radioSource.isPlaying)
-        {
             PlaySong();
-        }
+
+        if (isRadioPlaying)
+            UpdateUpNext();
 
         if (isFadingIn)
         {
@@ -98,9 +109,7 @@ public class RadioManager : MonoBehaviour
             return;
 
         if (Keyboard.current.enterKey.wasPressedThisFrame)
-        {
             ToggleRadio();
-        }
 
         if (!isRadioOpen)
             return;
@@ -122,17 +131,31 @@ public class RadioManager : MonoBehaviour
         return stations.FindIndex(station => station.stationName == name);
     }
 
+    private List<AudioClip> GetValidSongs()
+    {
+        if (currentStation == null || currentStation.songs == null)
+            return new List<AudioClip>();
+
+        return currentStation.songs.FindAll(song => song != null);
+    }
+
     private void PlaySong()
     {
         if (radioSource == null || currentStation == null)
             return;
 
-        List<AudioClip> validSongs =
-            currentStation.songs.FindAll(song => song != null);
+        List<AudioClip> validSongs = GetValidSongs();
 
         if (validSongs.Count == 0)
         {
             isRadioPlaying = false;
+
+            if (PlayingSong != null)
+                PlayingSong.text = "No song playing";
+
+            if (UpNext != null)
+                UpNext.text = "";
+
             return;
         }
 
@@ -157,7 +180,6 @@ public class RadioManager : MonoBehaviour
 
         AudioClip clip = validSongs[currentSongIndex];
 
-        // Avoid restarting the same song if Update detects it is still playing.
         if (radioSource.clip == clip && radioSource.isPlaying)
             return;
 
@@ -170,8 +192,49 @@ public class RadioManager : MonoBehaviour
 
         fadeTimer = 0f;
         isFadingIn = true;
-
         isRadioPlaying = true;
+
+        UpdateSongUI(validSongs);
+    }
+
+    private void UpdateSongUI(List<AudioClip> validSongs)
+    {
+        if (validSongs.Count == 0)
+        {
+            PlayingSong.text = "No song playing";
+            UpNext.text = "";
+            return;
+        }
+
+        AudioClip currentSong = validSongs[currentSongIndex];
+
+        PlayingSong.text = currentSong.name;
+
+        // Only show UpNext when the current song is nearly finished.
+        UpNext.text = "";
+    }
+
+    private void UpdateUpNext()
+    {
+        if (radioSource.clip == null || currentStation == null)
+            return;
+
+        float timeRemaining = radioSource.clip.length - radioSource.time;
+
+        if (timeRemaining > upNextTime)
+        {
+            UpNext.text = "";
+            return;
+        }
+
+        List<AudioClip> validSongs = GetValidSongs();
+
+        if (validSongs.Count == 0)
+            return;
+
+        int nextIndex = (currentSongIndex + 1) % validSongs.Count;
+
+        UpNext.text = $"Up next: {validSongs[nextIndex].name}";
     }
 
     private void UpdateStationUI()
@@ -198,6 +261,7 @@ public class RadioManager : MonoBehaviour
         {
             NextNameText.text = "";
             PreviousNameText.text = "";
+
             nextCover.sprite = null;
             previousCover.sprite = null;
         }
@@ -220,10 +284,12 @@ public class RadioManager : MonoBehaviour
     private void ToggleRadio()
     {
         isRadioOpen = !isRadioOpen;
-        radioUI.SetActive(isRadioOpen);
+
+        if (radioUI != null)
+            radioUI.SetActive(isRadioOpen);
     }
 
-    private void NextStation()
+    public void NextStation()
     {
         if (stations.Count == 0)
             return;
@@ -233,7 +299,7 @@ public class RadioManager : MonoBehaviour
         ChangeStation(nextIndex);
     }
 
-    private void PreviousStation()
+    public void PreviousStation()
     {
         if (stations.Count == 0)
             return;
@@ -248,7 +314,9 @@ public class RadioManager : MonoBehaviour
     {
         targetVolume = volume;
 
-        if (!isFadingIn)
+        PlayerData.SetMusicVolume(volume);
+
+        if (!isFadingIn && radioSource != null)
             radioSource.volume = targetVolume;
     }
 

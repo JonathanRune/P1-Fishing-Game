@@ -12,7 +12,8 @@ public class SaveData
     public float luckMultiplier = 1f;
     public float fishSpeedMultiplier = 1f;
     public float catchSpeedMultipler = 0.05f;
-    public string radioChannelName = "Nova Station";
+    public string radioChannelName = "Nova Radio";
+    public float MusicVolume = 0.25f;
 }
 
 public static class PlayerData
@@ -135,6 +136,18 @@ public static class PlayerData
     public static void SetRadioChannelName(string radioName)
     {
         Data.radioChannelName = radioName;
+        SaveGameData();
+    }
+
+    public static float GetMusicVolume()
+    {
+        return Data.MusicVolume;
+    }
+
+    public static void SetMusicVolume(float newVolume)
+    {
+        Data.MusicVolume = newVolume;
+        SaveGameData();
     }
 
     public static bool WipeData()
