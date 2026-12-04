@@ -10,11 +10,15 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         PlayerData.LoadGameData();
+
+        if (TutorialManager == null) return;
         TutorialManager.ShowCurrentStep();
     }
 
     void Update()
     {
+        if(TutorialManager == null) return;
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.ClickInventory);

@@ -317,7 +317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -844,7 +844,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 203db78eb1cf81e48a60d3be229f421d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaritySimulator
-  databse: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
+  database: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
   RarityLabel: {fileID: 1687293089}
   FishNameLabel: {fileID: 1476941662}
   FishRarityLabel: {fileID: 429975887}
@@ -852,6 +852,7 @@ MonoBehaviour:
   Paused: 0
   StopAt: 1000
   Reset: 0
+  ParallelRolls: 1000
 --- !u!1 &660510126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1703,8 +1704,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1734,7 +1735,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -1767,7 +1768,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -469.95276, w: -326.6969}
+  m_margin: {x: -57.97876, y: -28.783966, z: -524.9525, w: -356.4223}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
