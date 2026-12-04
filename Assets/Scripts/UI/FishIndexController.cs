@@ -10,6 +10,7 @@ public class FishIndexController : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private FishingCastManager castManager;
     [SerializeField] private TutorialManager TutorialManager;
+    [SerializeField] private InventoryController inventoryController;
 
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -95,6 +96,9 @@ public class FishIndexController : MonoBehaviour
         Cursor.visible = true;
 
         fishIndex.RefreshIndex();
+
+        if (inventoryController != null)
+            inventoryController.RefreshInventory();
 
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;

@@ -273,7 +273,7 @@ public class FishingCastManager : MonoBehaviour
                     WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
                 }
                 );
-
+                PlayerData.NotifyInventoryChanged();
                 PlayerData.SaveGameData();
             }
         }
