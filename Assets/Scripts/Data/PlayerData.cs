@@ -73,6 +73,7 @@ public static class PlayerData
     public static void SetLuckMultiplier(float newValue)
     {
         Data.luckMultiplier = newValue;
+        SaveGameData();
     }
 
     public static float GetLuckMultiplier()
