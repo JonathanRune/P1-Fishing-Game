@@ -12,6 +12,90 @@
             {
                 "ID": "blauhaj",
                 "WEIGHT": 1.3356295824050903
+            },
+            {
+                "ID": "raining_sunfish",
+                "WEIGHT": 803.6430053710938
+            },
+            {
+                "ID": "crayfish",
+                "WEIGHT": 4.60219669342041
+            },
+            {
+                "ID": "kawaii_fish",
+                "WEIGHT": 2.346920967102051
+            },
+            {
+                "ID": "emperor_fih",
+                "WEIGHT": 3.9241814613342285
+            },
+            {
+                "ID": "poofer_fish_fih",
+                "WEIGHT": 3.501657009124756
+            },
+            {
+                "ID": "fizzh",
+                "WEIGHT": 53.10618209838867
+            },
+            {
+                "ID": "toxic_fih_fih",
+                "WEIGHT": 25.331871032714844
+            },
+            {
+                "ID": "blauhaj",
+                "WEIGHT": 1.4572687149047852
+            },
+            {
+                "ID": "kawaii_fish_32",
+                "WEIGHT": 1.1345953941345215
+            },
+            {
+                "ID": "kawaii_fish_32",
+                "WEIGHT": 1.2236125469207764
+            },
+            {
+                "ID": "poofer_fish_fih",
+                "WEIGHT": 3.6250548362731934
+            },
+            {
+                "ID": "blauhaj",
+                "WEIGHT": 1.3191578388214111
+            },
+            {
+                "ID": "crayfish",
+                "WEIGHT": 4.961101531982422
+            },
+            {
+                "ID": "emo_fih",
+                "WEIGHT": 9.234716415405273
+            },
+            {
+                "ID": "fizzh",
+                "WEIGHT": 91.1729736328125
+            },
+            {
+                "ID": "poofer_fish_fih",
+                "WEIGHT": 2.227511405944824
+            },
+            {
+                "ID": "swordfish",
+                "WEIGHT": 87.4592056274414
+            },
+            {
+                "ID": "ink",
+                "WEIGHT": 16.553848266601563
+            },
+            {
+                "ID": "clown_fih",
+                "WEIGHT": 7.054901123046875
+            },
+            {
+                "ID": "kawaii_fish_32",
+                "WEIGHT": 1.1678366661071777
+            },
+            {
+                "ID": "emo_fih",
+                "WEIGHT": 7.286312580108643
             }
         ],
         "FishingRods": []
@@ -22,9 +106,20 @@
     "fishSpeedMultiplier": 1.0,
     "catchSpeedMultipler": 0.05000000074505806,
     "radioChannelName": "Nova Radio",
-    "MusicVolume": 0.15231990814208984,
+    "MusicVolume": 0.11090722680091858,
     "DiscoveredFih": [
         "kawaii_fish",
-        "blauhaj"
+        "blauhaj",
+        "raining_sunfish",
+        "crayfish",
+        "emperor_fih",
+        "poofer_fish_fih",
+        "fizzh",
+        "toxic_fih_fih",
+        "kawaii_fish_32",
+        "emo_fih",
+        "swordfish",
+        "ink",
+        "clown_fih"
     ]
 }

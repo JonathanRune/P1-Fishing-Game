@@ -41,6 +41,7 @@ public class RadioManager : MonoBehaviour
 
     private int currentStationIndex;
     private bool isRadioOpen;
+    public bool IsBlockingInput => isRadioOpen;
 
     [Header("Audio")]
     [SerializeField] private float fadeInDuration = 2f;
