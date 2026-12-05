@@ -500,6 +500,10 @@
             {
                 "ID": "blauhaj",
                 "WEIGHT": 1.5453472137451172
+            },
+            {
+                "ID": "swordfish",
+                "WEIGHT": 42.18119812011719
             }
         ],
         "FishingRods": []
