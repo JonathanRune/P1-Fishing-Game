@@ -287,6 +287,12 @@ public class RadioManager : MonoBehaviour
 
         if (radioUI != null)
             radioUI.SetActive(isRadioOpen);
+
+        Cursor.lockState = isRadioOpen
+            ? CursorLockMode.None
+            : CursorLockMode.Locked;
+
+        Cursor.visible = isRadioOpen;
     }
 
     public void NextStation()

@@ -4,6 +4,14 @@
             {
                 "ID": "kawaii_fish",
                 "WEIGHT": 1.4934349060058594
+            },
+            {
+                "ID": "kawaii_fish",
+                "WEIGHT": 2.0840847492218018
+            },
+            {
+                "ID": "blauhaj",
+                "WEIGHT": 1.3356295824050903
             }
         ],
         "FishingRods": []
@@ -14,8 +22,9 @@
     "fishSpeedMultiplier": 1.0,
     "catchSpeedMultipler": 0.05000000074505806,
     "radioChannelName": "Nova Radio",
-    "MusicVolume": 0.25,
+    "MusicVolume": 0.15231990814208984,
     "DiscoveredFih": [
-        "kawaii_fish"
+        "kawaii_fish",
+        "blauhaj"
     ]
 }
