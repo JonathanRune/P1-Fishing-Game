@@ -67,7 +67,6 @@ public class PlayerMovement : MonoBehaviour
 
         _moveAction = InputSystem.actions.FindAction("Move");
         _rigidBody = GetComponent<Rigidbody>();
-        _animator = GetComponent<Animator>();
         _sprintAction = InputSystem.actions.FindAction("Sprint");
 
         movementLocked = false;

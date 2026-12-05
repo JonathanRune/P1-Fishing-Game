@@ -55,17 +55,17 @@ public static class PlayerData
             Data.DiscoveredFih = new List<string>();
 
         // Register species only once
-        Debug.Log($"Fish ID: [{fish.ID}]");
-        Debug.Log($"Discovered list: [{string.Join(", ", Data.DiscoveredFih)}]");
-        Debug.Log($"Already discovered: {Data.DiscoveredFih.Contains(fish.ID)}");
+        //Debug.Log($"Fish ID: [{fish.ID}]");
+        //Debug.Log($"Discovered list: [{string.Join(", ", Data.DiscoveredFih)}]");
+        //Debug.Log($"Already discovered: {Data.DiscoveredFih.Contains(fish.ID)}");
 
         if (!Data.DiscoveredFih.Contains(fish.ID))
         {
-            Debug.Log("ENTERED DISCOVERY IF");
+            //Debug.Log("ENTERED DISCOVERY IF");
 
             Data.DiscoveredFih.Add(fish.ID);
 
-            Debug.Log($"Discovered new fish: {fish.ID}");
+            //Debug.Log($"Discovered new fish: {fish.ID}");
         }
 
         //FishIndex.RegisterCatch(fish);
