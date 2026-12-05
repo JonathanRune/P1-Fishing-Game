@@ -15,6 +15,7 @@ public class ShopController : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TMP_Text [] multiplierLabels;
+    [SerializeField] private TutorialManager TutorialManager;
 
     [Header("Script References")] 
     [SerializeField] private FishIndexController fishIndexController;
@@ -71,6 +72,7 @@ public class ShopController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         { 
             canOpenShop = true;
+            TutorialManager.AdvanceTutorial(TutorialConditions.Booth);
             Toggle();
         }
     }

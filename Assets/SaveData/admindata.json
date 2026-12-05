@@ -1,0 +1,21 @@
+{
+    "Inventory": {
+        "Fish": [
+            {
+                "ID": "kawaii_fish",
+                "WEIGHT": 1.4934349060058594
+            }
+        ],
+        "FishingRods": []
+    },
+    "Doubloons": 0,
+    "TutorialProgress": 21,
+    "luckMultiplier": 1.0,
+    "fishSpeedMultiplier": 1.0,
+    "catchSpeedMultipler": 0.05000000074505806,
+    "radioChannelName": "Nova Radio",
+    "MusicVolume": 0.25,
+    "DiscoveredFih": [
+        "kawaii_fish"
+    ]
+}

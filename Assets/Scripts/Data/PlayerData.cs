@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 [Serializable]
 public class SaveData
@@ -14,6 +15,7 @@ public class SaveData
     public float catchSpeedMultipler = 0.05f;
     public string radioChannelName = "Nova Radio";
     public float MusicVolume = 0.25f;
+    public List<string> DiscoveredFih = new List<string>();
 }
 
 public static class PlayerData
@@ -21,21 +23,53 @@ public static class PlayerData
     public const string FILENAME_SAVEDATA = "admindata.json";
 
     private static string SavePath =>
-        Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
+        Path.Combine("Assets/SaveData", FILENAME_SAVEDATA);
 
     public static SaveData Data = new SaveData();
 
     public static event Action OnInventoryChanged;
 
     public static void NotifyInventoryChanged() => OnInventoryChanged?.Invoke();
-    
+
+    public static bool HasDiscoveredFish(string fishID)
+    {
+        if (Data.DiscoveredFih == null)
+            Data.DiscoveredFih = new List<string>();
+
+        return Data.DiscoveredFih.Contains(fishID);
+    }
+
     public static void AddFish(FishDefinition fish, float weight)
     {
         if (fish == null)
             return;
 
-        Data.Inventory.Fish.Add(new FishData { ID = fish.ID, WEIGHT = weight });
-        FishIndex.RegisterCatch(fish);
+        Data.Inventory.Fish.Add(new FishData
+        {
+            ID = fish.ID,
+            WEIGHT = weight
+        });
+
+        // Make sure the list exists
+        if (Data.DiscoveredFih == null)
+            Data.DiscoveredFih = new List<string>();
+
+        // Register species only once
+        Debug.Log($"Fish ID: [{fish.ID}]");
+        Debug.Log($"Discovered list: [{string.Join(", ", Data.DiscoveredFih)}]");
+        Debug.Log($"Already discovered: {Data.DiscoveredFih.Contains(fish.ID)}");
+
+        if (!Data.DiscoveredFih.Contains(fish.ID))
+        {
+            Debug.Log("ENTERED DISCOVERY IF");
+
+            Data.DiscoveredFih.Add(fish.ID);
+
+            Debug.Log($"Discovered new fish: {fish.ID}");
+        }
+
+        //FishIndex.RegisterCatch(fish);
+
         SaveGameData();
         OnInventoryChanged?.Invoke();
     }
@@ -46,7 +80,7 @@ public static class PlayerData
 
         File.WriteAllText(SavePath, json);
 
-        Debug.Log("Game saved.");
+        Debug.Log($"Game saved to: {SavePath}");
     }
 
     public static void LoadGameData()
@@ -57,13 +91,16 @@ public static class PlayerData
 
             Data = new SaveData();
             SaveGameData();
-
             return;
         }
 
         string json = File.ReadAllText(SavePath);
 
         Data = JsonUtility.FromJson<SaveData>(json);
+
+        if (Data.DiscoveredFih == null)
+            Data.DiscoveredFih = new List<string>();
+
         SaveGameData();
 
         Debug.Log("Game loaded.");

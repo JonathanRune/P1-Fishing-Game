@@ -21,9 +21,6 @@ public class GameManager : MonoBehaviour
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            TutorialManager.AdvanceTutorial(TutorialConditions.ClickInventory);
-            TutorialManager.AdvanceTutorial(TutorialConditions.EquipRod);
-            TutorialManager.AdvanceTutorial(TutorialConditions.Booth);
             TutorialManager.AdvanceTutorial(TutorialConditions.Click);
         }
     }

@@ -260,19 +260,13 @@ public class FishingCastManager : MonoBehaviour
             if (fih != null)
             {
                 Debug.Log($"Caught {fih}!");
-                FishIndex.RegisterCatch(fih);
+                //FishIndex.RegisterCatch(fih);
                 CatchFishUI(fih);
                 // sender den fangede fisk videre til logsystemet
                 FihType?.Invoke($"Caught {fih}");
 
                 // tilføjer fisken til spillerens inventory med en tilfældig vægt
-                PlayerData.Data.Inventory.Fish.Add(
-                new FishData
-                {
-                    ID = fih.ID,
-                    WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
-                }
-                );
+                PlayerData.AddFish(fih, Random.Range(fih.MinWeight, fih.MaxWeight));
                 PlayerData.NotifyInventoryChanged();
                 PlayerData.SaveGameData();
             }

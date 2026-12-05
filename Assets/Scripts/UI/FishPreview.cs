@@ -65,7 +65,7 @@ public class FishPreview : MonoBehaviour
         if (fish == null)
             return;
 
-        bool discovered = caughtFish != null || FishIndex.IsDiscovered(fish);
+        bool discovered = caughtFish != null || PlayerData.HasDiscoveredFish(fish.ID);
 
         if (discovered)
         {
