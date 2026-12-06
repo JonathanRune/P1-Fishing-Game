@@ -12,6 +12,11 @@ public class FishIndexController : MonoBehaviour
     [SerializeField] private TutorialManager TutorialManager;
     [SerializeField] private InventoryController inventoryController;
     [SerializeField] private ShopController shopController;
+    
+    [Header("Sound References")]
+    [SerializeField] private AudioClip uiOpenSound;
+    [SerializeField] private AudioClip uiCloseSound;
+    [SerializeField] private AudioSource audioSource;
 
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -91,6 +96,8 @@ public class FishIndexController : MonoBehaviour
             return;
 
         IsOpen = true;
+        
+        audioSource.PlayOneShot(uiOpenSound);
 
         // frigør og viser musen så spilleren kan interagere med indekset
         Cursor.lockState = CursorLockMode.None;
@@ -113,6 +120,8 @@ public class FishIndexController : MonoBehaviour
             return;
 
         IsOpen = false;
+        
+        audioSource.PlayOneShot(uiCloseSound);
 
         // låser og skjuler musen igen når indekset lukkes
         Cursor.lockState = CursorLockMode.Locked;

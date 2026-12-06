@@ -17,6 +17,11 @@ public class ShopController : MonoBehaviour
     [SerializeField] private TMP_Text[] multiplierLabels;
     [SerializeField] private TutorialManager TutorialManager;
 
+    [Header("Audio References")] 
+    [SerializeField] private AudioClip uiOpenSound;
+    [SerializeField] private AudioClip uiCloseSound;
+    [SerializeField] private AudioSource audioSource;
+    
     [Header("Script References")]
     [SerializeField] private FishIndexController fishIndexController;
 
@@ -145,6 +150,8 @@ public class ShopController : MonoBehaviour
             fishIndexController.Close();
 
         IsOpen = true;
+        
+        audioSource.PlayOneShot(uiOpenSound);
 
         // frigør og viser musen så spilleren kan interagere med indekset
         Cursor.lockState = CursorLockMode.None;
@@ -162,6 +169,8 @@ public class ShopController : MonoBehaviour
             return;
 
         IsOpen = false;
+        
+        audioSource.PlayOneShot(uiCloseSound);
 
         // låser og skjuler musen igen når indekset lukkes
         Cursor.lockState = CursorLockMode.Locked;
