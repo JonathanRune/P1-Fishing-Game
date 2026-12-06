@@ -10,21 +10,33 @@ public class ShopController : MonoBehaviour
     [SerializeField] private float luckBoost = 0.25f;
     [SerializeField] private float speedBoost = 1f;
     [SerializeField] private float catchBoost = 0.05f;
-    
+
     [Header("References")]
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup canvasGroup;
-    [SerializeField] private TMP_Text [] multiplierLabels;
+    [SerializeField] private TMP_Text[] multiplierLabels;
     [SerializeField] private TutorialManager TutorialManager;
 
-    [Header("Script References")] 
+    [Header("Script References")]
     [SerializeField] private FishIndexController fishIndexController;
-    
+
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
     [SerializeField] private float slideDistance = 70f;
     [SerializeField] private float closedScale = 0.85f;
-    
+
+    [Header("Shop Pages")]
+    [SerializeField] private GameObject buyPage;
+    [SerializeField] private GameObject sellPage;
+
+    private enum ShopPage
+    {
+        Buy,
+        Sell
+    }
+
+    private ShopPage currentPage = ShopPage.Buy;
+
     private Sequence uiAnimation;
 
     private Vector2 originalPosition;
@@ -35,12 +47,30 @@ public class ShopController : MonoBehaviour
 
     public bool IsBlockingInput => IsOpen;
 
+    private void SetPage(ShopPage page)
+    {
+        currentPage = page;
+
+        buyPage.SetActive(page == ShopPage.Buy);
+        sellPage.SetActive(page == ShopPage.Sell);
+    }
+
+    public void ShowBuyPage()
+    {
+        SetPage(ShopPage.Buy);
+    }
+
+    public void ShowSellPage()
+    {
+        SetPage(ShopPage.Sell);
+    }
+
     private void Awake()
     {
         // gemmer panelets originale position og størrelse
         originalPosition = panel.anchoredPosition;
         originalScale = panel.localScale;
-        
+
         // skjuler shop ui når spillet starter
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
@@ -48,14 +78,14 @@ public class ShopController : MonoBehaviour
 
         panel.anchoredPosition = originalPosition + Vector2.down * slideDistance;
         panel.localScale = originalScale * closedScale;
-        
+
         // opretter animationen til åbning og lukning
         uiAnimation = DOTween.Sequence();
 
         uiAnimation.Append(canvasGroup.DOFade(1f, appearDuration));
         uiAnimation.Join(panel.DOAnchorPos(originalPosition, appearDuration).SetEase(Ease.OutCubic));
         uiAnimation.Join(panel.DOScale(originalScale, appearDuration).SetEase(Ease.OutBack));
-        
+
         // gør det muligt at genbruge animationen i begge retninger
         uiAnimation.SetAutoKill(false);
         uiAnimation.SetUpdate(true);
@@ -65,12 +95,13 @@ public class ShopController : MonoBehaviour
     private void Start()
     {
         UpdateMultiplierLabels();
+        ShowBuyPage();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
-        { 
+        {
             canOpenShop = true;
             TutorialManager.AdvanceTutorial(TutorialConditions.Booth);
             Toggle();
@@ -94,7 +125,7 @@ public class ShopController : MonoBehaviour
             Close();
         }
     }
-    
+
     public void Toggle()
     {
         if (IsOpen)
@@ -102,13 +133,13 @@ public class ShopController : MonoBehaviour
         else
             Open();
     }
-    
+
     public void Open()
     {
         // tjekker om spilleren må åbne indekset
         if (IsOpen || !canOpenShop)
             return;
-        
+
         // lukker fiskeindexet hvis det allerede er åbent
         if (fishIndexController != null && fishIndexController.IsOpen)
             fishIndexController.Close();
@@ -124,7 +155,7 @@ public class ShopController : MonoBehaviour
 
         uiAnimation.PlayForward();
     }
-    
+
     public void Close()
     {
         if (!IsOpen)
@@ -142,7 +173,7 @@ public class ShopController : MonoBehaviour
 
         uiAnimation.PlayBackwards();
     }
-    
+
     private void OnDestroy()
     {
         // fjerner animationen når objektet bliver ødelagt
@@ -169,7 +200,7 @@ public class ShopController : MonoBehaviour
         PlayerData.SetCatchSpeedMultiplier(currentSpeed + catchBoost);
         UpdateMultiplierLabels();
     }
-    
+
     void UpdateMultiplierLabels()
     {
         foreach (TMP_Text label in multiplierLabels)
@@ -178,10 +209,12 @@ public class ShopController : MonoBehaviour
             if (labelName.Contains("Luck"))
             {
                 label.SetText($"Multiplier: {PlayerData.GetLuckMultiplier()}x");
-            } else if (labelName.Contains("Speed"))
+            }
+            else if (labelName.Contains("Speed"))
             {
                 label.SetText($"Seconds Saved: {PlayerData.GetFishSpeedMultiplier()}");
-            } else if (labelName.Contains("Catch"))
+            }
+            else if (labelName.Contains("Catch"))
             {
                 label.SetText($"Multiplier: {1f + PlayerData.GetCatchSpeedMultiplier():0.00}x");
             }

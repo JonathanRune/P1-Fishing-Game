@@ -39,6 +39,63 @@ public static class PlayerData
         return Data.DiscoveredFih.Contains(fishID);
     }
 
+    public static bool SellFish(FishData fish, FishDatabase database)
+    {
+        if (fish == null || database == null)
+            return false;
+
+        FishDefinition definition = database.GetFish(fish.ID);
+
+        if (definition == null)
+            return false;
+
+        int price = Mathf.RoundToInt(
+            definition.CalculatePrice(fish.WEIGHT)
+        );
+
+        if (price < 0)
+            return false;
+
+        if (!Data.Inventory.Fish.Remove(fish))
+            return false;
+
+        Data.Doubloons += price;
+
+        SaveGameData();
+        NotifyInventoryChanged();
+
+        return true;
+    }
+
+    public static void SellAllFish(FishDatabase database)
+    {
+        int total = 0;
+
+        for (int i = Data.Inventory.Fish.Count - 1; i >= 0; i--)
+        {
+            FishData fish = Data.Inventory.Fish[i];
+            FishDefinition definition = database.GetFish(fish.ID);
+
+            if (definition == null)
+                continue;
+
+            int price = Mathf.RoundToInt(
+                definition.CalculatePrice(fish.WEIGHT)
+            );
+
+            if (price < 0)
+                continue;
+
+            total += price;
+            Data.Inventory.Fish.RemoveAt(i);
+        }
+
+        Data.Doubloons += total;
+
+        SaveGameData();
+        NotifyInventoryChanged();
+    }
+
     public static void AddFish(FishDefinition fish, float weight)
     {
         if (fish == null)
