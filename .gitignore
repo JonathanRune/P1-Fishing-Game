@@ -73,3 +73,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# macOS
+.DS_Store
+
+# JetBrains Rider
+.idea/
+Assets/Log.txt
+Assets/Log.txt
+*.json
+Assets/Fonts/Merriweather-VariableFont_opsz,wdth,wght SDF.asset

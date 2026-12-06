@@ -17,12 +17,10 @@ MonoBehaviour:
   FishEntry: Its bright blue body makes it easily recognizable among other sharks. Despite its intimidating appearance, it is surprisingly friendly and often approaches divers out of curiosity. It is especially fond of swimming alongside boats, following them for miles.
   Family: 3
   Variants: 00000000i
-  Icon: {fileID: -4672026174867788052, guid: 5844b4aa466221443a2b4a79d9cd32c7, type: 3}
-  MinWeight: 1
-  MaxWeight: 5
-  BaseValue: 2
+  Icon: {fileID: -2568537001327795305, guid: a3ed1ae8a9924a144b2370916b1cb407, type: 3}
+  MinWeight: 1.2
+  MaxWeight: 1.67
+  BaseValue: 10
   Rarity: 1
   Trait: 0
   CatchDifficulty: 0
-  MinDepth: 0
-  MaxDepth: 1000

@@ -39,7 +39,7 @@ public class FishDefinition : ScriptableObject
     public float MaxWeight;
 
     [Tooltip("Base selling price before modifiers.")]
-    public int BaseValue;
+    public float BaseValue;
 
     [Tooltip("Encounter probability. Lower values represent rarer fish.")]
     public FishRarity Rarity;
@@ -53,9 +53,19 @@ public class FishDefinition : ScriptableObject
     [Range(0f, 1f)]
     public float CatchDifficulty;
 
-    [Tooltip("Minimum catch depth in meters.")]
-    public float MinDepth;
+    [Header("Animation")]
+    public bool isAnimated;
+    public AnimationClip Animation;
+    public RuntimeAnimatorController AnimationController;
 
-    [Tooltip("Maximum catch depth in meters.")]
-    public float MaxDepth;
+    public float CalculatePrice(float weight)
+    {
+        float multiplier = Mathf.Lerp(
+            0.5f,
+            1.5f,
+            Mathf.InverseLerp(MinWeight, MaxWeight, weight)
+        );
+
+        return Mathf.Ceil(BaseValue * multiplier);
+    }
 }

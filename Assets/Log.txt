@@ -1,0 +1,27 @@
+
+ 
+ 
+Login Time: 02-12-2026 15:51:51
+ 
+Fish Caught: 0
+Total Time: 00:00:05
+ 
+Logoff Time: 02-12-2026 15:51:57
+
+ 
+ 
+Login Time: 02-12-2026 15:52:12
+ 
+Rarity: Common
+Type: Caught Dora (FishDefinition)
+ 
+
+Fish Caught: 1
+Total Time: 00:00:14
+ 
+Logoff Time: 02-12-2026 15:52:27
+
+ 
+ 
+Login Time: 02-12-2026 15:53:30
+ 

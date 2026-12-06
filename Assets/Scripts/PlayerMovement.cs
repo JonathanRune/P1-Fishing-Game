@@ -1,5 +1,7 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -7,6 +9,13 @@ public class PlayerMovement : MonoBehaviour
     public float RunSpeed = 12;
     public float RotationSpeed = 15f;
     public Transform CameraTransform;
+    public GameObject FishingRod;
+
+    //public GameObject FishingRodParent;
+    //public GameObject FishingRodFishingParent;
+
+    //public Vector3 FishingRodOffset1;
+    //public Vector3 FishingRodOffset2;
 
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
@@ -24,7 +33,30 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _movementVector;
     private float _currentSpeed;
     private Quaternion _targetRotation;
-    private Animator _animator;
+    public Animator _animator;
+
+    private bool isCasting;
+    private bool isReeling;
+
+    public static bool movementLocked = false;
+    private bool hasControl = true;
+    private bool isForcedWalking;
+
+    public static void LockMovement(bool shouldLock)
+    {
+        movementLocked = shouldLock;
+    }
+
+    public void ChangeControl(bool canControl)
+    {
+        hasControl = canControl;
+    }
+
+    public void Cast(bool isCast)
+    {
+        isReeling = false;
+        isCasting = isCast;
+    }
 
     void Start()
     {
@@ -35,8 +67,9 @@ public class PlayerMovement : MonoBehaviour
 
         _moveAction = InputSystem.actions.FindAction("Move");
         _rigidBody = GetComponent<Rigidbody>();
-        _animator = GetComponent<Animator>();
         _sprintAction = InputSystem.actions.FindAction("Sprint");
+
+        movementLocked = false;
     }
 
 
@@ -58,17 +91,27 @@ public class PlayerMovement : MonoBehaviour
         cameraRight.Normalize();
 
         _currentSpeed = _sprintValue > 0 ? RunSpeed : Speed;
+        _currentSpeed = movementLocked ? 0 : _currentSpeed;
 
         // Camera-relative movement
-        _movementVector =
-            (cameraForward * _moveValue.y +
-             cameraRight * _moveValue.x).normalized;
+        _movementVector = hasControl ? (cameraForward * _moveValue.y + cameraRight * _moveValue.x).normalized : Vector3.zero;
 
         // Rotate player toward movement
         float targetLeanX = 0f;
         float targetLeanZ = 0f;
 
-        bool isWalking = _movementVector.sqrMagnitude > 0.01f;
+        bool isWalking = _movementVector.sqrMagnitude > 0.01f && !movementLocked && hasControl;
+        bool isRunning = _movementVector.sqrMagnitude > 0.01f && _sprintValue > 0 && !movementLocked;
+        isReeling = Mouse.current.leftButton.isPressed;
+
+        //FishingRod.transform.parent = isCasting ? FishingRodFishingParent.transform : FishingRodParent.transform;
+
+        if (!hasControl)
+        {
+            _animator.SetBool("Walking", isForcedWalking);
+            _animator.SetBool("Running", false);
+            return;
+        }
 
         if (isWalking)
         {
@@ -119,6 +162,34 @@ public class PlayerMovement : MonoBehaviour
         );
 
         _animator.SetBool("Walking", isWalking);
+        _animator.SetBool("Running", isRunning);
+        _animator.SetBool("Casting", isCasting && !isRunning);
+        _animator.SetBool("Reeling", isReeling && !isRunning);
+
+        _animator.SetFloat("ReelSpeed", isReeling ? 1f : 0f);
+
+        //FishingRod.transform.localPosition = isCasting ? FishingRodOffset2 : FishingRodOffset1;
+    }
+
+    public void ForceMovement(Vector3 direction)
+    {
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            isForcedWalking = false;
+            return;
+        }
+
+        isForcedWalking = true;
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            RotationSpeed * Time.deltaTime
+        );
     }
 
     void FixedUpdate()

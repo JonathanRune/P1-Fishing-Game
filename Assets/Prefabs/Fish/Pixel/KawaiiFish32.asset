@@ -18,11 +18,9 @@ MonoBehaviour:
   Family: 4
   Variants: 06000000i
   Icon: {fileID: 8615133043788671615, guid: 35df03e661522b64b86006f8387061b5, type: 3}
-  MinWeight: 1
-  MaxWeight: 1000
-  BaseValue: 500
+  MinWeight: 1.1
+  MaxWeight: 1.3
+  BaseValue: 5
   Rarity: 0
   Trait: 2
   CatchDifficulty: 0
-  MinDepth: 0
-  MaxDepth: 1000

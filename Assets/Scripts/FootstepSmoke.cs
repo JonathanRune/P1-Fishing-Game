@@ -1,34 +1,51 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 public class FootstepSmoke : MonoBehaviour
 {
-    [SerializeField] private ParticleSystem smoke;
-    [SerializeField] private float minSpeed = 0.5f;
+    public ParticleSystem smokeParticles;
+    private InputAction _sprintAction;
+    [SerializeField] private float _sprintValue;
+    public LayerMask groundLayer;
+
+    private bool smokeActive = false;
 
     private Rigidbody rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        _sprintAction = InputSystem.actions.FindAction("Sprint");
+        smokeParticles.Stop();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        bool isMoving = rb.linearVelocity.magnitude > minSpeed;
-        bool isGrounded = Physics.Raycast(
-            transform.position,
-            Vector3.down,
-            1.1f
-        );
+        _sprintValue = _sprintAction.ReadValue<float>();
 
-        if (isMoving && isGrounded)
+        Vector3 horizontalVelocity = rb.linearVelocity;
+        horizontalVelocity.y = 0f;
+
+        bool isMoving = horizontalVelocity.magnitude > 5f;
+        // Debug.Log(horizontalVelocity.magnitude);
+        bool isSprinting = _sprintValue > 0.5f;
+
+        bool isGrounded = Physics.Raycast(transform.position, Vector3.down, 5f, groundLayer);
+
+        bool shouldPlaySmoke = isMoving && isSprinting && isGrounded;
+
+        if (shouldPlaySmoke && !smokeActive)
         {
-            if (!smoke.isPlaying)
-                smoke.Play();
+            smokeParticles.Play();
+            Debug.Log("Playing");
+            smokeActive = true;
         }
-        else
+        else if (!shouldPlaySmoke && smokeActive)
         {
-            if (smoke.isPlaying)
-                smoke.Stop();
+            smokeParticles.Stop();
+            Debug.Log("Stopping");
+            smokeActive = false;
         }
     }
 }
