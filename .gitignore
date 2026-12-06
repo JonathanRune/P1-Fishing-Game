@@ -83,3 +83,4 @@ Assets/Log.txt
 Assets/Log.txt
 *.json
 Assets/Fonts/Merriweather-VariableFont_opsz,wdth,wght SDF.asset
+Assets/SaveData/savedata.json.meta
