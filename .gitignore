@@ -81,3 +81,4 @@ crashlytics-build.properties
 .idea/
 Assets/Log.txt
 Assets/Log.txt
+*.json
