@@ -20,7 +20,7 @@ public class SaveData
 
 public static class PlayerData
 {
-    public const string FILENAME_SAVEDATA = "admindata.json";
+    public const string FILENAME_SAVEDATA = "savedata.json";
 
     private static string SavePath =>
         Path.Combine("Assets/SaveData", FILENAME_SAVEDATA);
