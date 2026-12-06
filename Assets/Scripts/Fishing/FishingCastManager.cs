@@ -406,7 +406,7 @@ public class FishingCastManager : MonoBehaviour
         onFishCaughtScreen = true;
     }
 
-    private void HideCaughtFishUI()
+    public void HideCaughtFishUI()
     {
         uiAnimation?.Kill();
         isClosingUI = true;

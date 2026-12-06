@@ -8,10 +8,14 @@ public class TutorialManager : MonoBehaviour
     public Canvas UI;
     public TMP_Text TextLabel;
     public Image Icon;
+    public TMP_Text AdvanceLabel;
 
     [SerializeField] private float typewriterSpeed = 35f;
 
     private Coroutine typingCoroutine;
+    private string advanceText = "";
+
+    [SerializeField] private FishingCastManager castManager;
 
     public readonly string[] TutorialSteps =
     {
@@ -45,6 +49,13 @@ public class TutorialManager : MonoBehaviour
 
     public void AdvanceTutorial(TutorialConditions condition)
     {
+        // Finish typing without advancing
+        if (condition == TutorialConditions.Click && typingCoroutine != null)
+        {
+            FinishTyping();
+            return;
+        }
+
         if (condition != AdvanceCondition) return;
 
         if (PlayerData.Data.TutorialProgress >= TutorialSteps.Length - 1)
@@ -55,7 +66,6 @@ public class TutorialManager : MonoBehaviour
         PlayerData.SaveGameData();
 
         ShowCurrentStep();
-        Icon.enabled = AdvanceCondition == TutorialConditions.Click ? true : false;
     }
 
     public void TypeWrite(string text)
@@ -99,106 +109,128 @@ public class TutorialManager : MonoBehaviour
             case "Greetings":
                 TextLabel.text = "Greetings, fisherman!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Casting":
                 TextLabel.text = "Press E to cast your line!";
                 AdvanceCondition = TutorialConditions.E;
+                advanceText = "E";
                 break;
 
             case "Waiting":
                 TextLabel.text = "Sit and wait.";
                 AdvanceCondition = TutorialConditions.Waited;
+                advanceText = "Wait";
                 break;
 
             case "Catching0":
                 TextLabel.text = "Nice you got a bite!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Catching1":
                 TextLabel.text = "Click on your RightMouseButton to begin reeling!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Catching2":
                 TextLabel.text = "Remember to time your clicks to imitate the fish's movements";
                 AdvanceCondition = TutorialConditions.Waited;
+                advanceText = "Catch Fish";
                 break;
 
             case "FirstCatch0":
                 TextLabel.text = "You caught it!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "FirstCatch1":
                 TextLabel.text = "Every fish you catch will be stamped in your fishing book.";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Index0":
                 TextLabel.text = "Press TAB to open your fishing book!";
                 AdvanceCondition = TutorialConditions.TAB;
+                advanceText = "TAB";
+                castManager.HideCaughtFishUI();
                 break;
 
             case "Index1":
                 TextLabel.text = "This is where you can see and read about all the fish you've caught!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Index2":
                 TextLabel.text = "Click on the fish you just caught to read about its data!";
                 AdvanceCondition = TutorialConditions.ClickFish;
+                advanceText = "Right Click Fish";
                 break;
 
             case "Inventory0":
                 TextLabel.text = "But data alone wont do you any good! Click on the Inventory button to open your Inventory.";
                 AdvanceCondition = TutorialConditions.ClickInventory;
+                advanceText = "Right Click Inventory";
                 break;
 
             case "Inventory1":
                 TextLabel.text = "This is where all the fish you catch will be stored.";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "FirstProfit0":
                 TextLabel.text = "Now lets go and make you rich! close the inventory and head towards the fisherman at the booth.";
                 AdvanceCondition = TutorialConditions.Booth;
+                advanceText = "Go to shop";
                 break;
 
             case "FirstProfit1":
                 TextLabel.text = "Heya! You made it to the shop.";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "FirstProfit2":
                 TextLabel.text = "This is where you will be selling your fish and upgrading your stats";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Conclusion0":
                 TextLabel.text = "Congratulations fisherman.";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Conclusion1":
                 TextLabel.text = "You have now learned the basics of fishing!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Conclusion2":
                 TextLabel.text = "This is where i leave you on your own";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Conclusion3":
                 TextLabel.text = "But dont worry, you can always come talk to me at the shop whenever you want!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "Conclusion4":
                 TextLabel.text = "Now do good fishing!";
                 AdvanceCondition = TutorialConditions.Click;
+                advanceText = "Right Click";
                 break;
 
             case "End":
@@ -208,6 +240,7 @@ public class TutorialManager : MonoBehaviour
 
         if (CurrentStep != "End")
             TypeWrite(TextLabel.text);
+            AdvanceLabel.text = advanceText;
     }
 }
 
