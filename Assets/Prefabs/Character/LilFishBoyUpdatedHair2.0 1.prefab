@@ -113,22 +113,22 @@ LineRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -2.3602355, y: 4.38923, z: 2.4693336}
-  - {x: -2.3613021, y: 4.3714876, z: 2.4692745}
-  - {x: -2.3623688, y: 4.3543706, z: 2.4692156}
-  - {x: -2.3634355, y: 4.3384776, z: 2.4691565}
-  - {x: -2.364502, y: 4.3243527, z: 2.4690976}
-  - {x: -2.3655686, y: 4.3124633, z: 2.4690385}
-  - {x: -2.3666353, y: 4.303179, z: 2.4689794}
-  - {x: -2.367702, y: 4.2967553, z: 2.4689205}
-  - {x: -2.3687687, y: 4.293324, z: 2.4688613}
-  - {x: -2.3698354, y: 4.292884, z: 2.4688025}
-  - {x: -2.370902, y: 4.295305, z: 2.4687433}
-  - {x: -2.3719687, y: 4.3003306, z: 2.4686842}
-  - {x: -2.3730352, y: 4.307592, z: 2.4686253}
-  - {x: -2.3741019, y: 4.3166223, z: 2.4685662}
-  - {x: -2.3751686, y: 4.3268757, z: 2.4685073}
-  - {x: -2.3762352, y: 4.3377542, z: 2.4684482}
+  - {x: -87.372116, y: 3.4016159, z: 50.785904}
+  - {x: -87.373184, y: 3.3838737, z: 50.785847}
+  - {x: -87.37425, y: 3.366757, z: 50.785786}
+  - {x: -87.37531, y: 3.3508637, z: 50.78573}
+  - {x: -87.37638, y: 3.3367388, z: 50.785667}
+  - {x: -87.37745, y: 3.3248491, z: 50.78561}
+  - {x: -87.37852, y: 3.3155649, z: 50.78555}
+  - {x: -87.379585, y: 3.3091414, z: 50.785492}
+  - {x: -87.380646, y: 3.3057096, z: 50.78543}
+  - {x: -87.381714, y: 3.30527, z: 50.785374}
+  - {x: -87.38278, y: 3.3076906, z: 50.785313}
+  - {x: -87.38385, y: 3.3127167, z: 50.785255}
+  - {x: -87.38492, y: 3.3199785, z: 50.785194}
+  - {x: -87.38598, y: 3.329008, z: 50.785137}
+  - {x: -87.38705, y: 3.3392618, z: 50.785076}
+  - {x: -87.388115, y: 3.3501403, z: 50.78502}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -1261,7 +1261,7 @@ Transform:
   m_GameObject: {fileID: 3554570605821386763}
   serializedVersion: 2
   m_LocalRotation: {x: 1.903041e-17, y: 8.64848e-16, z: 0.0000000016566037, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 354.2162, y: -56.613216, z: -193.23886}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1718,6 +1718,12 @@ MonoBehaviour:
   FishingRod: {fileID: 9178331181955195164}
   LeanAngle: 3
   LeanSpeed: 8
+  _animator: {fileID: 0}
+  _groundCheckDistance: 1.1
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  _fallMultiplier: 2.5
 --- !u!114 &4938652308303772709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1732,6 +1738,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraZoom
   Camera: {fileID: 4239807858639927842}
   fishIndexController: {fileID: 0}
+  shopController: {fileID: 0}
+  radioManager: {fileID: 0}
   ZoomSpeed: 1
   ZoomLerpSpeed: 10
   MinRadius: 4
@@ -5864,7 +5872,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MatchPos
   objectToMatch: {fileID: 896585775774471688}
   objectMatchPoint: {fileID: 305729214467969730}
+  fishingCastManager: {fileID: 0}
   posOffset: {x: 0, y: 0, z: 0}
+  rotOffset: {x: 0, y: 0, z: 0}
 --- !u!4 &896585775774471688 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 70bf06de7632e124b949a4a7e72b56ab, type: 3}

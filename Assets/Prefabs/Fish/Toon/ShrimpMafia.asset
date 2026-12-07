@@ -17,10 +17,13 @@ MonoBehaviour:
   FishEntry: It commands an underground network of shrimp that controls the seabed's black market. Its tiny claws are rarely used for fighting, as most disputes are settled through intimidation and suspiciously well-organized business deals.
   Family: 0
   Variants: 06000000i
-  Icon: {fileID: 8188101673047454638, guid: 90591caf68928834e80fd140df780d12, type: 3}
+  Icon: {fileID: 3688674251185292455, guid: 2ee310ca7514c6c49be73c0b5add2f3c, type: 3}
   MinWeight: 6
   MaxWeight: 27
-  BaseValue: 10
-  Rarity: 1
+  BaseValue: 40
+  Rarity: 3
   Trait: 1
   CatchDifficulty: 0
+  isAnimated: 0
+  Animation: {fileID: 0}
+  AnimationController: {fileID: 0}
