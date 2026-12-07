@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: BridgeWood
-    second: {fileID: -2193626965552134294, guid: 4efb69e2daaa3c54cab6b666fca22223, type: 3}
+    second: {fileID: 2100000, guid: 32f64dcf8349f3141ad7929a9a99822c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -102,7 +102,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 0.0015
+    globalScale: 0.15
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0
