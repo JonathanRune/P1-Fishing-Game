@@ -293,6 +293,35 @@ public static class PlayerData
         return true;
     }
 
+    public static bool GiveAllFish(FishDatabase database)
+    {
+        if (Data.Inventory == null || database == null)
+            return false;
+
+        foreach (FishDefinition fish in database.Fish)
+        {
+            if (fish == null)
+                continue;
+
+            Data.Inventory.Fish.Add(new FishData
+            {
+                ID = fish.ID,
+                WEIGHT = UnityEngine.Random.Range(
+                    fish.MinWeight,
+                    fish.MaxWeight
+                )
+            });
+
+            if (!HasDiscoveredFish(fish.ID))
+                Data.DiscoveredFih.Add(fish.ID);
+        }
+
+        SaveGameData();
+        NotifyInventoryChanged();
+
+        return true;
+    }
+
     public static bool ResetLuckMultiplier()
     {
         Data.luckMultiplier = 1f;
