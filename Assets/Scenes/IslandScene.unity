@@ -2929,6 +2929,7 @@ MonoBehaviour:
   fishIndexController: {fileID: 1395421078}
   TutorialManager: {fileID: 1916380735}
   PlayerMovement: {fileID: 211206361}
+  oceanProximity: {fileID: 1315948267}
   castForceX: 8
   castForceY: 6
   reelDuration: 0.8
@@ -8115,6 +8116,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771056056}
   m_CullTransparentMesh: 1
+--- !u!4 &779089413 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3575466711983027315, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+  m_PrefabInstance: {fileID: 1543935146}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &785304654
 GameObject:
   m_ObjectHideFlags: 0
@@ -13866,9 +13872,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 650b4a6fba64d4cd3b5ec83c75f7211a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OceanProximity
-  player: {fileID: 0}
+  player: {fileID: 779089413}
   island: {fileID: 880672100}
-  oceanAmbience: {fileID: 0}
+  oceanAmbience: {fileID: 1315948266}
   minVolume: 0.2
   maxVolume: 0.5
   islandShoreOffset: 10
@@ -24253,7 +24259,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056323946}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
