@@ -23,5 +23,10 @@ public class GameManager : MonoBehaviour
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.Click);
         }
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            TutorialManager.AdvanceTutorial(TutorialConditions.SpaceBar);
+        }
     }
 }

@@ -119,6 +119,7 @@ public class ShopController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             canOpenShop = false;
+            TutorialManager.AdvanceTutorial(TutorialConditions.BoothClose);
             Toggle();
         }
     }
