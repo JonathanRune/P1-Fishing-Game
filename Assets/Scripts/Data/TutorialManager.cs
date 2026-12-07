@@ -36,6 +36,10 @@ public class TutorialManager : MonoBehaviour
         "FirstProfit1",
         "FirstProfit2",
         "FirstProfit3",
+        "Radio0",
+        "Radio1",
+        "Radio2",
+        "Radio3",
         "Conclusion0",
         "Conclusion1",
         "Conclusion2",
@@ -51,7 +55,7 @@ public class TutorialManager : MonoBehaviour
     public void AdvanceTutorial(TutorialConditions condition)
     {
         // Finish typing without advancing
-        if ((condition == TutorialConditions.Click || condition == TutorialConditions.Click) && typingCoroutine != null)
+        if ((condition == TutorialConditions.SpaceBar || condition == TutorialConditions.Click) && typingCoroutine != null)
         {
             FinishTyping();
             return;
@@ -209,6 +213,30 @@ public class TutorialManager : MonoBehaviour
                 AdvanceCondition = TutorialConditions.BoothClose;
                 advanceText = "Walk away from shop";
                 break;
+            
+            case "Radio0":
+                TextLabel.text = "Lastly theres the radio";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
+                break;
+            
+            case "Radio1":
+                TextLabel.text = "Press the Enter key to open the radio";
+                AdvanceCondition = TutorialConditions.Enter;
+                advanceText = "Enter";
+                break;
+            
+            case "Radio2":
+                TextLabel.text = "Here you change the Music genre and the volume however you desire";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
+                break;
+            
+            case "Radio3":
+                TextLabel.text = "Press Enter again to close the radio";
+                AdvanceCondition = TutorialConditions.Enter;
+                advanceText = "Enter";
+                break;
 
             case "Conclusion0":
                 TextLabel.text = "Congratulations fisherman.";
@@ -263,4 +291,5 @@ public enum TutorialConditions
     ClickInventory,
     Booth,
     BoothClose,
+    Enter
 }

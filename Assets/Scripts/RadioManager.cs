@@ -15,6 +15,7 @@ public class RadioStation
 public class RadioManager : MonoBehaviour
 {
     [SerializeField] ShopController ShopController;
+    [SerializeField] TutorialManager tutorialManager;
     [SerializeField] private FishIndexController fishIndexController;
 
     [Header("Radio")]
@@ -293,6 +294,7 @@ public class RadioManager : MonoBehaviour
             return;
 
         isRadioOpen = !isRadioOpen;
+        tutorialManager.AdvanceTutorial(TutorialConditions.Enter);
 
         if (radioUI != null)
             radioUI.SetActive(isRadioOpen);
