@@ -12,7 +12,8 @@ public class FishIndexController : MonoBehaviour
     [SerializeField] private TutorialManager TutorialManager;
     [SerializeField] private InventoryController inventoryController;
     [SerializeField] private ShopController shopController;
-    
+    [SerializeField] private RadioManager radioManager;
+
     [Header("Sound References")]
     [SerializeField] private AudioClip uiOpenSound;
     [SerializeField] private AudioClip uiCloseSound;
@@ -65,7 +66,9 @@ public class FishIndexController : MonoBehaviour
     private void Update()
     {
         // lukker indekset hvis spilleren ikke længere må have det åbent
-        if (castManager != null && !castManager.CanOpenFishIndex || shopController != null && shopController.IsBlockingInput)
+        if ((castManager != null && !castManager.CanOpenFishIndex) ||
+            (shopController != null && shopController.IsBlockingInput) ||
+            (radioManager != null && radioManager.IsBlockingInput))
         {
             if (IsOpen)
                 Close();
@@ -92,11 +95,14 @@ public class FishIndexController : MonoBehaviour
     public void Open()
     {
         // tjekker om spilleren må åbne indekset
-        if (IsOpen || (castManager != null && !castManager.CanOpenFishIndex) || shopController != null && shopController.IsBlockingInput)
+        if (IsOpen ||
+            (castManager != null && !castManager.CanOpenFishIndex) ||
+            (shopController != null && shopController.IsBlockingInput) ||
+            (radioManager != null && radioManager.IsBlockingInput))
             return;
 
         IsOpen = true;
-        
+
         audioSource.PlayOneShot(uiOpenSound);
 
         // frigør og viser musen så spilleren kan interagere med indekset
@@ -120,7 +126,7 @@ public class FishIndexController : MonoBehaviour
             return;
 
         IsOpen = false;
-        
+
         audioSource.PlayOneShot(uiCloseSound);
 
         // låser og skjuler musen igen når indekset lukkes

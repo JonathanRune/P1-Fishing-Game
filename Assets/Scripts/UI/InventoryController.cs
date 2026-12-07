@@ -7,6 +7,8 @@ public class InventoryController : MonoBehaviour
 
     [SerializeField] private FishDatabase AllFish;
     [SerializeField] private FishPreview fishPreview; // click a fish to see details
+    [SerializeField] private GameObject inventoryUI;
+    public bool IsBlockingInput => inventoryUI.activeInHierarchy;
 
     void OnEnable()
     {

@@ -2944,6 +2944,7 @@ MonoBehaviour:
   disappearDuration: 0.25
   slideDistance: 70
   caughtFishAutoCloseDelay: 5
+  castDelay: 0.25
   hookParent: {fileID: 1973582459}
 --- !u!1 &295143672
 GameObject:
@@ -4174,9 +4175,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
   playerMovement: {fileID: 211206361}
-  Origo: {x: 0, y: 0, z: 0}
-  RadiusBounds: 30
-  Margin: 5
+  Origo: {x: -3.13984, y: 0, z: -0.17897}
+  RadiusBounds: 20
+  Margin: 3
   ReturnSpeed: 5
 --- !u!4 &363879328
 Transform:
@@ -4675,6 +4676,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: RadioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: ShopController
+      value: 
+      objectReference: {fileID: 1258549175}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: InventoryController
+      value: 
+      objectReference: {fileID: 1343118971}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: fishIndexController
+      value: 
+      objectReference: {fileID: 1395421078}
     - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
       propertyPath: stations.Array.data[0].songs.Array.size
       value: 9
@@ -5192,6 +5205,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 102bc0d41d53613479b56c6e9da9fb21, type: 2}
     - target: {fileID: -7271449666460269675, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -14270,6 +14287,7 @@ MonoBehaviour:
   itemPrefab: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
   AllFish: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
   fishPreview: {fileID: 1657949086}
+  inventoryUI: {fileID: 1395421076}
 --- !u!4 &1343118972
 Transform:
   m_ObjectHideFlags: 0
@@ -14682,6 +14700,7 @@ MonoBehaviour:
   TutorialManager: {fileID: 1916380735}
   inventoryController: {fileID: 1343118971}
   shopController: {fileID: 1258549175}
+  radioManager: {fileID: 558390437}
   uiOpenSound: {fileID: 8300000, guid: 799bf4ecc7c244f60a4e891f8582ad5e, type: 3}
   uiCloseSound: {fileID: 8300000, guid: 33de0c4a2d823459394f0872cc23968f, type: 3}
   audioSource: {fileID: 1843439246}
@@ -16493,7 +16512,7 @@ Transform:
   m_GameObject: {fileID: 1512633417}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.2, y: 4.89, z: 13.9}
+  m_LocalPosition: {x: -5.800003, y: 5.64, z: 7.6499996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24115,7 +24134,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056323946}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -24133,7 +24152,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 78c5d3014a86d6941a7700e83437259a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24349,8 +24368,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1643760214}
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
-  m_Value: 0.9999997
-  m_Size: 0.65625
+  m_Value: 1
+  m_Size: 0.65625006
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

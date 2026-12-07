@@ -52,10 +52,14 @@ public class PlayerMovement : MonoBehaviour
         hasControl = canControl;
     }
 
-    public void Cast(bool isCast)
+    public void StartCast()
     {
-        isReeling = false;
-        isCasting = isCast;
+        isCasting = true;
+    }
+
+    public void EndCast()
+    {
+        isCasting = false;
     }
 
     void Start()

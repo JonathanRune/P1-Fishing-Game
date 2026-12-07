@@ -35,6 +35,7 @@ public class TutorialManager : MonoBehaviour
         "FirstProfit0",
         "FirstProfit1",
         "FirstProfit2",
+        "FirstProfit3",
         "Conclusion0",
         "Conclusion1",
         "Conclusion2",
@@ -50,7 +51,7 @@ public class TutorialManager : MonoBehaviour
     public void AdvanceTutorial(TutorialConditions condition)
     {
         // Finish typing without advancing
-        if (condition == TutorialConditions.Click && typingCoroutine != null)
+        if ((condition == TutorialConditions.Click || condition == TutorialConditions.Click) && typingCoroutine != null)
         {
             FinishTyping();
             return;
@@ -108,8 +109,8 @@ public class TutorialManager : MonoBehaviour
         {
             case "Greetings":
                 TextLabel.text = "Greetings, fisherman!";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Casting":
@@ -150,8 +151,8 @@ public class TutorialManager : MonoBehaviour
 
             case "FirstCatch1":
                 TextLabel.text = "Every fish you catch will be stamped in your fishing book.";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Index0":
@@ -163,8 +164,8 @@ public class TutorialManager : MonoBehaviour
 
             case "Index1":
                 TextLabel.text = "This is where you can see and read about all the fish you've caught!";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Index2":
@@ -181,8 +182,8 @@ public class TutorialManager : MonoBehaviour
 
             case "Inventory1":
                 TextLabel.text = "This is where all the fish you catch will be stored.";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "FirstProfit0":
@@ -193,44 +194,50 @@ public class TutorialManager : MonoBehaviour
 
             case "FirstProfit1":
                 TextLabel.text = "Heya! You made it to the shop.";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "FirstProfit2":
                 TextLabel.text = "This is where you will be selling your fish and upgrading your stats";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
+                break;
+            
+            case "FirstProfit3":
+                TextLabel.text = "Walk away from the fisherman to close the shop";
+                AdvanceCondition = TutorialConditions.BoothClose;
+                advanceText = "Walk away from shop";
                 break;
 
             case "Conclusion0":
                 TextLabel.text = "Congratulations fisherman.";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Conclusion1":
                 TextLabel.text = "You have now learned the basics of fishing!";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Conclusion2":
                 TextLabel.text = "This is where i leave you on your own";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Conclusion3":
                 TextLabel.text = "But dont worry, you can always come talk to me at the shop whenever you want!";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "Conclusion4":
                 TextLabel.text = "Now do good fishing!";
-                AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                AdvanceCondition = TutorialConditions.SpaceBar;
+                advanceText = "Space";
                 break;
 
             case "End":
@@ -246,6 +253,7 @@ public class TutorialManager : MonoBehaviour
 
 public enum TutorialConditions
 {
+    SpaceBar,
     Click,
     EquipRod,
     E,
@@ -254,4 +262,5 @@ public enum TutorialConditions
     ClickFish,
     ClickInventory,
     Booth,
+    BoothClose,
 }
