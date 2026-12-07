@@ -69,6 +69,9 @@ public class FishingCastManager : MonoBehaviour
     // fortæller andre scripts om spilleren venter på at en fisk bider
     public bool WaitingForFish => isCast && !minigameActive && !isReeling;
     public bool FishMinigameActive => minigameActive;
+    
+    // fortæller hook'en hvilken orientering den skal have
+    public bool IsLineCast => isCast && !isReeling;
 
     // indekset må ikke åbnes under minispillet eller caught fish skærmen
     public bool CanOpenFishIndex => !minigameActive && !onFishCaughtScreen && !isClosingUI;

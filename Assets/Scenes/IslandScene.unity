@@ -8003,7 +8003,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 318, y: 272}
+  m_AnchoredPosition: {x: 323, y: 272}
   m_SizeDelta: {x: 14, y: 14}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &785304656
@@ -9608,8 +9608,8 @@ MonoBehaviour:
   maxSpawnHorizontalDistance: 6
   arrivalDuration: 1.5
   retreatDuration: 1.5
-  minBiteTime: 3
-  maxBiteTime: 10
+  minBiteTime: 5
+  maxBiteTime: 25
   approachDuration: 3
 --- !u!114 &914916791
 MonoBehaviour:
@@ -10847,6 +10847,8 @@ MonoBehaviour:
     prefab: {fileID: 8463247969067752347, guid: 702bd032642dcc8438854d8a65b58820, type: 3}
   - rarity: 4
     prefab: {fileID: 2524145517786106395, guid: f93fc887040430549902a4ae80ae3112, type: 3}
+  - rarity: 5
+    prefab: {fileID: 793901334396442079, guid: 5ba865ac59b28e14b8346f12609d28a5, type: 3}
   destroyBuffer: 0.1
 --- !u!4 &1064250920
 Transform:
@@ -13796,8 +13798,8 @@ MonoBehaviour:
   player: {fileID: 779089413}
   island: {fileID: 880672100}
   oceanAmbience: {fileID: 1315948266}
-  minVolume: 0.2
-  maxVolume: 0.5
+  minVolume: 0.5
+  maxVolume: 0.9
   islandShoreOffset: 10
   castingShoreOffset: 18
   maxCastAngle: 75
@@ -16679,7 +16681,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 394.87512, y: 272}
+  m_AnchoredPosition: {x: 399.87506, y: 272}
   m_SizeDelta: {x: 65, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1521950545
@@ -17254,6 +17256,10 @@ PrefabInstance:
       propertyPath: rotOffset.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2695469989071925810, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: fishingCastManager
+      value: 
+      objectReference: {fileID: 291053473}
     - target: {fileID: 2933390537289148315, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: ShapeModule.m_Scale.y
       value: 1
@@ -24226,7 +24232,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.65625006
+  m_Size: 0.65625
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

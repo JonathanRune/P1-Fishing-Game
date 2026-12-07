@@ -29,6 +29,7 @@ public class RarityManager : MonoBehaviour
         }
 
         GameObject instance = Instantiate(prefab, this.gameObject.transform.position, Quaternion.identity);
+        Debug.Log(instance.name);
         instance.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         Destroy(instance, GetLifetime(instance) + destroyBuffer);
         return instance;
