@@ -2794,7 +2794,7 @@ MonoBehaviour:
   disappearDuration: 0.25
   slideDistance: 70
   caughtFishAutoCloseDelay: 5
-  castDelay: 0.25
+  castDelay: 0.28
   hookParent: {fileID: 1973582459}
 --- !u!1 &295143672
 GameObject:
