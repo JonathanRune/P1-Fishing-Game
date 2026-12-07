@@ -13,6 +13,7 @@ public class FishingCastManager : MonoBehaviour
     public FishIndexController fishIndexController;
     public TutorialManager TutorialManager;
     public PlayerMovement PlayerMovement;
+    public OceanProximity oceanProximity;
 
     [Header("Cast Force")]
     public float castForceX = 10f;
@@ -168,6 +169,10 @@ public class FishingCastManager : MonoBehaviour
 
     private IEnumerator CastRoutine()
     {
+        // tjekker om spilleren står tæt nok på kysten og vender væk fra øens midtpunkt
+        if (oceanProximity == null || !oceanProximity.CanCast(PlayerMovement.transform.forward))
+            yield break;
+
         isCasting = true;
 
         PlayerMovement.StartCast();

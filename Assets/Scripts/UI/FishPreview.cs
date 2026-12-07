@@ -108,7 +108,7 @@ public class FishPreview : MonoBehaviour
         float averageWeight = (fish.MinWeight + fish.MaxWeight) / 2f;
 
         valueText.text = discovered
-            ? $"Average price:\n{fish.CalculatePrice(averageWeight)} coins"
+            ? $"{fish.CalculatePrice(averageWeight)} coins"
             : "???";
         if (caughtFish != null)
             valueText.text = $"Price:\n{fish.CalculatePrice(caughtFish.WEIGHT)} coins";
