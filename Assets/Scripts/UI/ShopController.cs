@@ -18,11 +18,11 @@ public class ShopController : MonoBehaviour
     [SerializeField] private TMP_Text[] buyLabels;
     [SerializeField] private TutorialManager TutorialManager;
 
-    [Header("Audio References")] 
+    [Header("Audio References")]
     [SerializeField] private AudioClip uiOpenSound;
     [SerializeField] private AudioClip uiCloseSound;
     [SerializeField] private AudioSource audioSource;
-    
+
     [Header("Script References")]
     [SerializeField] private FishIndexController fishIndexController;
 
@@ -57,8 +57,14 @@ public class ShopController : MonoBehaviour
     {
         currentPage = page;
 
-        buyPage.SetActive(page == ShopPage.Buy);
-        sellPage.SetActive(page == ShopPage.Sell);
+        bool showBuy = page == ShopPage.Buy;
+        bool showSell = page == ShopPage.Sell;
+
+        if (buyPage.activeSelf != showBuy)
+            buyPage.SetActive(showBuy);
+
+        if (sellPage.activeSelf != showSell)
+            sellPage.SetActive(showSell);
     }
 
     public void ShowBuyPage()
@@ -152,7 +158,7 @@ public class ShopController : MonoBehaviour
             fishIndexController.Close();
 
         IsOpen = true;
-        
+
         audioSource.PlayOneShot(uiOpenSound);
 
         // frigør og viser musen så spilleren kan interagere med indekset
@@ -171,7 +177,7 @@ public class ShopController : MonoBehaviour
             return;
 
         IsOpen = false;
-        
+
         audioSource.PlayOneShot(uiCloseSound);
 
         // låser og skjuler musen igen når indekset lukkes
@@ -236,7 +242,7 @@ public class ShopController : MonoBehaviour
             }
             else if (labelName.Contains("Catch"))
             {
-                label.SetText($"Multiplier: {1f + (PlayerData.GetCatchSpeedMultiplier()-0.05):0.00}x");
+                label.SetText($"Multiplier: {1f + (PlayerData.GetCatchSpeedMultiplier() - 0.05):0.00}x");
             }
         }
 

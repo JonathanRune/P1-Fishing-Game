@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +25,7 @@ public class RaritySimulator : MonoBehaviour
 
     private int rolls = 0;
     private string RarityLogged = "";
+    private float profit = 0;
 
     void Start()
     {
@@ -65,7 +67,7 @@ public class RaritySimulator : MonoBehaviour
                 $"{rarity.Key}: {rarity.Value} ({percentage:F2}%)\n";
         }
 
-        RarityLogged += $"Total: {rolls}";
+        RarityLogged += $"Total: {rolls} \nProfit: {profit}";
 
         RarityLabel.text = RarityLogged;
     }
@@ -106,6 +108,7 @@ public class RaritySimulator : MonoBehaviour
     {
         Reset = false;
         rolls = 0;
+        profit = 0;
 
         InitializeSimulation();
         UpdateRarityLabel();
@@ -132,6 +135,12 @@ public class RaritySimulator : MonoBehaviour
 
             if (thisFish == null)
                 continue;
+
+            float WEIGHT = UnityEngine.Random.Range(
+                    thisFish.MinWeight,
+                    thisFish.MaxWeight
+                );
+            profit += thisFish.CalculatePrice(WEIGHT);
 
             AddToRarity(thisFish);
             UpdateFishDisplay(thisFish);

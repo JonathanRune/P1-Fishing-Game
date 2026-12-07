@@ -196,8 +196,22 @@ public class PlayerMovement : MonoBehaviour
         );
     }
 
+    [Header("Ground Check & Gravity")]
+    [SerializeField] private float _groundCheckDistance = 1.1f; // Adjust to half your player height + 0.1f
+    [SerializeField] private LayerMask _groundLayer;
+    [SerializeField] private float _fallMultiplier = 2.5f; // Total gravity multiplier when airborne
+
     void FixedUpdate()
     {
+        bool isGrounded = Physics.Raycast(transform.position, Vector3.down, _groundCheckDistance, _groundLayer);
+
+        // Only apply extra gravity when airborne
+        if (!isGrounded)
+        {
+            // Since Use Gravity is checked (1x), add (_fallMultiplier - 1f) for extra pull
+            _rigidBody.AddForce(Physics.gravity * (_fallMultiplier - 1f), ForceMode.Acceleration);
+        }
+
         _rigidBody.linearVelocity = new Vector3(
             _movementVector.x * _currentSpeed,
             _rigidBody.linearVelocity.y,
