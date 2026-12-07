@@ -14,6 +14,10 @@ public class RadioStation
 
 public class RadioManager : MonoBehaviour
 {
+    [SerializeField] ShopController ShopController;
+    [SerializeField] TutorialManager tutorialManager;
+    [SerializeField] private FishIndexController fishIndexController;
+
     [Header("Radio")]
     public AudioSource radioSource;
     public RadioStation currentStation;
@@ -284,7 +288,13 @@ public class RadioManager : MonoBehaviour
 
     private void ToggleRadio()
     {
+        if (!isRadioOpen &&
+            (shopControllerIsOpen() ||
+             (fishIndexController != null && fishIndexController.IsBlockingInput)))
+            return;
+
         isRadioOpen = !isRadioOpen;
+        tutorialManager.AdvanceTutorial(TutorialConditions.Enter);
 
         if (radioUI != null)
             radioUI.SetActive(isRadioOpen);
@@ -294,6 +304,11 @@ public class RadioManager : MonoBehaviour
             : CursorLockMode.Locked;
 
         Cursor.visible = isRadioOpen;
+    }
+
+    private bool shopControllerIsOpen()
+    {
+        return ShopController != null && ShopController.IsBlockingInput;
     }
 
     public void NextStation()

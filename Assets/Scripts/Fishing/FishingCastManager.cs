@@ -13,6 +13,7 @@ public class FishingCastManager : MonoBehaviour
     public FishIndexController fishIndexController;
     public TutorialManager TutorialManager;
     public PlayerMovement PlayerMovement;
+    public OceanProximity oceanProximity;
 
     [Header("Cast Force")]
     public float castForceX = 10f;
@@ -40,6 +41,10 @@ public class FishingCastManager : MonoBehaviour
     public float disappearDuration = 0.25f;
     public float slideDistance = 70f;
     [Min(0.1f)] public float caughtFishAutoCloseDelay = 5f;
+
+    [SerializeField] private float castDelay = 0.25f;
+
+    private bool isCasting;
 
     private float caughtFishTimer;
 
@@ -148,19 +153,37 @@ public class FishingCastManager : MonoBehaviour
         // samme input bruges til at kaste og trække linen ind
         if (interactAction.action.WasPressedThisFrame())
         {
+            if (isCasting) return;
+
             if (isCast)
             {
                 StartReeling(false);
-                PlayerMovement.Cast(false);
+                PlayerMovement.EndCast();
             }
             else
             {
-                CastLine();
-                PlayerMovement.Cast(true);
-                TutorialManager.AdvanceTutorial(TutorialConditions.E);
-                PlayerMovement.LockMovement(true);
+                StartCoroutine(CastRoutine());
             }
         }
+    }
+
+    private IEnumerator CastRoutine()
+    {
+        // tjekker om spilleren står tæt nok på kysten og vender væk fra øens midtpunkt
+        if (oceanProximity == null || !oceanProximity.CanCast(PlayerMovement.transform.forward))
+            yield break;
+
+        isCasting = true;
+
+        PlayerMovement.StartCast();
+        PlayerMovement.LockMovement(true);
+
+        yield return new WaitForSeconds(castDelay);
+
+        CastLine();
+        TutorialManager.AdvanceTutorial(TutorialConditions.E);
+
+        isCasting = false;
     }
 
     private void CastLine()
@@ -184,7 +207,7 @@ public class FishingCastManager : MonoBehaviour
         rb.angularVelocity = Vector3.zero;
 
         // beregner kastets retning og kraft ud fra krogens retning og en opadgående kraft
-        Vector3 direction = fishingDestination.transform.forward * castForceX + Vector3.up * castForceY;
+        Vector3 direction = PlayerMovement.transform.forward * castForceX + Vector3.up * castForceY;
 
         // giver krogen et skub med det samme i stedet for en konstant kraft
         rb.AddForce(direction, ForceMode.Impulse);
@@ -343,7 +366,7 @@ public class FishingCastManager : MonoBehaviour
 
     private void CatchFishUI(FishDefinition fih)
     {
-        PlayerMovement.Cast(false);
+        PlayerMovement.EndCast();
         // indsætter oplysninger om den fangede fisk i ui
         fishName.SetText(fih.name);
         fishCategory.SetText(fih.Family.ToString());
