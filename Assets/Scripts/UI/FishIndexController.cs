@@ -10,6 +10,13 @@ public class FishIndexController : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private FishingCastManager castManager;
     [SerializeField] private TutorialManager TutorialManager;
+    [SerializeField] private InventoryController inventoryController;
+    [SerializeField] private ShopController shopController;
+    
+    [Header("Sound References")]
+    [SerializeField] private AudioClip uiOpenSound;
+    [SerializeField] private AudioClip uiCloseSound;
+    [SerializeField] private AudioSource audioSource;
 
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.45f;
@@ -58,7 +65,7 @@ public class FishIndexController : MonoBehaviour
     private void Update()
     {
         // lukker indekset hvis spilleren ikke længere må have det åbent
-        if (castManager != null && !castManager.CanOpenFishIndex)
+        if (castManager != null && !castManager.CanOpenFishIndex || shopController != null && shopController.IsBlockingInput)
         {
             if (IsOpen)
                 Close();
@@ -85,16 +92,21 @@ public class FishIndexController : MonoBehaviour
     public void Open()
     {
         // tjekker om spilleren må åbne indekset
-        if (IsOpen || (castManager != null && !castManager.CanOpenFishIndex))
+        if (IsOpen || (castManager != null && !castManager.CanOpenFishIndex) || shopController != null && shopController.IsBlockingInput)
             return;
 
         IsOpen = true;
+        
+        audioSource.PlayOneShot(uiOpenSound);
 
         // frigør og viser musen så spilleren kan interagere med indekset
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         fishIndex.RefreshIndex();
+
+        if (inventoryController != null)
+            inventoryController.RefreshInventory();
 
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
@@ -108,6 +120,8 @@ public class FishIndexController : MonoBehaviour
             return;
 
         IsOpen = false;
+        
+        audioSource.PlayOneShot(uiCloseSound);
 
         // låser og skjuler musen igen når indekset lukkes
         Cursor.lockState = CursorLockMode.Locked;

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecb8d4f95a8ea9419c8401d7b26e955, type: 3}
+  m_Name: Pixelated Leviathan
+  m_EditorClassIdentifier: Assembly-CSharp::FishDefinition
+  ID: leviathan_pixel
+  FishName: Pixelated Leviathan
+  FishEntry: An ancient beast said to lurk in the darkest depths of the ocean. Its enormous body is capable of swallowing ships whole, and its presence is enough to send even the fiercest sea creatures fleeing. Some believe it has existed since the beginning of time, waiting for the day it will rise from the deep.
+  Family: 4
+  Variants: 06000000i
+  Icon: {fileID: -8808785127103365754, guid: 4bf821c8163f1124c898a77898aa84c0, type: 3}
+  MinWeight: 13000
+  MaxWeight: 20000
+  BaseValue: 777
+  Rarity: 5
+  Trait: 1
+  CatchDifficulty: 0

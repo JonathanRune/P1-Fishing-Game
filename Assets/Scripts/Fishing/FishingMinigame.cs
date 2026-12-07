@@ -255,7 +255,7 @@ public class FishingMinigame : MonoBehaviour
         // spilleren får progress når fisken er inde i zonen
         // ellers mister spilleren progress
         if (fishInsideZone)
-            progress += progressGainPerSecond * dt;
+            progress += (progressGainPerSecond + PlayerData.GetCatchSpeedMultiplier()) * dt;
         else
             progress -= progressLossPerSecond * dt;
 

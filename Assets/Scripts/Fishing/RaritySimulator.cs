@@ -1,13 +1,13 @@
+
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class RaritySimulator : MonoBehaviour
 {
-    [SerializeField] private FishDatabase databse;
+    [SerializeField] private FishDatabase database;
 
     [SerializeField] private TMP_Text RarityLabel;
     [SerializeField] private TMP_Text FishNameLabel;
@@ -15,17 +15,22 @@ public class RaritySimulator : MonoBehaviour
     [SerializeField] private Image FishImage;
 
     [Header("Controller")]
-    [SerializeField] private bool Paused = false;
+    [SerializeField] private bool Paused = true;
     [SerializeField] private int StopAt = 1000;
     [SerializeField] private bool Reset = false;
+    [SerializeField] private int ParallelRolls = 1;
 
-    Dictionary<FishRarity, int> RolledRarities;
+    private Dictionary<FishRarity, int> RolledRarities;
 
     private int rolls = 0;
     private string RarityLogged = "";
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+    {
+        InitializeSimulation();
+    }
+
+    private void InitializeSimulation()
     {
         RolledRarities = new Dictionary<FishRarity, int>
         {
@@ -34,83 +39,106 @@ public class RaritySimulator : MonoBehaviour
             { FishRarity.Rare, 0 },
             { FishRarity.Epic, 0 },
             { FishRarity.Legendary, 0 },
+            { FishRarity.Mythic, 0 }
         };
     }
 
-    void AddToRarity(FishDefinition fish)
+    private void AddToRarity(FishDefinition fish)
     {
+        if (fish == null)
+            return;
+
         RolledRarities[fish.Rarity]++;
     }
 
-    void UpdateRarityLabel()
+    private void UpdateRarityLabel()
     {
         RarityLogged = "Simulated rolls:\n";
+
         foreach (var rarity in RolledRarities)
         {
-            float percentage = (float)rarity.Value / rolls * 100f;
-            RarityLogged += $"{rarity.Key}: {rarity.Value} ({percentage:F2}%)\n";
+            float percentage = rolls > 0
+                ? (float)rarity.Value / rolls * 100f
+                : 0f;
+
+            RarityLogged +=
+                $"{rarity.Key}: {rarity.Value} ({percentage:F2}%)\n";
         }
-        RarityLogged += $"{rolls}";
+
+        RarityLogged += $"Total: {rolls}";
 
         RarityLabel.text = RarityLogged;
     }
 
-    void UpdateFishNameLabel(FishDefinition fish)
+    private void UpdateFishNameLabel(FishDefinition fish)
     {
         FishNameLabel.text = fish.FishName;
     }
 
-    void UpdateFishRarityLabelColor(FishDefinition fish)
+    private void UpdateFishRarityLabelColor(FishDefinition fish)
     {
         FishRarityLabel.color = FishDatabase.GetRarityColor(fish.Rarity);
     }
 
-    void UpdateFishRarityLabel(FishDefinition fish)
+    private void UpdateFishRarityLabel(FishDefinition fish)
     {
         FishRarityLabel.text = fish.Rarity.ToString();
     }
 
-    void UpdateFishIcon(FishDefinition fish)
+    private void UpdateFishIcon(FishDefinition fish)
     {
         FishImage.sprite = fish.Icon;
         FishImage.preserveAspect = true;
     }
 
-    void UpdateFishDisplay(FishDefinition fish)
+    private void UpdateFishDisplay(FishDefinition fish)
     {
+        if (fish == null)
+            return;
+
         UpdateFishRarityLabelColor(fish);
         UpdateFishNameLabel(fish);
         UpdateFishIcon(fish);
         UpdateFishRarityLabel(fish);
     }
 
-    void ResetSimulation()
+    private void ResetSimulation()
     {
         Reset = false;
         rolls = 0;
-        RolledRarities = new Dictionary<FishRarity, int>
-        {
-            { FishRarity.Common, 0 },
-            { FishRarity.Uncommon, 0 },
-            { FishRarity.Rare, 0 },
-            { FishRarity.Epic, 0 },
-            { FishRarity.Legendary, 0 },
-        };
+
+        InitializeSimulation();
+        UpdateRarityLabel();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (Reset) ResetSimulation();
-        if (Paused) return;
-        if (rolls >= StopAt) return;
+        if (Reset)
+            ResetSimulation();
 
-        rolls++;
-        FishDefinition thisFish = databse.GetRandomFishFromRarity();
+        if (Paused || rolls >= StopAt)
+            return;
 
-        UpdateFishDisplay(thisFish);
+        int rollsThisFrame = Mathf.Min(
+            ParallelRolls,
+            StopAt - rolls
+        );
 
-        AddToRarity(thisFish);
+        for (int i = 0; i < rollsThisFrame; i++)
+        {
+            FishDefinition thisFish = database.GetRandomFishFromRarity(
+                PlayerData.GetLuckMultiplier()
+            );
+
+            if (thisFish == null)
+                continue;
+
+            AddToRarity(thisFish);
+            UpdateFishDisplay(thisFish);
+
+            rolls++;
+        }
+
         UpdateRarityLabel();
     }
 }

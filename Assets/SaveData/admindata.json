@@ -1,0 +1,60 @@
+{
+    "Inventory": {
+        "Fish": [
+            {
+                "ID": "blauhaj",
+                "WEIGHT": 1.2733523845672607
+            },
+            {
+                "ID": "swordfish",
+                "WEIGHT": 32.000999450683594
+            }
+        ],
+        "FishingRods": []
+    },
+    "Doubloons": 2037,
+    "TutorialProgress": 0,
+    "luckMultiplier": 60.5,
+    "fishSpeedMultiplier": 105.0,
+    "catchSpeedMultipler": 16.65003204345703,
+    "radioChannelName": "Nova Radio",
+    "MusicVolume": 0.13695533573627472,
+    "DiscoveredFih": [
+        "kawaii_fish",
+        "blauhaj",
+        "raining_sunfish",
+        "crayfish",
+        "emperor_fih",
+        "poofer_fish_fih",
+        "fizzh",
+        "toxic_fih_fih",
+        "kawaii_fish_32",
+        "emo_fih",
+        "swordfish",
+        "ink",
+        "clown_fih",
+        "flounder",
+        "tuna_fih_fih",
+        "dora",
+        "plesiosaur",
+        "koy_glag_fih",
+        "sea_bunny_fih",
+        "namish",
+        "boot",
+        "mr_bombastic",
+        "chubby_shark",
+        "mudcarp",
+        "chill_fih",
+        "mosasaurus",
+        "nautilus_nemo_fih",
+        "oil",
+        "simple_fih",
+        "pink_fizzh",
+        "long_nose",
+        "flowerhorn",
+        "fisherman_fizzh",
+        "kavy_chan",
+        "kavee_fih",
+        "dunkleosteus"
+    ]
+}

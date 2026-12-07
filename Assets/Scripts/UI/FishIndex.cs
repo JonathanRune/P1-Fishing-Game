@@ -150,7 +150,7 @@ public class FishIndex : MonoBehaviour
 
     public static bool IsDiscovered(FishDefinition fish)
     {
-        return PlayerPrefs.GetInt("FishDiscovered_" + fish.ID, 0) == 1;
+        return PlayerData.HasDiscoveredFish(fish.ID);
     }
 
     public static void RegisterCatch(FishDefinition fish)

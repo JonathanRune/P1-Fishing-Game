@@ -161,7 +161,7 @@ public class FishingParticles : MonoBehaviour
 
         // jeg vælger en tilfældig fisk som senere skal bide
         bitingFishIndex = Random.Range(0, fishList.Count);
-        biteTime = Random.Range(Mathf.Min(minBiteTime, maxBiteTime), Mathf.Max(minBiteTime, maxBiteTime));
+        biteTime = Random.Range(Mathf.Min(minBiteTime, (maxBiteTime - PlayerData.GetFishSpeedMultiplier())), Mathf.Max(minBiteTime, (maxBiteTime - PlayerData.GetFishSpeedMultiplier())));
         biteTime = Mathf.Max(0.1f, biteTime);
         approachStartTime = biteTime - Mathf.Clamp(approachDuration, 0.05f, biteTime);
 

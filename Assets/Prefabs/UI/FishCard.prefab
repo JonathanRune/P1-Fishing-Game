@@ -239,7 +239,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7972486132057204766}
   m_Father: {fileID: 0}
@@ -266,6 +266,7 @@ MonoBehaviour:
   rarityBackdrop: {fileID: 5130231297180657768}
   fishImage: {fileID: 2151833169487462745}
   fishButton: {fileID: 5532608673055724238}
+  weightText: {fileID: 0}
 --- !u!1 &5424458398942796456
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,57 +2,48 @@ using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
-    public GameObject inventoryPanel;
-    public GameObject itemPrefab;
-    public int slotCount;
-    public GameObject[] itemPrefabs;
+    public GameObject inventoryPanel;   // parent with the Grid Layout Group
+    public GameObject itemPrefab;       // your existing fish card prefab (has FishIndexEntry)
 
     [SerializeField] private FishDatabase AllFish;
+    [SerializeField] private FishPreview fishPreview; // click a fish to see details
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
-        LoadInventory();
+        PlayerData.OnInventoryChanged += RefreshInventory;
+        RefreshInventory();
     }
 
-    void LoadInventory()
+    void OnDisable()
     {
-        // Create inventory slots
-        for (int i = 0; i < slotCount; i++)
+        PlayerData.OnInventoryChanged -= RefreshInventory;
+
+        if (fishPreview != null)
+            fishPreview.CloseImmediate();
+    }
+
+    public void RefreshInventory()
+    {
+        // Remove old items
+        foreach (Transform child in inventoryPanel.transform)
         {
-            Slot slot = Instantiate(
-                itemPrefab,
-                inventoryPanel.transform
-            ).GetComponent<Slot>();
-
-            // Check if we have a fish for this slot
-            if (i < PlayerData.Data.Inventory.Fish.Count)
-            {
-                FishData fishData = PlayerData.Data.Inventory.Fish[i];
-
-                // Retrieve fish definition
-                FishDefinition fishDefinition = AllFish.GetFish(fishData.ID);
-
-                Debug.Log(fishDefinition);
-                if (fishDefinition == null)
-                    continue;
-
-                // Create inventory item
-                GameObject item = Instantiate(itemPrefab, slot.transform);
-
-                item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-
-                // Set fish icon
-                item.GetComponent<UnityEngine.UI.Image>().sprite = fishDefinition.Icon;
-
-                slot.currentItem = item;
-            }
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
         }
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
+        // One card per caught fish
+        foreach (FishData fishData in PlayerData.Data.Inventory.Fish)
+        {
+            FishDefinition fishDefinition = AllFish.GetFish(fishData.ID);
 
+            if (fishDefinition == null)
+            {
+                Debug.LogWarning($"No FishDefinition found for ID '{fishData.ID}'");
+                continue;
+            }
+
+            GameObject item = Instantiate(itemPrefab, inventoryPanel.transform);
+            item.GetComponent<FishIndexEntry>().Setup(fishDefinition, true, fishPreview, fishData);
+        }
     }
 }

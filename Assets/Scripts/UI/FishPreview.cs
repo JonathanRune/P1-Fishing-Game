@@ -38,6 +38,7 @@ public class FishPreview : MonoBehaviour
     [SerializeField] private float disappearDuration = 0.2f;
     [SerializeField] private float slideDistance = 25f;
     [SerializeField] private float closedScale = 0.9f;
+    [SerializeField] private Animator fishAnimator;
 
     private Vector2 originalPosition;
     private Vector3 originalScale;
@@ -58,24 +59,32 @@ public class FishPreview : MonoBehaviour
         initialized = true;
     }
 
-    public void Show(FishDefinition fish)
+    // caughtFish is optional: the inventory passes it so the preview shows THAT fish's weight
+    public void Show(FishDefinition fish, FishData caughtFish = null)
     {
         if (fish == null)
             return;
 
-        bool discovered = FishIndex.IsDiscovered(fish);
+        bool discovered = caughtFish != null || PlayerData.HasDiscoveredFish(fish.ID);
 
-        if(discovered)
+        if (discovered)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.ClickFish);
         }
 
         // Fish name
-        fishName.text = discovered ? fish.name : "???";
+        fishName.text = discovered ? fish.FishName : "???";
         fishName.color = Color.black;
 
         // Fish image
         fishImage.sprite = fish.Icon;
+
+        if (fish.isAnimated)
+        {
+            fishAnimator.runtimeAnimatorController = fish.AnimationController;
+            fishAnimator.Play("FishPreview");
+        }
+
         fishImage.preserveAspect = true;
         fishImage.color = discovered ? Color.white : Color.black;
 
@@ -92,6 +101,8 @@ public class FishPreview : MonoBehaviour
         // Properties
         familyText.text = fish.Family.ToString();
         weightText.text = discovered ? $"{fish.MinWeight:0.##} - {fish.MaxWeight:0.##} kg" : "???";
+        if (caughtFish != null)
+            weightText.text = $"{caughtFish.WEIGHT:0.##} kg";
         entryText.text = discovered ? $"{fish.FishEntry}" : "???";
 
         float averageWeight = (fish.MinWeight + fish.MaxWeight) / 2f;
@@ -99,6 +110,8 @@ public class FishPreview : MonoBehaviour
         valueText.text = discovered
             ? $"Average price:\n{fish.CalculatePrice(averageWeight)} coins"
             : "???";
+        if (caughtFish != null)
+            valueText.text = $"Price:\n{fish.CalculatePrice(caughtFish.WEIGHT)} coins";
 
         Color propertyColor = discovered ? Color.black : unknownColor;
 

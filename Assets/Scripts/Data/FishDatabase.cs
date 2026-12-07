@@ -15,26 +15,64 @@ public class FishDatabase : ScriptableObject
         return Fish.Find(fish => fish.ID == id);
     }
 
-    public FishDefinition GetRandomFishFromRarity()
+    [SerializeField]
+    private List<RarityWeight> RarityWeights = new List<RarityWeight>
     {
-        float roll = Random.value;
+        new RarityWeight { Rarity = FishRarity.Common, Weight = 50f },
+        new RarityWeight { Rarity = FishRarity.Uncommon, Weight = 29f },
+        new RarityWeight { Rarity = FishRarity.Rare, Weight = 15f },
+        new RarityWeight { Rarity = FishRarity.Epic, Weight = 5f },
+        new RarityWeight { Rarity = FishRarity.Legendary, Weight = 1f },
+        new RarityWeight { Rarity = FishRarity.Mythic, Weight = 0.1f }
+    };
 
-        Debug.Log($"Roll: {roll}");
-        FishRarity rarity = roll switch
+
+    public FishDefinition GetRandomFishFromRarity(float luckBoost = 1f)
+    {
+        float totalWeight = 0f;
+
+        foreach (RarityWeight rarity in RarityWeights)
         {
-            <= 0.5f => FishRarity.Common,
-            <= 0.79f => FishRarity.Uncommon,
-            <= 0.94f => FishRarity.Rare,
-            <= 0.99f => FishRarity.Epic,
-            _ => FishRarity.Legendary,
-        };
+            totalWeight += GetAdjustedWeight(rarity, luckBoost);
+        }
 
-        List<FishDefinition> availableFish = Fish.FindAll(fish => fish.Rarity == rarity);
+        float roll = Random.Range(0f, totalWeight);
+
+        foreach (RarityWeight rarity in RarityWeights)
+        {
+            float weight = GetAdjustedWeight(rarity, luckBoost);
+
+            roll -= weight;
+
+            if (roll <= 0f)
+            {
+                return GetRandomFishOfRarity(rarity.Rarity);
+            }
+        }
+
+        return null;
+    }
+
+
+    private float GetAdjustedWeight(
+    RarityWeight rarity,
+    float luckBoost)
+    {
+        if (luckBoost <= 1f)
+            return rarity.Weight;
+
+        float multiplier = rarity.LuckMultiplier * (luckBoost - 1f);
+
+        return rarity.Weight * (1f + multiplier);
+    }
+
+    private FishDefinition GetRandomFishOfRarity(FishRarity rarity)
+    {
+        List<FishDefinition> availableFish =
+            Fish.FindAll(fish => fish.Rarity == rarity);
 
         if (availableFish.Count == 0)
-        {
             return null;
-        }
 
         return availableFish[Random.Range(0, availableFish.Count)];
     }
@@ -70,9 +108,18 @@ public class FishDatabase : ScriptableObject
             FishRarity.Rare => new Color32(93, 140, 194, 255),
             FishRarity.Epic => new Color32(146, 92, 177, 255),
             FishRarity.Legendary => new Color32(193, 123, 44, 255),
+            FishRarity.Mythic => new Color32(245, 64, 64, 255),
             _ => Color.white
         };
     }
+}
+
+[System.Serializable]
+public class RarityWeight
+{
+    public FishRarity Rarity;
+    public float Weight;
+    public float LuckMultiplier = 1f;
 }
 
 public enum FishRarity
@@ -81,5 +128,6 @@ public enum FishRarity
     Uncommon,
     Rare,
     Epic,
-    Legendary
+    Legendary,
+    Mythic
 }
