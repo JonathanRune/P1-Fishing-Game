@@ -15,6 +15,7 @@ public class ShopController : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TMP_Text[] multiplierLabels;
+    [SerializeField] private TMP_Text[] buyLabels;
     [SerializeField] private TutorialManager TutorialManager;
 
     [Header("Audio References")] 
@@ -191,23 +192,32 @@ public class ShopController : MonoBehaviour
 
     public void BoostLuck()
     {
-        float currentLuck = PlayerData.GetLuckMultiplier();
-        PlayerData.SetLuckMultiplier(currentLuck + luckBoost);
-        UpdateMultiplierLabels();
+        if (PlayerData.RemoveCoins(PlayerData.GetLuckUpgradePrice()))
+        {
+            float currentLuck = PlayerData.GetLuckMultiplier();
+            PlayerData.SetLuckMultiplier(currentLuck + luckBoost);
+            UpdateMultiplierLabels();
+        }
     }
 
     public void BoostFishingSpeed()
     {
-        float currentSpeed = PlayerData.GetFishSpeedMultiplier();
-        PlayerData.SetFishSpeedMultiplier(currentSpeed + speedBoost);
-        UpdateMultiplierLabels();
+        if (PlayerData.RemoveCoins(PlayerData.GetSpeedUpgradePrice()))
+        {
+            float currentSpeed = PlayerData.GetFishSpeedMultiplier();
+            PlayerData.SetFishSpeedMultiplier(currentSpeed + speedBoost);
+            UpdateMultiplierLabels();
+        }
     }
 
     public void BoostCatchSpeed()
     {
-        float currentSpeed = PlayerData.GetCatchSpeedMultiplier();
-        PlayerData.SetCatchSpeedMultiplier(currentSpeed + catchBoost);
-        UpdateMultiplierLabels();
+        if (PlayerData.RemoveCoins(PlayerData.GetCatchUpgradePrice()))
+        {
+            float currentSpeed = PlayerData.GetCatchSpeedMultiplier();
+            PlayerData.SetCatchSpeedMultiplier(currentSpeed + catchBoost);
+            UpdateMultiplierLabels();
+        }
     }
 
     void UpdateMultiplierLabels()
@@ -225,7 +235,24 @@ public class ShopController : MonoBehaviour
             }
             else if (labelName.Contains("Catch"))
             {
-                label.SetText($"Multiplier: {1f + PlayerData.GetCatchSpeedMultiplier():0.00}x");
+                label.SetText($"Multiplier: {1f + (PlayerData.GetCatchSpeedMultiplier()-0.05):0.00}x");
+            }
+        }
+
+        foreach (TMP_Text label in buyLabels)
+        {
+            string labelName = label.name;
+            if (labelName.Contains("Luck"))
+            {
+                label.SetText($"Buy - {PlayerData.GetLuckUpgradePrice()}");
+            }
+            else if (labelName.Contains("Speed"))
+            {
+                label.SetText($"Buy - {PlayerData.GetSpeedUpgradePrice()}");
+            }
+            else if (labelName.Contains("Catch"))
+            {
+                label.SetText($"Buy - {PlayerData.GetCatchUpgradePrice()}");
             }
         }
     }
