@@ -17246,6 +17246,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2695469989071925810, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: rotOffset.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2695469989071925810, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: rotOffset.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2933390537289148315, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: ShapeModule.m_Scale.y
       value: 1
@@ -24202,7 +24210,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1643760214}
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
-  m_Value: 1.0000002
+  m_Value: 1
   m_Size: 0.65625006
   m_NumberOfSteps: 0
   m_OnValueChanged:
