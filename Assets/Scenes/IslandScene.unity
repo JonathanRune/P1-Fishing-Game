@@ -5192,6 +5192,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 102bc0d41d53613479b56c6e9da9fb21, type: 2}
     - target: {fileID: -7271449666460269675, guid: eda49b9226691a84dabc67d246185fd5, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -24349,8 +24353,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1643760214}
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
-  m_Value: 0.9999997
-  m_Size: 0.65625
+  m_Value: 1
+  m_Size: 0.65625006
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
