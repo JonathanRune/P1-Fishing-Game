@@ -139,13 +139,13 @@ public class TutorialManager : MonoBehaviour
             case "Catching0":
                 TextLabel.text = "Nice you got a bite!";
                 AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                advanceText = "Left Click";
                 break;
 
             case "Catching1":
-                TextLabel.text = "Click on your RightMouseButton to begin reeling!";
+                TextLabel.text = "Click on your LeftMouseButton to begin reeling!";
                 AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                advanceText = "Left Click";
                 break;
 
             case "Catching2":
@@ -157,7 +157,7 @@ public class TutorialManager : MonoBehaviour
             case "FirstCatch0":
                 TextLabel.text = "You caught it!";
                 AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Right Click";
+                advanceText = "Left Click";
                 break;
 
             case "FirstCatch1":
@@ -182,13 +182,13 @@ public class TutorialManager : MonoBehaviour
             case "Index2":
                 TextLabel.text = "Click on the fish you just caught to read about its data!";
                 AdvanceCondition = TutorialConditions.ClickFish;
-                advanceText = "Right Click Fish";
+                advanceText = "Left Click Fish";
                 break;
 
             case "Inventory0":
                 TextLabel.text = "But data alone wont do you any good! Click on the Inventory button to open your Inventory.";
                 AdvanceCondition = TutorialConditions.ClickInventory;
-                advanceText = "Right Click Inventory";
+                advanceText = "Left Click Inventory";
                 break;
 
             case "Inventory1":
