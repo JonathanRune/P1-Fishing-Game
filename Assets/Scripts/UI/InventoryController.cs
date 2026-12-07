@@ -1,18 +1,40 @@
 using UnityEngine;
+using System.Linq;
+using TMPro;
 
 public class InventoryController : MonoBehaviour
 {
-    public GameObject inventoryPanel;   // parent with the Grid Layout Group
-    public GameObject itemPrefab;       // your existing fish card prefab (has FishIndexEntry)
+    public GameObject inventoryPanel;
+    public GameObject itemPrefab;
 
     [SerializeField] private FishDatabase AllFish;
-    [SerializeField] private FishPreview fishPreview; // click a fish to see details
-    [SerializeField] private GameObject inventoryUI;
-    public bool IsBlockingInput => inventoryUI.activeInHierarchy;
+    [SerializeField] private FishPreview fishPreview;
+
+    [Header("Sorting")]
+    [SerializeField] private TMP_Dropdown sortDropdown;
+
+    public enum SortType
+    {
+        Newest,
+        Oldest,
+        HighestRarity,
+        LowestRarity,
+        HighestWeight,
+        LowestWeight,
+        HighestValue,
+        LowestValue,
+        Name
+    }
+
+    private SortType currentSort = SortType.Newest;
 
     void OnEnable()
     {
         PlayerData.OnInventoryChanged += RefreshInventory;
+
+        if (sortDropdown != null)
+            sortDropdown.onValueChanged.AddListener(SetSort);
+
         RefreshInventory();
     }
 
@@ -20,8 +42,17 @@ public class InventoryController : MonoBehaviour
     {
         PlayerData.OnInventoryChanged -= RefreshInventory;
 
+        if (sortDropdown != null)
+            sortDropdown.onValueChanged.RemoveListener(SetSort);
+
         if (fishPreview != null)
             fishPreview.CloseImmediate();
+    }
+
+    public void SetSort(int index)
+    {
+        currentSort = (SortType)index;
+        RefreshInventory();
     }
 
     public void RefreshInventory()
@@ -33,19 +64,77 @@ public class InventoryController : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        // One card per caught fish
-        foreach (FishData fishData in PlayerData.Data.Inventory.Fish)
-        {
-            FishDefinition fishDefinition = AllFish.GetFish(fishData.ID);
-
-            if (fishDefinition == null)
+        // Get inventory data and corresponding definitions
+        var items = PlayerData.Data.Inventory.Fish
+            .Select(fish => new
             {
-                Debug.LogWarning($"No FishDefinition found for ID '{fishData.ID}'");
-                continue;
-            }
+                Data = fish,
+                Definition = AllFish.GetFish(fish.ID)
+            })
+            .Where(item => item.Definition != null);
 
-            GameObject item = Instantiate(itemPrefab, inventoryPanel.transform);
-            item.GetComponent<FishIndexEntry>().Setup(fishDefinition, true, fishPreview, fishData);
+        // Sort inventory
+        switch (currentSort)
+        {
+            case SortType.Newest:
+                items = items.Reverse();
+                break;
+
+            case SortType.Oldest:
+                break;
+
+            case SortType.HighestRarity:
+                items = items.OrderByDescending(
+                    item => item.Definition.Rarity);
+                break;
+
+            case SortType.LowestRarity:
+                items = items.OrderBy(
+                    item => item.Definition.Rarity);
+                break;
+
+            case SortType.HighestWeight:
+                items = items.OrderByDescending(
+                    item => item.Data.WEIGHT);
+                break;
+
+            case SortType.LowestWeight:
+                items = items.OrderBy(
+                    item => item.Data.WEIGHT);
+                break;
+
+            case SortType.HighestValue:
+                items = items.OrderByDescending(
+                    item => item.Definition.CalculatePrice(
+                        item.Data.WEIGHT));
+                break;
+
+            case SortType.LowestValue:
+                items = items.OrderBy(
+                    item => item.Definition.CalculatePrice(
+                        item.Data.WEIGHT));
+                break;
+
+            case SortType.Name:
+                items = items.OrderBy(
+                    item => item.Definition.FishName);
+                break;
+        }
+
+        // Generate sorted inventory cards
+        foreach (var fish in items)
+        {
+            GameObject item = Instantiate(
+                itemPrefab,
+                inventoryPanel.transform
+            );
+
+            item.GetComponent<FishIndexEntry>().Setup(
+                fish.Definition,
+                true,
+                fishPreview,
+                fish.Data
+            );
         }
     }
 }
