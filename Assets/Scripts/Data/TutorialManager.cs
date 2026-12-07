@@ -258,7 +258,7 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case "Conclusion2":
-                TextLabel.text = "This is where i leave you on your own";
+                TextLabel.text = "This is where I leave you on your own";
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
