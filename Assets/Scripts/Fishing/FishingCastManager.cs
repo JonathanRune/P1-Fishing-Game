@@ -149,6 +149,11 @@ public class FishingCastManager : MonoBehaviour
         // forhindrer at man fisker ved at klikke rundt i indekset
         if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
+        
+        if(oceanProximity.CanCast(PlayerMovement.transform.forward) && TutorialManager.AdvanceCondition == TutorialConditions.Shore)
+        {
+            TutorialManager.AdvanceTutorial(TutorialConditions.Shore);
+        }
 
         // samme input bruges til at kaste og trække linen ind
         if (interactAction.action.WasPressedThisFrame())
@@ -172,7 +177,7 @@ public class FishingCastManager : MonoBehaviour
         // tjekker om spilleren står tæt nok på kysten og vender væk fra øens midtpunkt
         if (oceanProximity == null || !oceanProximity.CanCast(PlayerMovement.transform.forward))
             yield break;
-
+        
         isCasting = true;
 
         PlayerMovement.StartCast();

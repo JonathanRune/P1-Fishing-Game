@@ -20,6 +20,7 @@ public class TutorialManager : MonoBehaviour
     public readonly string[] TutorialSteps =
     {
         "Greetings",
+        "Casting0",
         "Casting",
         "Waiting",
         "Catching0",
@@ -115,6 +116,12 @@ public class TutorialManager : MonoBehaviour
                 TextLabel.text = "Greetings, fisherman!";
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
+                break;
+            
+            case "Casting0":
+                TextLabel.text = "Go to the shore to begin fishing";
+                AdvanceCondition = TutorialConditions.Shore;
+                advanceText = "Go to the shore";
                 break;
 
             case "Casting":
@@ -291,5 +298,6 @@ public enum TutorialConditions
     ClickInventory,
     Booth,
     BoothClose,
-    Enter
+    Enter,
+    Shore
 }
