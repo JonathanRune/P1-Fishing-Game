@@ -14218,7 +14218,7 @@ MonoBehaviour:
   itemPrefab: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
   AllFish: {fileID: 11400000, guid: a8bfb52ebbfd6ed4a82ddda182456b09, type: 2}
   fishPreview: {fileID: 1657949086}
-  inventoryUI: {fileID: 1395421076}
+  sortDropdown: {fileID: 1690154067}
 --- !u!4 &1343118972
 Transform:
   m_ObjectHideFlags: 0
@@ -18952,13 +18952,28 @@ MonoBehaviour:
   m_MultiSelect: 0
   m_Options:
     m_Options:
-    - m_Text: Option A
+    - m_Text: Newest
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option B
+    - m_Text: Oldest
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option C
+    - m_Text: Highest Rarity
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Lowest Rarity
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Highest Weight
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Lowest Weight
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Highest Value
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Lowest Value
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
