@@ -96,6 +96,33 @@ public static class PlayerData
         NotifyInventoryChanged();
     }
 
+    public static int GetLuckUpgradePrice()
+    {
+        float luck = Data.luckMultiplier;
+
+        int x = Mathf.RoundToInt((luck - 1f) / 0.25f);
+
+        return Mathf.RoundToInt(10f * Mathf.Pow(1.25f, x));
+    }
+
+    public static int GetSpeedUpgradePrice()
+    {
+        float fishSpeed = Data.fishSpeedMultiplier;
+
+        int x = Mathf.RoundToInt((fishSpeed - 1f) / 0.25f);
+
+        return Mathf.RoundToInt(10f * Mathf.Pow(1.25f, x));
+    }
+
+    public static int GetCatchUpgradePrice()
+    {
+        float catchSpeed = Data.catchSpeedMultipler;
+
+        int x = Mathf.RoundToInt((catchSpeed - 1f) / 0.25f);
+
+        return Mathf.RoundToInt(10f * Mathf.Pow(1.25f, x));
+    }
+
     public static void AddFish(FishDefinition fish, float weight)
     {
         if (fish == null)
