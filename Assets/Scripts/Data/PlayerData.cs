@@ -123,6 +123,11 @@ public static class PlayerData
         return Mathf.RoundToInt(10f * Mathf.Pow(1.25f, x));
     }
 
+    public static bool CanAfford(float a, float b)
+    {
+        return a > b;
+    }
+
     public static void AddFish(FishDefinition fish, float weight)
     {
         if (fish == null)
