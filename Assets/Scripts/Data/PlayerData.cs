@@ -118,7 +118,7 @@ public static class PlayerData
     {
         float catchSpeed = Data.catchSpeedMultipler;
 
-        int x = Mathf.RoundToInt((catchSpeed - 1f) / 0.25f);
+        int x = Mathf.RoundToInt((catchSpeed - 0.05f) / 0.05f);
 
         return Mathf.RoundToInt(10f * Mathf.Pow(1.25f, x));
     }
