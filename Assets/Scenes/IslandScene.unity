@@ -4681,6 +4681,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1258549175}
     - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: tutorialManager
+      value: 
+      objectReference: {fileID: 1916380735}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
       propertyPath: InventoryController
       value: 
       objectReference: {fileID: 1343118971}
