@@ -9608,8 +9608,8 @@ MonoBehaviour:
   maxSpawnHorizontalDistance: 6
   arrivalDuration: 1.5
   retreatDuration: 1.5
-  minBiteTime: 3
-  maxBiteTime: 10
+  minBiteTime: 5
+  maxBiteTime: 25
   approachDuration: 3
 --- !u!114 &914916791
 MonoBehaviour:
@@ -13796,8 +13796,8 @@ MonoBehaviour:
   player: {fileID: 779089413}
   island: {fileID: 880672100}
   oceanAmbience: {fileID: 1315948266}
-  minVolume: 0.2
-  maxVolume: 0.5
+  minVolume: 0.5
+  maxVolume: 0.9
   islandShoreOffset: 10
   castingShoreOffset: 18
   maxCastAngle: 75
@@ -17254,6 +17254,10 @@ PrefabInstance:
       propertyPath: rotOffset.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2695469989071925810, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: fishingCastManager
+      value: 
+      objectReference: {fileID: 291053473}
     - target: {fileID: 2933390537289148315, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: ShapeModule.m_Scale.y
       value: 1
@@ -24211,7 +24215,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.65625006
+  m_Size: 0.65625
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
