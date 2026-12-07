@@ -211,8 +211,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -886,6 +886,7 @@ MonoBehaviour:
   fishIcon: {fileID: 4862363959532152328}
   fishName: {fileID: 3288520674828521549}
   fishRarity: {fileID: 3405338525324858351}
+  fishRarityBackdrop: {fileID: 3803465596904811389}
   fishWeight: {fileID: 11503160506577048}
   fishValue: {fileID: 6658595109819113615}
   sellButton: {fileID: 4871529218544113553}

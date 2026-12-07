@@ -11,15 +11,18 @@ public class TabController : MonoBehaviour
     {
         ActivateTab(0);
     }
+    
+    
+    
     public void ActivateTab(int tabNo)
     {
         for (int i = 0; i < pages.Length; i++)
         {
-            tabImages[i].color = Color.grey;
+            tabImages[i].color = Color.white;
             pages[i].SetActive(false);
         }
         pages[tabNo].SetActive(true);
-        tabImages[tabNo].color = Color.white;
+        tabImages[tabNo].color = tabImages[tabNo].color = new Color32(200, 200, 200, 255);
 
         if(tabNo == 1)
         {

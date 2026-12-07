@@ -850,9 +850,9 @@ MonoBehaviour:
   FishRarityLabel: {fileID: 429975887}
   FishImage: {fileID: 597621534}
   Paused: 1
-  StopAt: 10000
+  StopAt: 1000
   Reset: 0
-  ParallelRolls: 10000
+  ParallelRolls: 1000
 --- !u!1 &660510126
 GameObject:
   m_ObjectHideFlags: 0
