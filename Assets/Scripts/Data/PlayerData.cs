@@ -23,7 +23,7 @@ public static class PlayerData
     public const string FILENAME_SAVEDATA = "savedata.json";
 
     private static string SavePath =>
-        Path.Combine("Assets/SaveData", FILENAME_SAVEDATA);
+        Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
 
     public static SaveData Data = new SaveData();
 
@@ -165,11 +165,13 @@ public static class PlayerData
 
     public static void SaveGameData()
     {
+        Directory.CreateDirectory(Application.persistentDataPath);
+
         string json = JsonUtility.ToJson(Data, true);
 
         File.WriteAllText(SavePath, json);
 
-        //Debug.Log($"Game saved to: {SavePath}");
+        Debug.Log($"Game saved to: {SavePath}");
     }
 
     public static void LoadGameData()
