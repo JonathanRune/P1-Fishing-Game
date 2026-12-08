@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 1f83387539d22934d99f3a28063da3dc
   - enabled: 1
-    path: Assets/Scenes/FishingTestScene.unity
-    guid: 2dab1f6f24bb54199baabd9e76b9c001
+    path: Assets/Scenes/IslandScene.unity
+    guid: 2f7f74fec38da4484be7e5dd3e8437d2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
