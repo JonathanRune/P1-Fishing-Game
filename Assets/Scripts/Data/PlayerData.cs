@@ -169,14 +169,14 @@ public static class PlayerData
 
         File.WriteAllText(SavePath, json);
 
-        Debug.Log($"Game saved to: {SavePath}");
+        //Debug.Log($"Game saved to: {SavePath}");
     }
 
     public static void LoadGameData()
     {
         if (!File.Exists(SavePath))
         {
-            Debug.Log("No save file found. Creating new save.");
+            //Debug.Log("No save file found. Creating new save.");
 
             Data = new SaveData();
             SaveGameData();
@@ -192,7 +192,7 @@ public static class PlayerData
 
         SaveGameData();
 
-        Debug.Log("Game loaded.");
+        //Debug.Log("Game loaded.");
     }
 
     public static void AddCoins(int amount)
