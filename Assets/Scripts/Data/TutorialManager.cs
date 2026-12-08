@@ -17,6 +17,8 @@ public class TutorialManager : MonoBehaviour
 
     [SerializeField] private FishingCastManager castManager;
 
+    [SerializeField] private Canvas PlayerUI;
+
     public readonly string[] TutorialSteps =
     {
         "Greetings",
@@ -33,6 +35,7 @@ public class TutorialManager : MonoBehaviour
         "Index2",
         "Inventory0",
         "Inventory1",
+        "Inventory2",
         "FirstProfit0",
         "FirstProfit1",
         "FirstProfit2",
@@ -117,7 +120,7 @@ public class TutorialManager : MonoBehaviour
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
-            
+
             case "Casting0":
                 TextLabel.text = "Go to the shore to begin fishing";
                 AdvanceCondition = TutorialConditions.Shore;
@@ -157,7 +160,7 @@ public class TutorialManager : MonoBehaviour
             case "FirstCatch0":
                 TextLabel.text = "You caught it!";
                 AdvanceCondition = TutorialConditions.Click;
-                advanceText = "Left Click";
+                advanceText = "Space";
                 break;
 
             case "FirstCatch1":
@@ -197,6 +200,12 @@ public class TutorialManager : MonoBehaviour
                 advanceText = "Space";
                 break;
 
+            case "Inventory2":
+                TextLabel.text = "To close the inventory press TAB again";
+                AdvanceCondition = TutorialConditions.TAB;
+                advanceText = "Space";
+                break;
+
             case "FirstProfit0":
                 TextLabel.text = "Now lets go and make you rich! close the inventory and head towards the fisherman at the booth.";
                 AdvanceCondition = TutorialConditions.Booth;
@@ -214,31 +223,31 @@ public class TutorialManager : MonoBehaviour
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
-            
+
             case "FirstProfit3":
                 TextLabel.text = "Walk away from the fisherman to close the shop";
                 AdvanceCondition = TutorialConditions.BoothClose;
                 advanceText = "Walk away from shop";
                 break;
-            
+
             case "Radio0":
                 TextLabel.text = "Lastly theres the radio";
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
-            
+
             case "Radio1":
                 TextLabel.text = "Press the Enter key to open the radio";
                 AdvanceCondition = TutorialConditions.Enter;
                 advanceText = "Enter";
                 break;
-            
+
             case "Radio2":
                 TextLabel.text = "Here you change the Music genre and the volume however you desire";
                 AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
-            
+
             case "Radio3":
                 TextLabel.text = "Press Enter again to close the radio";
                 AdvanceCondition = TutorialConditions.Enter;
@@ -277,12 +286,16 @@ public class TutorialManager : MonoBehaviour
 
             case "End":
                 UI.enabled = false;
+                PlayerUI.enabled = true;
                 break;
         }
 
         if (CurrentStep != "End")
+        {
             TypeWrite(TextLabel.text);
             AdvanceLabel.text = advanceText;
+            PlayerUI.enabled = false;
+        }
     }
 }
 

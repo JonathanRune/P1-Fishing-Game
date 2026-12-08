@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
+using DG.Tweening;
 
 [System.Serializable]
 public class RadioStation
@@ -41,10 +42,12 @@ public class RadioManager : MonoBehaviour
 
     [SerializeField] private TMP_Text PlayingSong;
     [SerializeField] private TMP_Text UpNext;
+    [SerializeField] private Image UpNextBackdrop;
     [SerializeField] private float upNextTime = 5f;
 
     private int currentStationIndex;
     private bool isRadioOpen;
+
     public bool IsBlockingInput => isRadioOpen;
 
     [Header("Audio")]
@@ -53,6 +56,20 @@ public class RadioManager : MonoBehaviour
     private float targetVolume;
     private float fadeTimer;
     private bool isFadingIn;
+
+    [Header("Carousel Animation")]
+    [SerializeField] private RectTransform previousStationPanel;
+    [SerializeField] private RectTransform currentStationPanel;
+    [SerializeField] private RectTransform nextStationPanel;
+
+    [SerializeField] private float slideDuration = 0.3f;
+
+    private Vector2 previousPosition;
+    private Vector2 currentPosition;
+    private Vector2 nextPosition;
+
+    private bool isAnimating;
+    private Sequence carouselSequence;
 
     private void Start()
     {
@@ -83,6 +100,11 @@ public class RadioManager : MonoBehaviour
             currentStationIndex = 0;
 
         currentStation = stations[currentStationIndex];
+
+        // Cache original carousel positions.
+        previousPosition = previousStationPanel.anchoredPosition;
+        currentPosition = currentStationPanel.anchoredPosition;
+        nextPosition = nextStationPanel.anchoredPosition;
 
         UpdateStationUI();
         PlaySong();
@@ -126,14 +148,130 @@ public class RadioManager : MonoBehaviour
             PreviousStation();
     }
 
+    private void AnimateStation(int direction)
+    {
+        if (isAnimating || stations.Count <= 1)
+            return;
+
+        isAnimating = true;
+
+        int targetIndex =
+            (currentStationIndex + direction + stations.Count)
+            % stations.Count;
+
+        Vector2 leftExit =
+            previousPosition - (currentPosition - previousPosition);
+
+        Vector2 rightExit =
+            nextPosition + (nextPosition - currentPosition);
+
+        RectTransform outgoingPanel = direction > 0
+            ? previousStationPanel
+            : nextStationPanel;
+
+        RectTransform incomingPanel = direction > 0
+            ? nextStationPanel
+            : previousStationPanel;
+
+        Vector2 exitPosition = direction > 0
+            ? leftExit
+            : rightExit;
+
+        Vector2 entryPosition = direction > 0
+            ? rightExit
+            : leftExit;
+
+        Vector2 sidePosition = direction > 0
+            ? previousPosition
+            : nextPosition;
+
+        Vector2 destination = direction > 0
+            ? nextPosition
+            : previousPosition;
+
+        int newStationIndex =
+            (targetIndex + direction + stations.Count)
+            % stations.Count;
+
+        carouselSequence = DOTween.Sequence();
+
+        // Move current station towards the side.
+        carouselSequence.Join(
+            currentStationPanel
+                .DOAnchorPos(sidePosition, slideDuration)
+                .SetEase(Ease.Linear)
+        );
+
+        // Move the selected station towards the centre.
+        carouselSequence.Join(
+            incomingPanel
+                .DOAnchorPos(currentPosition, slideDuration)
+                .SetEase(Ease.Linear)
+        );
+
+        // Move the outgoing station out, wrap it, and bring it back.
+        Sequence wrapSequence = DOTween.Sequence();
+
+        wrapSequence.Append(
+            outgoingPanel
+                .DOAnchorPos(exitPosition, slideDuration * 0.5f)
+                .SetEase(Ease.Linear)
+        );
+
+        wrapSequence.AppendCallback(() =>
+        {
+            outgoingPanel.anchoredPosition = entryPosition;
+
+            RadioStation newStation = stations[newStationIndex];
+
+            if (direction > 0)
+            {
+                previousCover.sprite = newStation.stationCover;
+                PreviousNameText.text = newStation.stationName;
+            }
+            else
+            {
+                nextCover.sprite = newStation.stationCover;
+                NextNameText.text = newStation.stationName;
+            }
+        });
+
+        wrapSequence.Append(
+            outgoingPanel
+                .DOAnchorPos(destination, slideDuration * 0.5f)
+                .SetEase(Ease.Linear)
+        );
+
+        carouselSequence.Join(wrapSequence);
+
+        carouselSequence.OnComplete(() =>
+        {
+            ChangeStation(targetIndex);
+            ResetCarouselPositions();
+
+            isAnimating = false;
+        });
+    }
+
+    private void ResetCarouselPositions()
+    {
+        previousStationPanel.anchoredPosition = previousPosition;
+        currentStationPanel.anchoredPosition = currentPosition;
+        nextStationPanel.anchoredPosition = nextPosition;
+    }
+
     public RadioStation GetChannelByName(string name)
     {
-        return stations.Find(station => station.stationName == name);
+        return stations.Find(
+            station => station.stationName == name
+        );
     }
 
     public int GetChannelIndexByName(string name)
     {
-        return stations.FindIndex(station => station.stationName == name);
+        return stations.FindIndex(
+            station => station.stationName == name
+        );
     }
 
     private List<AudioClip> GetValidSongs()
@@ -214,8 +352,6 @@ public class RadioManager : MonoBehaviour
         AudioClip currentSong = validSongs[currentSongIndex];
 
         PlayingSong.text = currentSong.name;
-
-        // Only show UpNext when the current song is nearly finished.
         UpNext.text = "";
     }
 
@@ -224,11 +360,13 @@ public class RadioManager : MonoBehaviour
         if (radioSource.clip == null || currentStation == null)
             return;
 
-        float timeRemaining = radioSource.clip.length - radioSource.time;
+        float timeRemaining =
+            radioSource.clip.length - radioSource.time;
 
         if (timeRemaining > upNextTime)
         {
             UpNext.text = "";
+            UpNextBackdrop.enabled = false;
             return;
         }
 
@@ -237,8 +375,10 @@ public class RadioManager : MonoBehaviour
         if (validSongs.Count == 0)
             return;
 
-        int nextIndex = (currentSongIndex + 1) % validSongs.Count;
+        int nextIndex =
+            (currentSongIndex + 1) % validSongs.Count;
 
+        UpNextBackdrop.enabled = true;
         UpNext.text = $"Up next: {validSongs[nextIndex].name}";
     }
 
@@ -247,9 +387,12 @@ public class RadioManager : MonoBehaviour
         if (stations.Count == 0)
             return;
 
-        int nextIndex = (currentStationIndex + 1) % stations.Count;
+        int nextIndex =
+            (currentStationIndex + 1) % stations.Count;
+
         int previousIndex =
-            (currentStationIndex - 1 + stations.Count) % stations.Count;
+            (currentStationIndex - 1 + stations.Count)
+            % stations.Count;
 
         currentStation = stations[currentStationIndex];
 
@@ -280,7 +423,9 @@ public class RadioManager : MonoBehaviour
         currentStationIndex = index;
         currentStation = stations[currentStationIndex];
 
-        PlayerData.SetRadioChannelName(currentStation.stationName);
+        PlayerData.SetRadioChannelName(
+            currentStation.stationName
+        );
 
         UpdateStationUI();
         PlaySong();
@@ -288,13 +433,20 @@ public class RadioManager : MonoBehaviour
 
     private void ToggleRadio()
     {
+        if (isAnimating)
+            return;
+
         if (!isRadioOpen &&
             (shopControllerIsOpen() ||
-             (fishIndexController != null && fishIndexController.IsBlockingInput)))
+             (fishIndexController != null &&
+              fishIndexController.IsBlockingInput)))
             return;
 
         isRadioOpen = !isRadioOpen;
-        tutorialManager.AdvanceTutorial(TutorialConditions.Enter);
+
+        tutorialManager.AdvanceTutorial(
+            TutorialConditions.Enter
+        );
 
         if (radioUI != null)
             radioUI.SetActive(isRadioOpen);
@@ -308,28 +460,18 @@ public class RadioManager : MonoBehaviour
 
     private bool shopControllerIsOpen()
     {
-        return ShopController != null && ShopController.IsBlockingInput;
+        return ShopController != null &&
+               ShopController.IsBlockingInput;
     }
 
     public void NextStation()
     {
-        if (stations.Count == 0)
-            return;
-
-        int nextIndex = (currentStationIndex + 1) % stations.Count;
-
-        ChangeStation(nextIndex);
+        AnimateStation(1);
     }
 
     public void PreviousStation()
     {
-        if (stations.Count == 0)
-            return;
-
-        int previousIndex =
-            (currentStationIndex - 1 + stations.Count) % stations.Count;
-
-        ChangeStation(previousIndex);
+        AnimateStation(-1);
     }
 
     private void SetVolume(float volume)
@@ -346,5 +488,7 @@ public class RadioManager : MonoBehaviour
     {
         if (volumeSlider != null)
             volumeSlider.onValueChanged.RemoveListener(SetVolume);
+
+        carouselSequence?.Kill();
     }
 }
