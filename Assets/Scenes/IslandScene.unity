@@ -3149,7 +3149,6 @@ GameObject:
   - component: {fileID: 307319627}
   - component: {fileID: 307319629}
   - component: {fileID: 307319628}
-  - component: {fileID: 323403055}
   - component: {fileID: 323403054}
   m_Layer: 0
   m_Name: BuyBackdrop
@@ -3378,14 +3377,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 32.1
---- !u!222 &323403055
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 307319626}
-  m_CullTransparentMesh: 1
 --- !u!1 &328290075
 GameObject:
   m_ObjectHideFlags: 0
@@ -3715,9 +3706,9 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -6577,9 +6568,9 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -8152,8 +8143,8 @@ RectTransform:
   m_GameObject: {fileID: 799353811}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.12, y: 2.12, z: 2.12}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 106775480}
   - {fileID: 433899563}
@@ -8163,10 +8154,10 @@ RectTransform:
   - {fileID: 1731669458}
   m_Father: {fileID: 338647101}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -182.7, y: -159.8}
-  m_SizeDelta: {x: 425.6, y: 122.4}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 471, y: 155}
+  m_SizeDelta: {x: 425.59998, y: 122.399994}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &799353813
 MonoBehaviour:
@@ -22583,17 +22574,17 @@ RectTransform:
   m_GameObject: {fileID: 1879086507}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3655, y: 0.3655, z: 0.3655}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2030786822}
   - {fileID: 785304655}
   - {fileID: 1521950544}
   m_Father: {fileID: 596901929}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -494.8746, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: -264, y: -332}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1887554016
@@ -22807,6 +22798,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   interactAction: {fileID: 7932704631581407715, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   TutorialManager: {fileID: 1916380735}
+  doubleClickTime: 0.3
 --- !u!4 &1916380734
 Transform:
   m_ObjectHideFlags: 0
@@ -23382,27 +23374,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1940130020}
-    - targetCorrespondingSourceObject: {fileID: 5316405562632267241, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1940130019}
   m_SourcePrefab: {fileID: 100100000, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
 --- !u!224 &1940130017 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6832665804357130168, guid: b7bb9d6f68d644e84a2621a70a377bc9, type: 3}
   m_PrefabInstance: {fileID: 1940130016}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1940130019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1143974053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d504a9531f149b642be37775d9815af9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
 --- !u!114 &1940130020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25096,8 +25073,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1643760214}
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
-  m_Value: 1.0000002
-  m_Size: 0.65625006
+  m_Value: 1
+  m_Size: 0.65625
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
