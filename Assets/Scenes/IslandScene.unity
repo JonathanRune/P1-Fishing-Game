@@ -5876,6 +5876,18 @@ PrefabInstance:
       propertyPath: previousStationPanel
       value: 
       objectReference: {fileID: 1588857806}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: stations.Array.data[2].stationName
+      value: Sea Jazz
+      objectReference: {fileID: 0}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: stations.Array.data[0].stationCover
+      value: 
+      objectReference: {fileID: -1394055238120243663, guid: 04260f0c87390c24888c17e0d3351f1b, type: 3}
+    - target: {fileID: 6811806183464488320, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
+      propertyPath: stations.Array.data[2].stationCover
+      value: 
+      objectReference: {fileID: 626595488292488615, guid: 87647c7bbd9774d41bf07d62012a5e8d, type: 3}
     - target: {fileID: 7512530914253783221, guid: 8ae379ac2dd5aed42bb4a5746474697b, type: 3}
       propertyPath: m_Color.b
       value: 0.4264151
@@ -13094,6 +13106,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 988264945}
   m_CullTransparentMesh: 1
+--- !u!1 &999947762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999947763}
+  m_Layer: 0
+  m_Name: ------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &999947763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999947762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.12614, y: 0.7525, z: -9.63632}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1000860173 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 66b384ca60f24cd41b36c474cad18a31, type: 3}
@@ -31255,27 +31298,28 @@ SceneRoots:
   m_Roots:
   - {fileID: 1543935146}
   - {fileID: 407830104}
-  - {fileID: 868222815}
-  - {fileID: 1919459237}
-  - {fileID: 1512633422}
-  - {fileID: 291053472}
-  - {fileID: 914916792}
-  - {fileID: 363879328}
-  - {fileID: 1666806454}
-  - {fileID: 85942156}
-  - {fileID: 1136228564}
-  - {fileID: 389727152}
-  - {fileID: 450471687}
-  - {fileID: 1843439247}
-  - {fileID: 1064250920}
-  - {fileID: 1916380734}
-  - {fileID: 1343118972}
-  - {fileID: 596901929}
-  - {fileID: 338647101}
-  - {fileID: 1395421083}
-  - {fileID: 1820712325}
-  - {fileID: 1274934960}
   - {fileID: 1812552451}
   - {fileID: 1258549170}
   - {fileID: 302303681}
   - {fileID: 2056323950}
+  - {fileID: 868222815}
+  - {fileID: 1919459237}
+  - {fileID: 1512633422}
+  - {fileID: 1136228564}
+  - {fileID: 999947763}
+  - {fileID: 291053472}
+  - {fileID: 914916792}
+  - {fileID: 363879328}
+  - {fileID: 1064250920}
+  - {fileID: 1916380734}
+  - {fileID: 1343118972}
+  - {fileID: 596901929}
+  - {fileID: 1820712325}
+  - {fileID: 85942156}
+  - {fileID: 389727152}
+  - {fileID: 450471687}
+  - {fileID: 1666806454}
+  - {fileID: 1843439247}
+  - {fileID: 338647101}
+  - {fileID: 1395421083}
+  - {fileID: 1274934960}
