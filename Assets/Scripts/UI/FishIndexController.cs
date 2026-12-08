@@ -76,8 +76,10 @@ public class FishIndexController : MonoBehaviour
             return;
         }
 
+        
+
         // åbner og lukker indekset med tab
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.TAB);
             Toggle();

@@ -135,7 +135,7 @@ public class RadioManager : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
             ToggleRadio();
 
         if (!isRadioOpen)
