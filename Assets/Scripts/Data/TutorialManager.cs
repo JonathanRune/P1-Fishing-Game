@@ -159,7 +159,7 @@ public class TutorialManager : MonoBehaviour
 
             case "FirstCatch0":
                 TextLabel.text = "You caught it!";
-                AdvanceCondition = TutorialConditions.Click;
+                AdvanceCondition = TutorialConditions.SpaceBar;
                 advanceText = "Space";
                 break;
 
