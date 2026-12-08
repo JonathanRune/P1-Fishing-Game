@@ -153,6 +153,7 @@ public class FishingCastManager : MonoBehaviour
         if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
 
+        
         if (oceanProximity.CanCast(PlayerMovement.transform.forward) && TutorialManager.AdvanceCondition == TutorialConditions.Shore)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.Shore);
