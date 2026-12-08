@@ -17348,6 +17348,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: -45
       objectReference: {fileID: 0}
+    - target: {fileID: 1337591690268408081, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 2006179243925649005, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1.0416667
@@ -17356,6 +17360,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.0416667
       objectReference: {fileID: 0}
+    - target: {fileID: 2551907696094840426, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 2695469989071925810, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -17632,6 +17640,10 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 649438781}
+    - target: {fileID: 4433664469712938452, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 4782865607879827602, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -17772,6 +17784,10 @@ PrefabInstance:
       propertyPath: 'm_Bones.Array.data[27]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5898484045925098754, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 6016307725085242006, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_RootBone
       value: 
@@ -17888,6 +17904,10 @@ PrefabInstance:
       propertyPath: 'm_Bones.Array.data[27]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6843911219779015103, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 6996715313528846260, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.809615e-14
@@ -18028,6 +18048,10 @@ PrefabInstance:
       propertyPath: 'm_Bones.Array.data[27]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8196744953191720770, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 50949f7a5510a1c48b33dba86a37bb63, type: 2}
     - target: {fileID: 8397757144112169637, guid: addac166fc43a3b4eb12e210725f6c2f, type: 3}
       propertyPath: m_RootBone
       value: 
@@ -25074,7 +25098,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.65625
+  m_Size: 0.65625006
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
