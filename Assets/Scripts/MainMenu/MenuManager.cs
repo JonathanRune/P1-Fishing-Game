@@ -1,7 +1,7 @@
-
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public enum MenuStates
 {
@@ -69,5 +69,15 @@ public class MenuManager : MonoBehaviour
             Cycle();
             Debug.Log($"Switching state to {currentState}");
         }
+    }
+    
+    public void PlayGame()
+    {
+        SceneManager.LoadSceneAsync(1);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
