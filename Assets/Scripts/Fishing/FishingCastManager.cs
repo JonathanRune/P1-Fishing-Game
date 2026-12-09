@@ -69,7 +69,7 @@ public class FishingCastManager : MonoBehaviour
     // fortæller andre scripts om spilleren venter på at en fisk bider
     public bool WaitingForFish => isCast && !minigameActive && !isReeling;
     public bool FishMinigameActive => minigameActive;
-    
+
     // fortæller hook'en hvilken orientering den skal have
     public bool IsLineCast => isCast && !isReeling;
 
@@ -152,8 +152,9 @@ public class FishingCastManager : MonoBehaviour
         // forhindrer at man fisker ved at klikke rundt i indekset
         if (CanOpenFishIndex && fishIndexController != null && fishIndexController.IsBlockingInput)
             return;
-        
-        if(oceanProximity.CanCast(PlayerMovement.transform.forward) && TutorialManager.AdvanceCondition == TutorialConditions.Shore)
+
+
+        if (oceanProximity.CanCast(PlayerMovement.transform.forward) && TutorialManager.AdvanceCondition == TutorialConditions.Shore)
         {
             TutorialManager.AdvanceTutorial(TutorialConditions.Shore);
         }
@@ -180,7 +181,7 @@ public class FishingCastManager : MonoBehaviour
         // tjekker om spilleren står tæt nok på kysten og vender væk fra øens midtpunkt
         if (oceanProximity == null || !oceanProximity.CanCast(PlayerMovement.transform.forward))
             yield break;
-        
+
         isCasting = true;
 
         PlayerMovement.StartCast();
@@ -443,8 +444,11 @@ public class FishingCastManager : MonoBehaviour
         isClosingUI = true;
 
         // forhindrer usynligt ui i at blokere museklik
-        fishCanvasGroup.interactable = false;
-        fishCanvasGroup.blocksRaycasts = false;
+        if (fishCanvasGroup != null)
+        {
+            fishCanvasGroup.interactable = false;
+            fishCanvasGroup.blocksRaycasts = false;
+        }
 
         uiAnimation = DOTween.Sequence();
 

@@ -137,6 +137,11 @@ public class ShopController : MonoBehaviour
         {
             Close();
         }
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Close();
+        }
     }
 
     public void Toggle()
