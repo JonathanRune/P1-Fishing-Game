@@ -5458,8 +5458,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1573970680}
   m_HandleRect: {fileID: 1573970679}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.83069617
+  m_Value: 0.99999964
+  m_Size: 0.8306961
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -28568,7 +28568,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1643760213}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.65625006
+  m_Size: 0.65625
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -30151,6 +30151,8 @@ GameObject:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1136228564}
+  - {fileID: 999947763}
   - {fileID: 5846720340651746389}
   - {fileID: 407830104}
   - {fileID: 1812552451}
@@ -30160,8 +30162,6 @@ SceneRoots:
   - {fileID: 868222815}
   - {fileID: 1919459237}
   - {fileID: 1512633422}
-  - {fileID: 1136228564}
-  - {fileID: 999947763}
   - {fileID: 291053472}
   - {fileID: 914916792}
   - {fileID: 363879328}
