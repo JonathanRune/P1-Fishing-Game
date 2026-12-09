@@ -17,8 +17,7 @@ public class Changescene : MonoBehaviour
         
         if (isNear == true)
         { 
-            Debug.Log("ur Close");
-            if (Input.GetKey(KeyCode.E))
+            if (Input.GetKey(KeyCode.T))
             {
                 Debug.Log("changed scene to: " + sceneName);
                 SceneManager.LoadScene(sceneName:sceneName);
