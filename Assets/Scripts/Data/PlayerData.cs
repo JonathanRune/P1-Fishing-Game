@@ -16,12 +16,12 @@ public class SaveData
     public string radioChannelName = "Nova Radio";
     public float MusicVolume = 0.25f;
     public List<string> DiscoveredFih = new List<string>();
+    public List<ScenePositionData> ScenePositions = new List<ScenePositionData>();
 }
 
 public static class PlayerData
 {
     public const string FILENAME_SAVEDATA = "savedata.json";
-
     private static string SavePath =>
         Path.Combine(Application.persistentDataPath, FILENAME_SAVEDATA);
 
@@ -371,5 +371,42 @@ public static class PlayerData
         Data.catchSpeedMultipler = 0.3f;
         SaveGameData();
         return true;
+    }
+
+    public static void SaveScenePosition(
+    string sceneName,
+    Transform player,
+    Transform camera)
+    {
+        ScenePositionData scene = Data.ScenePositions.Find(
+            s => s.SceneName == sceneName
+        );
+
+        if (scene == null)
+        {
+            scene = new ScenePositionData();
+            scene.SceneName = sceneName;
+
+            Data.ScenePositions.Add(scene);
+        }
+
+        scene.Position = player.position;
+        scene.Rotation = player.rotation;
+
+        if (camera != null)
+        {
+            scene.CameraPosition = camera.position;
+            scene.CameraRotation = camera.rotation;
+            scene.HasCameraData = true;
+        }
+
+        SaveGameData();
+    }
+
+    public static ScenePositionData GetScenePosition(string sceneName)
+    {
+        return Data.ScenePositions.Find(
+            s => s.SceneName == sceneName
+        );
     }
 }

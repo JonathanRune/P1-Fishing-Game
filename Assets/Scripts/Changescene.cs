@@ -1,28 +1,36 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+
 public class Changescene : MonoBehaviour
-{ 
+{
     public Transform boat;
     public GameObject player;
+    public Transform playerCamera;
+
     public string sceneName;
-    private float distance;
     public float maxDistance = 5f;
-    
-    void FixedUpdate()
-    { 
-        distance = Vector3.Distance(boat.transform.position, player.transform.position);
-        bool isNear = distance <= maxDistance;
-        
-        if (isNear == true)
-        { 
-            if (Input.GetKey(KeyCode.T))
-            {
-                Debug.Log("changed scene to: " + sceneName);
-                SceneManager.LoadScene(sceneName:sceneName);
-            }
+
+    private void Update()
+    {
+        float distance = Vector3.Distance(
+            boat.position,
+            player.transform.position
+        );
+
+        if (distance > maxDistance)
+            return;
+
+        if (Keyboard.current != null &&
+            Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            PlayerData.SaveScenePosition(
+                SceneManager.GetActiveScene().name,
+                player.transform,
+                playerCamera
+            );
+
+            LoadingScreen.LoadScene(sceneName);
         }
     }
-
 }

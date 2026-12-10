@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
+using DG.Tweening;
 
 public enum MenuStates
 {
@@ -31,6 +33,9 @@ public class MenuManager : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         SetState(InitialState);
     }
 
@@ -70,10 +75,10 @@ public class MenuManager : MonoBehaviour
             Debug.Log($"Switching state to {currentState}");
         }
     }
-    
+
     public void PlayGame()
     {
-        SceneManager.LoadSceneAsync(1);
+        LoadingScreen.LoadScene(1);
     }
 
     public void QuitGame()
