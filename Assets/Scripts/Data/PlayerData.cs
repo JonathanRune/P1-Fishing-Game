@@ -125,7 +125,7 @@ public static class PlayerData
 
     public static bool CanAfford(float a, float b)
     {
-        return a > b;
+        return a >= b;
     }
 
     public static void AddFish(FishDefinition fish, float weight)
