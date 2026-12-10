@@ -18,14 +18,13 @@ public class FishDatabase : ScriptableObject
     [SerializeField]
     private List<RarityWeight> RarityWeights = new List<RarityWeight>
     {
-        new RarityWeight { Rarity = FishRarity.Common, Weight = 50f },
-        new RarityWeight { Rarity = FishRarity.Uncommon, Weight = 29f },
-        new RarityWeight { Rarity = FishRarity.Rare, Weight = 15f },
-        new RarityWeight { Rarity = FishRarity.Epic, Weight = 5f },
-        new RarityWeight { Rarity = FishRarity.Legendary, Weight = 1f },
-        new RarityWeight { Rarity = FishRarity.Mythic, Weight = 0.1f }
+        new RarityWeight { Rarity = FishRarity.Common,    Weight = 50f,  LuckMultiplier = 0f },
+        new RarityWeight { Rarity = FishRarity.Uncommon,  Weight = 29f,  LuckMultiplier = 0.1f },
+        new RarityWeight { Rarity = FishRarity.Rare,      Weight = 15f,  LuckMultiplier = 0.2f },
+        new RarityWeight { Rarity = FishRarity.Epic,      Weight = 5f,   LuckMultiplier = 0.3f },
+        new RarityWeight { Rarity = FishRarity.Legendary, Weight = 1f,   LuckMultiplier = 0.4f },
+        new RarityWeight { Rarity = FishRarity.Mythic,    Weight = 0.1f, LuckMultiplier = 0.5f }
     };
-
 
     public FishDefinition GetRandomFishFromRarity(float luckBoost = 1f)
     {

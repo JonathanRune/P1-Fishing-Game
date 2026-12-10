@@ -2,76 +2,200 @@ using UnityEngine;
 
 public class OceanProximity : MonoBehaviour
 {
+    [Header("References")]
     public Transform player;
-    public GameObject island;
-    private MeshCollider islandCollider;
     public AudioSource oceanAmbience;
+
+    [Header("Detection")]
+    public LayerMask landLayer;
+    public LayerMask waterLayer;
+    public float raycastHeight = 20f;
+    public float raycastDistance = 50f;
+    public float sampleSpacing = 0.5f;
+
+    [Header("Ocean Ambience")]
     public float minVolume = 0.2f;
     public float maxVolume = 0.6f;
-    public float islandShoreOffset = 3f;
+    public float ambienceDistance = 15f;
+    public float volumeTransitionSpeed = 5f;
 
     [Header("Fishing")]
     public float castingShoreOffset = 3f;
-    [Range(0f, 89f)] public float maxCastAngle = 75f;
+
+    [Range(0f, 89f)]
+    public float maxCastAngle = 75f;
+
+    [Header("Performance")]
+    public int detectionDirections = 16;
+    public float updateInterval = 0.2f;
+
+    private float updateTimer;
+    private float targetVolume;
+    private float shoreDistance;
+    private Vector3 shoreDirection;
 
     void Start()
     {
         if (player == null)
-            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+            player = GameObject
+                .FindGameObjectWithTag("Player")?.transform;
 
         if (oceanAmbience == null)
-            oceanAmbience = GameObject.Find("Ocean Ambience")?.GetComponent<AudioSource>();
+            oceanAmbience = GameObject
+                .Find("Ocean Ambience")
+                ?.GetComponent<AudioSource>();
 
-        if (island != null)
-            islandCollider = island.GetComponent<MeshCollider>();
-    }
-
-    // bruger samme beregning af øens radius, men med forskellige offsets
-    private bool TryGetIslandDistance(float shoreOffset, out Vector3 outward, out float radius)
-    {
-        outward = Vector3.zero;
-        radius = 0f;
-
-        if (islandCollider == null || player == null)
-            return false;
-
-        Bounds bounds = islandCollider.bounds;
-        Vector2 islandExtents = new Vector2(bounds.extents.x, bounds.extents.z);
-        radius = Mathf.Max(0.01f, islandExtents.magnitude - shoreOffset);
-
-        // retningen fra øens midtpunkt til spilleren uden højdeforskellen
-        outward = player.position - bounds.center;
-        outward.y = 0f;
-        return true;
+        targetVolume = minVolume;
+        shoreDistance = float.PositiveInfinity;
     }
 
     void Update()
     {
-        if (oceanAmbience == null || !TryGetIslandDistance(islandShoreOffset, out Vector3 outward, out float radius))
+        if (player == null)
             return;
 
-        float proximity = Mathf.Clamp01(outward.magnitude / radius);
-        oceanAmbience.volume = Mathf.Lerp(minVolume, maxVolume, proximity);
+        updateTimer += Time.deltaTime;
+
+        if (updateTimer >= updateInterval)
+        {
+            updateTimer = 0f;
+
+            UpdateShoreDistance();
+
+            float proximity = 1f - Mathf.Clamp01(
+                shoreDistance / ambienceDistance
+            );
+
+            targetVolume = Mathf.Lerp(
+                minVolume,
+                maxVolume,
+                proximity
+            );
+        }
+
+        if (oceanAmbience != null)
+        {
+            oceanAmbience.volume = Mathf.Lerp(
+                oceanAmbience.volume,
+                targetVolume,
+                Time.deltaTime * volumeTransitionSpeed
+            );
+        }
+    }
+
+    private bool IsWater(Vector3 position)
+    {
+        Vector3 origin = position + Vector3.up * raycastHeight;
+
+        if (Physics.Raycast(
+            origin,
+            Vector3.down,
+            out RaycastHit hit,
+            raycastDistance,
+            landLayer | waterLayer,
+            QueryTriggerInteraction.Collide))
+        {
+            bool isWater = (waterLayer.value &
+                (1 << hit.collider.gameObject.layer)) != 0;
+
+            Debug.DrawRay(
+                origin,
+                Vector3.down * hit.distance,
+                isWater ? Color.green : Color.red,
+                updateInterval
+            );
+
+            return isWater;
+        }
+
+        Debug.DrawRay(
+            origin,
+            Vector3.down * raycastDistance,
+            Color.yellow,
+            updateInterval
+        );
+
+        return false;
+    }
+
+    private void UpdateShoreDistance()
+    {
+        shoreDistance = float.PositiveInfinity;
+        shoreDirection = Vector3.zero;
+
+        for (int i = 0; i < detectionDirections; i++)
+        {
+            float angle =
+                i * 360f / detectionDirections;
+
+            Vector3 direction =
+                Quaternion.Euler(0f, angle, 0f)
+                * Vector3.forward;
+
+            for (float distance = sampleSpacing;
+                distance <= ambienceDistance;
+                distance += sampleSpacing)
+            {
+                if (distance >= shoreDistance)
+                    break;
+
+                Vector3 samplePosition =
+                    player.position + direction * distance;
+
+                if (IsWater(samplePosition))
+                {
+                    shoreDistance = distance;
+                    shoreDirection = direction;
+                    break;
+                }
+            }
+        }
     }
 
     public bool CanCast(Vector3 castDirection)
     {
-        if (!TryGetIslandDistance(castingShoreOffset, out Vector3 outward, out float radius))
+        if (player == null)
             return false;
 
-        // spilleren skal mindst være ved fiskeriets egen radius
-        if (outward.magnitude < radius)
+        // Update immediately when attempting to cast.
+        UpdateShoreDistance();
+
+        // Player must be close enough to the shoreline.
+        if (shoreDistance > castingShoreOffset)
             return false;
 
-        // ignorerer højden, så spilleren kun vurderes i forhold til øens retning
         castDirection.y = 0f;
+
         if (castDirection.sqrMagnitude < 0.000001f)
             return false;
 
-        // dot product er 1 når retningerne er ens og -1 når de er modsatte
-        float alignment = Vector3.Dot(outward.normalized, castDirection.normalized);
-        float minimumAlignment = Mathf.Cos(maxCastAngle * Mathf.Deg2Rad);
+        castDirection.Normalize();
 
-        return alignment >= minimumAlignment;
+        // Check the direction relative to the nearest shore.
+        float alignment = Vector3.Dot(
+            shoreDirection,
+            castDirection
+        );
+
+        float minimumAlignment = Mathf.Cos(
+            maxCastAngle * Mathf.Deg2Rad
+        );
+
+        if (alignment < minimumAlignment)
+            return false;
+
+        // Check whether the casting direction reaches water.
+        for (float distance = sampleSpacing;
+            distance <= castingShoreOffset;
+            distance += sampleSpacing)
+        {
+            Vector3 samplePosition =
+                player.position + castDirection * distance;
+
+            if (IsWater(samplePosition))
+                return true;
+        }
+
+        return false;
     }
 }
