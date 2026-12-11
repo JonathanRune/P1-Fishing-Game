@@ -6147,6 +6147,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6093592463355912122, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
+    - target: {fileID: -4683669308469848369, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
+    - target: {fileID: -1806680513116206669, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
+    - target: {fileID: -1461304994638716399, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
+    - target: {fileID: -804731622281664130, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
+    - target: {fileID: -678588488315902003, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
     - target: {fileID: 919132149155446097, guid: c58a4df1fb2a8174e99dd66cc669c3cc, type: 3}
       propertyPath: m_Name
       value: Shop + Script
@@ -8849,8 +8873,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1749144760}
   m_HandleRect: {fileID: 1749144759}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.65624994
+  m_Value: 1.0000002
+  m_Size: 0.65625006
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -16721,6 +16745,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: f7a9250b8a0fc844bb7080a3bbbbd66c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa2d7b39ae45062498bfb625f28529cd, type: 2}
     - target: {fileID: 919132149155446097, guid: f7a9250b8a0fc844bb7080a3bbbbd66c, type: 3}
       propertyPath: m_Name
       value: Rock
@@ -27147,8 +27175,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 376646235}
   m_HandleRect: {fileID: 376646234}
   m_Direction: 2
-  m_Value: 0.99999964
-  m_Size: 0.83069605
+  m_Value: 1.0000004
+  m_Size: 0.83069617
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
