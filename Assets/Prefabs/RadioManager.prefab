@@ -1761,11 +1761,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: c325bc95a2e256c49aa0872f9d4d9be8, type: 3}
     - {fileID: 8300000, guid: c55cfde0d26353d429ad37ee79b84ee9, type: 3}
     - {fileID: 8300000, guid: b6d76fc15b51ae448ab3fcc9f44ee56f, type: 3}
-    stationCover: {fileID: -2943616834626684525, guid: c33fdd67b283d5846940ac291a7abd1c, type: 3}
+    stationCover: {fileID: -1394055238120243663, guid: 04260f0c87390c24888c17e0d3351f1b, type: 3}
   - stationName: Lofi Radio
     songs:
     - {fileID: 8300000, guid: 664e42ce037731343a755687cc9b843f, type: 3}
-    stationCover: {fileID: 8004385068472565072, guid: c1ee20fbfa6fd2f48b3b1ae5d35ee243, type: 3}
+    stationCover: {fileID: 5909719763948151614, guid: cdca75f1bac70c943b6a9d0c86d1687a, type: 3}
   - stationName: Jazz Radio
     songs:
     - {fileID: 8300000, guid: eddfd3ff1482cb1419a9523e54cfddf9, type: 3}
@@ -1777,7 +1777,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 11539d9f449f0d24c9766f743642f278, type: 3}
     - {fileID: 8300000, guid: 743a6879552136e47bd9f960528f219f, type: 3}
     - {fileID: 8300000, guid: 9d50c76e38acc3d4b8fdd4d8b9e97f08, type: 3}
-    stationCover: {fileID: 3956999879022767557, guid: aa65e1b67b2e69840912315154f6065d, type: 3}
+    stationCover: {fileID: 626595488292488615, guid: 87647c7bbd9774d41bf07d62012a5e8d, type: 3}
   radioUI: {fileID: 3557855086140168248}
   stationNameText: {fileID: 4528149152898828024}
   NextNameText: {fileID: 3067062293360618101}
@@ -1795,7 +1795,6 @@ MonoBehaviour:
   currentStationPanel: {fileID: 0}
   nextStationPanel: {fileID: 0}
   slideDuration: 0.3
-  sideScale: 0.7
 --- !u!82 &3807032329434091269
 AudioSource:
   m_ObjectHideFlags: 0

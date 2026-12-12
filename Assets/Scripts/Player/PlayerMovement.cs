@@ -20,6 +20,9 @@ public class PlayerMovement : MonoBehaviour
     public float LeanAngle = 20f;
     public float LeanSpeed = 8f;
 
+    public float WalkingForwardLean = 5f;
+    public float RunningForwardLean = 12f;
+
     private float _currentLeanX;
     private float _currentLeanZ;
     private float _previousLean;
@@ -134,7 +137,9 @@ public class PlayerMovement : MonoBehaviour
             );
 
             // Optional forward lean while moving
-            targetLeanX = 0;
+            targetLeanX = isRunning
+            ? RunningForwardLean
+            : WalkingForwardLean;
 
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,

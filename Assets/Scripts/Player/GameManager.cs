@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
 
         if (TutorialManager == null) return;
         TutorialManager.ShowCurrentStep();
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     void Update()
