@@ -152,13 +152,4 @@ public class FishIndex : MonoBehaviour
     {
         return PlayerData.HasDiscoveredFish(fish.ID);
     }
-
-    public static void RegisterCatch(FishDefinition fish)
-    {
-        if (fish == null || IsDiscovered(fish))
-            return;
-
-        PlayerPrefs.SetInt("FishDiscovered_" + fish.ID, 1);
-        PlayerPrefs.Save();
-    }
 }

@@ -76,28 +76,6 @@ public class FishDatabase : ScriptableObject
         return availableFish[Random.Range(0, availableFish.Count)];
     }
 
-    public FishDefinition GetFishFromName(string fishName)
-    {
-        return Fish.Find(fish => fish.FishName == fishName);
-    }
-
-    public void GiveAllFish()
-    {
-        foreach (FishDefinition fih in Fish)
-        {
-            FishIndex.RegisterCatch(fih);
-            PlayerData.Data.Inventory.Fish.Add(
-                   new FishData
-                   {
-                       ID = fih.ID,
-                       WEIGHT = Random.Range(fih.MinWeight, fih.MaxWeight)
-                   }
-            );
-        }
-
-        PlayerData.SaveGameData();
-    }
-
     public static Color GetRarityColor(FishRarity rarity)
     {
         return rarity switch
