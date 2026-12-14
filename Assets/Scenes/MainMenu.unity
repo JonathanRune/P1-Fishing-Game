@@ -1495,9 +1495,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 576f196f8fbc79e47aba61875756ac58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  BookImage: {fileID: 0}
+  BookImage: {fileID: 593882867}
   InitialState: 0
-  States: []
+  States:
+  - State: 0
+    Image: {fileID: 7583088210262531659, guid: 58645a6437e474405b67c947bb4b21a1, type: 3}
+  - State: 1
+    Image: {fileID: 7583088210262531659, guid: 58645a6437e474405b67c947bb4b21a1, type: 3}
+  - State: 2
+    Image: {fileID: 7583088210262531659, guid: 58645a6437e474405b67c947bb4b21a1, type: 3}
+  - State: 3
+    Image: {fileID: 7583088210262531659, guid: 58645a6437e474405b67c947bb4b21a1, type: 3}
 --- !u!4 &965933419
 Transform:
   m_ObjectHideFlags: 0
