@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
+using UnityEngine.EventSystems;
 
 [System.Serializable]
 public class RadioStation
@@ -70,6 +71,12 @@ public class RadioManager : MonoBehaviour
     private bool isAnimating;
     private Sequence carouselSequence;
 
+    private void ClearUISelection()
+    {
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+    }
+
     private void Start()
     {
         if (radioSource == null)
@@ -135,16 +142,21 @@ public class RadioManager : MonoBehaviour
             return;
 
         if (Keyboard.current.enterKey.wasPressedThisFrame)
-            ToggleRadio();
-
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            isRadioOpen = true;
+            ClearUISelection();
             ToggleRadio();
+            return;
         }
 
         if (!isRadioOpen)
             return;
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            ClearUISelection();
+            ToggleRadio();
+            return;
+        }
 
         if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
             NextStation();
@@ -471,11 +483,13 @@ public class RadioManager : MonoBehaviour
 
     public void NextStation()
     {
+        ClearUISelection();
         AnimateStation(1);
     }
 
     public void PreviousStation()
     {
+        ClearUISelection();
         AnimateStation(-1);
     }
 

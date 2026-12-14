@@ -34,6 +34,9 @@ public class OceanProximity : MonoBehaviour
     private float shoreDistance;
     private Vector3 shoreDirection;
 
+    private bool isInWater;
+    public bool IsInWater => isInWater;
+
     void Start()
     {
         if (player == null)
@@ -123,6 +126,15 @@ public class OceanProximity : MonoBehaviour
         shoreDistance = float.PositiveInfinity;
         shoreDirection = Vector3.zero;
 
+        // Check directly beneath the player.
+        isInWater = IsWater(player.position);
+
+        if (isInWater)
+        {
+            shoreDistance = 0f;
+            return;
+        }
+
         for (int i = 0; i < detectionDirections; i++)
         {
             float angle =
@@ -157,12 +169,7 @@ public class OceanProximity : MonoBehaviour
         if (player == null)
             return false;
 
-        // Update immediately when attempting to cast.
         UpdateShoreDistance();
-
-        // Player must be close enough to the shoreline.
-        if (shoreDistance > castingShoreOffset)
-            return false;
 
         castDirection.y = 0f;
 
@@ -171,7 +178,13 @@ public class OceanProximity : MonoBehaviour
 
         castDirection.Normalize();
 
-        // Check the direction relative to the nearest shore.
+        // Allow casting when already in water.
+        if (isInWater)
+            return true;
+
+        if (shoreDistance > castingShoreOffset)
+            return false;
+
         float alignment = Vector3.Dot(
             shoreDirection,
             castDirection
@@ -184,7 +197,6 @@ public class OceanProximity : MonoBehaviour
         if (alignment < minimumAlignment)
             return false;
 
-        // Check whether the casting direction reaches water.
         for (float distance = sampleSpacing;
             distance <= castingShoreOffset;
             distance += sampleSpacing)
