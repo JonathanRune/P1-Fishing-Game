@@ -1,9 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
-using System.Collections;
-using DG.Tweening;
 
 public enum MenuStates
 {
