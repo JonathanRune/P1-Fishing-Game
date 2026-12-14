@@ -118,22 +118,45 @@ public class LoadingScreen : MonoBehaviour
     }
 
     private IEnumerator LoadSceneRoutine(
-        System.Func<AsyncOperation> loadOperation)
+    System.Func<AsyncOperation> loadOperation)
     {
         isTransitioning = true;
 
+        Debug.Log("[LoadingScreen] Showing");
         yield return Show().WaitForCompletion();
 
         CoverScreen();
 
-        yield return new WaitForEndOfFrame();
+        yield return null;
 
-        yield return loadOperation();
+        Debug.Log("[LoadingScreen] Loading scene");
 
-        CoverScreen();
+        AsyncOperation operation = loadOperation();
+
+        if (operation == null)
+        {
+            Debug.LogError("[LoadingScreen] Invalid load operation");
+
+            canvas.enabled = false;
+            isLoaded = false;
+            isTransitioning = false;
+            yield break;
+        }
+
+        yield return operation;
+
+        Debug.Log("[LoadingScreen] Scene loaded");
+
+        if (canvas == null || background == null)
+        {
+            Debug.LogError("[LoadingScreen] References destroyed");
+            isTransitioning = false;
+            yield break;
+        }
 
         yield return null;
-        yield return new WaitForEndOfFrame();
+
+        Debug.Log("[LoadingScreen] Hiding");
 
         yield return Hide().WaitForCompletion();
 
@@ -141,7 +164,7 @@ public class LoadingScreen : MonoBehaviour
         isLoaded = false;
         isTransitioning = false;
 
-        Debug.Log("[LoadingScreen] Scene transition completed");
+        Debug.Log("[LoadingScreen] Transition finished");
     }
 
     public static Tween BeginLoad()
