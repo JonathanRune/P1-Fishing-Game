@@ -50,11 +50,21 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator Start()
     {
+        Debug.Log("[LoadingScreen] Start");
+
         yield return new WaitForSecondsRealtime(initialDelay);
 
-        yield return Hide().WaitForCompletion();
+        Debug.Log("[LoadingScreen] Starting hide animation");
 
+        Tween hideTween = Hide();
+
+        yield return hideTween.WaitForCompletion();
+
+        canvas.enabled = false;
+        isLoaded = false;
         isTransitioning = false;
+
+        Debug.Log("[LoadingScreen] Initial loading completed");
     }
 
     private void CoverScreen()
@@ -127,7 +137,11 @@ public class LoadingScreen : MonoBehaviour
 
         yield return Hide().WaitForCompletion();
 
+        canvas.enabled = false;
+        isLoaded = false;
         isTransitioning = false;
+
+        Debug.Log("[LoadingScreen] Scene transition completed");
     }
 
     public static Tween BeginLoad()
@@ -171,14 +185,27 @@ public class LoadingScreen : MonoBehaviour
 
         CoverScreen();
 
+        Canvas.ForceUpdateCanvases();
+
+        float width = ScreenWidth;
+
+        Debug.Log($"[LoadingScreen] Screen width: {width}");
+        Debug.Log($"[LoadingScreen] Canvas enabled: {canvas.enabled}");
+
         transition = background
-            .DOAnchorPosX(ScreenWidth, transitionDuration)
+            .DOAnchorPosX(width, transitionDuration)
             .SetEase(transitionEase)
             .SetUpdate(true)
             .OnComplete(() =>
             {
                 canvas.enabled = false;
                 isLoaded = false;
+
+                Debug.Log("[LoadingScreen] Hide completed");
+            })
+            .OnKill(() =>
+            {
+                Debug.Log("[LoadingScreen] Tween killed");
             });
 
         return transition;
