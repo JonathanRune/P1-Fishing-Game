@@ -203,7 +203,7 @@ public class TutorialManager : MonoBehaviour
             case "Inventory2":
                 TextLabel.text = "To close the inventory press TAB again";
                 AdvanceCondition = TutorialConditions.TAB;
-                advanceText = "Space";
+                advanceText = "TAB";
                 break;
 
             case "FirstProfit0":
